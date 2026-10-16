@@ -2,714 +2,108 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E.I. Games — Game Builder - Vilma Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E.I. Games · Game Builder · Vilma Koivisto</title>
+    <meta name="description" content="UX case study: redesigning the E.I. Games builder teachers use to create gamified lessons.">
+    <meta name="theme-color" content="#F5F0E7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-        }
-
-        .container {
-            max-width: 1480px;
-            margin: 0 auto;
-            padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-        }
-
-        .hero {
-            padding: 6rem 0 4rem 0;
-            text-align: center;
-            background: #ffffff;
-        }
-
-        .hero h1 {
-            font-family: var(--font-primary);
-            font-size: clamp(2.2rem, 6vw, 4rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
-        .hero .hero-tagline {
-            font-size: 1.15rem;
-            color: var(--text-secondary);
-            max-width: 720px;
-            margin: 0 auto 1.5rem;
-        }
-
-        .project-meta {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .meta-item {
-            text-align: center;
-            background: #f8f9fa;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-        }
-
-        .meta-label {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .meta-value {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-top: 0.25rem;
-            color: var(--text-primary);
-        }
-
-        .gallery-section {
-            padding: 4rem 0;
-            background: #f8f9fa;
-        }
-
-        .gallery-section.alt-bg {
-            background: #ffffff;
-        }
-
-        .gallery-section h2 {
-            font-family: var(--font-primary);
-            font-size: 2.5rem;
-            font-weight: 700;
-            text-align: center;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-        }
-
-        .section-description {
-            text-align: center;
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            max-width: 680px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .gallery-item {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            max-width: 1480px;
-            margin: 0 auto;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .gallery-item > img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            display: block;
-            margin-bottom: 1rem;
-        }
-
-        .gallery-item--split {
-            display: grid;
-            grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-            gap: clamp(1.5rem, 3vw, 2.5rem);
-            align-items: center;
-            padding: clamp(1.75rem, 3vw, 2.75rem);
-        }
-
-        .gallery-item--split-reverse {
-            direction: rtl;
-        }
-
-        .gallery-item--split-reverse > * {
-            direction: ltr;
-        }
-
-        .gallery-item-media {
-            background: #f8f9fa;
-            padding: clamp(0.35rem, 0.9vw, 0.6rem);
-            border-radius: 12px;
-            border: none;
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .gallery-item-media img {
-            width: 100%;
-            height: auto;
-            border-radius: 0;
-            display: block;
-            margin: 0;
-            border: none;
-            outline: none;
-        }
-
-        .gallery-item-copy {
-            min-width: 0;
-            padding-left: clamp(0.5rem, 1.5vw, 1rem);
-            border-left: 2px solid rgba(52, 89, 61, 0.18);
-        }
-
-        .gallery-item--split-reverse .gallery-item-copy {
-            padding-left: 0;
-            padding-right: clamp(0.5rem, 1.5vw, 1rem);
-            border-left: none;
-            border-right: 2px solid rgba(52, 89, 61, 0.18);
-        }
-
-        .gallery-caption h3 {
-            font-family: var(--font-primary);
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-top: 0;
-            margin-bottom: 0.5rem;
-            line-height: 1.25;
-        }
-
-        .gallery-item-copy .gallery-caption h3 {
-            font-size: clamp(1.2rem, 1.8vw, 1.4rem);
-        }
-
-        .gallery-caption p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-        }
-
-        .gallery-caption .case-lead {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin: 0 0 1.25rem;
-        }
-
-        .ei-ps-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            margin-top: 0.25rem;
-        }
-
-        .gallery-item-copy .ei-ps-col {
-            background: rgba(248, 249, 250, 0.85);
-            border-radius: 12px;
-            padding: 1.1rem 1.15rem 1.15rem 1.2rem;
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .gallery-item-copy .ei-ps-col--solutions {
-            background: rgba(52, 89, 61, 0.06);
-            border-color: rgba(52, 89, 61, 0.12);
-        }
-
-        .ei-ps-label {
-            font-family: var(--font-primary);
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-primary);
-            margin: 0 0 0.5rem;
-        }
-
-        .ei-ps-col--solutions .ei-ps-label {
-            color: var(--primary-color);
-        }
-
-        .ei-ps-col ul {
-            margin: 0;
-            padding-left: 1.15rem;
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-        }
-
-        .ei-ps-col li {
-            margin-bottom: 0.4rem;
-        }
-
-        .ei-ps-col li:last-child {
-            margin-bottom: 0;
-        }
-
-        .details-section {
-            padding: 4rem 0;
-            background: #f8f9fa;
-        }
-
-        .details-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .details-content h3 {
-            font-family: var(--font-primary);
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-        }
-
-        .details-content p {
-            font-size: 1rem;
-            color: #7f8c8d;
-            line-height: 1.65;
-            margin-bottom: 1.5rem;
-        }
-
-        .process-steps {
-            list-style: none;
-            padding: 0;
-        }
-
-        .process-steps li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid #e9ecef;
-            position: relative;
-            padding-left: 2rem;
-        }
-
-        .process-steps li:before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .process-steps li:last-child {
-            border-bottom: none;
-        }
-
-        .testimonial-section {
-            padding: 4rem 0;
-            background: #ffffff;
-        }
-
-        .testimonial-inner {
-            max-width: 720px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .testimonial-section h2 {
-            font-family: var(--font-primary);
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 1.75rem;
-        }
-
-        .testimonial-quote {
-            margin: 0;
-            padding: 0;
-            border: none;
-            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-            line-height: 1.75;
-            color: var(--text-primary);
-            font-style: italic;
-            font-weight: 500;
-        }
-
-        .testimonial-quote p {
-            margin: 0;
-        }
-
-        .testimonial-attribution {
-            margin-top: 1.25rem;
-            font-size: 1rem;
-            font-style: normal;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .project-meta {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .gallery-section h2 {
-                font-size: 2rem;
-            }
-
-            .gallery-item {
-                padding: 1.25rem;
-            }
-
-            .ei-ps-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-item--split,
-            .gallery-item--split-reverse {
-                grid-template-columns: 1fr;
-                direction: ltr;
-            }
-
-            .gallery-item--split-reverse > * {
-                direction: ltr;
-            }
-
-            .gallery-item-copy,
-            .gallery-item--split-reverse .gallery-item-copy {
-                padding: 1.35rem 0 0;
-                border: none;
-                border-top: 1px solid #e9ecef;
-            }
-
-            .details-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .container {
-                padding: 0 1.5rem;
-            }
-
-            .hero {
-                padding: 120px 0 3rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 1rem;
-            }
-
-            .hero {
-                padding: 100px 0 2.5rem;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="preview-v3.css?v=e395b53d">
+    <link rel="stylesheet" href="project-v3.css?v=7d0f4fce">
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html">Vilma</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html" class="nav-link">Back to Home</a>
-            </div>
-        </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <section class="hero">
-        <div class="container">
-            <h1>E.I. Games — Game Builder</h1>
-            <p class="hero-tagline">Redesigning the game builder educators use to create gamified lessons—clearer structure for levels, content, and publishing so teachers can focus on teaching, not fighting the UI.</p>
-            <div class="project-meta">
-                <div class="meta-item">
-                    <div class="meta-label">Category</div>
-                    <div class="meta-value">Product / UX · EdTech</div>
-                </div>
-                <div class="meta-item">
-                    <div class="meta-label">Year</div>
-                    <div class="meta-value">2025</div>
-                </div>
-                <div class="meta-item">
-                    <div class="meta-label">Tools</div>
-                    <div class="meta-value">Figma, wireframes, prototyping</div>
-                </div>
+    <header class="nav">
+        <nav class="wrap nav-inner" aria-label="Main">
+            <a href="index.html" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, home</span><span aria-hidden="true">Vilma</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-home"><a href="index.html">Home</a></li>
+                <li class="nav-group"><ul class="nav-sub" aria-label="Projects"><li><a href="ei-games-game-builder.html" aria-current="page">E.I. Games</a></li><li><a href="scaly-music-app.html">Scaly</a></li><li><a href="mobile-app-logos.html">Loyal</a></li><li><a href="commission-illustrations.html">Freelance</a></li><li><a href="personal-work.html">Fashion</a></li></ul></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <article aria-labelledby="page-title">
+            <div class="cs-hero"><div class="wrap">
+                <a class="cs-back" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+                <p class="cs-eyebrow">UX case study</p>
+                <h1 class="cs-title" id="page-title">E.I. Games · Game Builder</h1>
+                <p class="cs-lede">Redesigning the game builder educators use to create gamified lessons—clearer structure for levels, content, and publishing so teachers can focus on teaching, not fighting the UI.</p>
+                <dl class="cs-meta"><div><dt>Category</dt><dd>Product / UX · EdTech</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Tools</dt><dd>Figma, wireframes, prototyping</dd></div></dl>
+            </div></div>
+<section class="cs-section is-glance" aria-labelledby="glance-title"><div class="wrap">
+<div class="cs-head"><h2 class="cs-h2" id="glance-title">At a glance</h2></div><div class="glance-grid"><div class="glance-card"><h3 class="glance-label">The brief</h3><p>Remake the builder teachers use for gamified lessons, so they can find levels, add content and see publish status without guessing.</p></div><div class="glance-card"><h3 class="glance-label">Outcome</h3><p>Levels, content and status (private / review / live) now read as one story instead of three separate areas.</p></div><div class="glance-card"><h3 class="glance-label">Collaboration</h3><p>Stayed in sync with stakeholders so scope, engineering and teacher-habit tradeoffs surfaced early, not at handoff.</p></div><div class="glance-card"><h3 class="glance-label">Takeaway</h3><p>Teachers are interrupted constantly, so even “standard” patterns need checking against real classroom use.</p></div></div><div class="glance-row"><h3 class="glance-label">What I focused on</h3><ol class="glance-steps"><li>Map how teachers move between game, levels and content</li><li>Wireframe tabs, sidebars and modals</li><li>Iterate toward a calmer editor with clear primary actions</li><li>Match patterns to classroom workflows</li></ol></div>
+</div></section>
+<section class="cs-section is-white is-stage" aria-labelledby="before-title"><div class="wrap">
+<div class="cs-head"><h2 class="cs-h2" id="before-title"><span class="cs-kicker">Starting point</span>Before redesign · baseline UI</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Before</h3><p class="cs-text">The live builder worked, but the UI didn’t yet read as one clear path from structuring a game to publishing it.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-before-1024.webp?v=01a5ba95" srcset="img-v3/ei-before-1024.webp?v=01a5ba95 1024w" sizes="(min-width: 820px) 48rem, 100vw" width="1024" height="707" alt="Game builder UI before redesign: stacked Tools, Prefaces, Levels and Postfaces panels with small add buttons." fetchpriority="high" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-before-1024.webp?v=01a5ba95" data-zoom-alt="Game builder UI before redesign: stacked Tools, Prefaces, Levels and Postfaces panels with small add buttons." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
+</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Fragmented layout made it hard to understand the creation flow.</li><li>Key actions (tools, levels, pre/post content) lacked hierarchy.</li><li>No clear guidance on where to start or what comes next.</li><li>Visual weight didn’t match the importance of actions.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Introduce a clear structure for building content.</li><li>Establish hierarchy across actions and sections.</li><li>Guide users through a step-by-step workflow.</li></ul></div></div></div></div></section>
+<section class="cs-section is-white is-stage" aria-labelledby="stage-1-title"><div class="wrap">
+<div class="cs-head"><h2 class="cs-h2" id="stage-1-title"><span class="cs-kicker">Stage 1</span>Cleaner UI, incomplete mental model</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Wireframe exploration</h3><p class="cs-text">Cleaner UI, but missing the core mental model of how teachers build.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" srcset="img-v3/ei-stage-1-1023.webp?v=eff8bc9d 1023w" sizes="(min-width: 820px) 48rem, 100vw" width="1023" height="530" alt="Sketched wireframe for game builder tabs and question list." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" data-zoom-alt="Sketched wireframe for game builder tabs and question list." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
+</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>“Levels” concept was missing from the core flow.</li><li>Structure still felt flat—no sense of progression.</li><li>Users lacked a clear path for building multi-step content.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Simplified layout reduced the clutter from the original.</li><li>Introduced clearer grouping of questions and actions.</li><li>Began establishing a more consistent interaction pattern.</li></ul></div></div></div></div></section>
+<section class="cs-section is-white is-stage" aria-labelledby="stage-2-title"><div class="wrap">
+<div class="cs-head"><h2 class="cs-h2" id="stage-2-title"><span class="cs-kicker">Stage 2</span>Structure in place, interaction still heavy</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Grayscale structure</h3><p class="cs-text">Introduced structure, but needed to simplify how users interact with it.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-stage-2-1023.webp?v=84fa1f8e" srcset="img-v3/ei-stage-2-1023.webp?v=84fa1f8e 1023w" sizes="(min-width: 820px) 48rem, 100vw" width="1023" height="767" alt="Grayscale level editor with content list." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-stage-2-1023.webp?v=84fa1f8e" data-zoom-alt="Grayscale level editor with content list." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
+</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Added complexity made the interface feel heavier.</li><li>Navigation between levels wasn’t intuitive.</li><li>Too many controls competing for attention.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Simplified how users switch and manage levels.</li><li>Reduced visual noise to focus on primary actions.</li><li>Strengthened hierarchy to guide the workflow.</li><li>Introduced “Levels” as a core part of the creation flow.</li><li>Added a clearer hierarchy between levels and questions.</li><li>Began separating content into distinct sections (questions, context, resources).</li></ul></div></div></div></div></section>
+<section class="cs-section is-white is-stage" aria-labelledby="stage-3-title"><div class="wrap">
+<div class="cs-head"><h2 class="cs-h2" id="stage-3-title"><span class="cs-kicker">Stage 3</span>More intuitive structure, guidance still thin</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Builder home</h3><p class="cs-text">A more intuitive structure, but still needed stronger guidance and clarity.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" srcset="img-v3/ei-stage-3-1023.webp?v=5d9c9096 1023w" sizes="(min-width: 820px) 48rem, 100vw" width="1023" height="726" alt="Card-based game builder home with Tools, Prefaces, Levels and Postfaces." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" data-zoom-alt="Card-based game builder home with Tools, Prefaces, Levels and Postfaces." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
+</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Some actions still lacked clear emphasis.</li><li>Content area still felt slightly dense.</li><li>Workflow wasn’t fully guided yet.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Refined level navigation into a more intuitive, horizontal flow.</li><li>Simplified layout to reduce visual noise.</li><li>Strengthened hierarchy between levels and content.</li><li>Clarified primary vs secondary actions.</li><li>Improved spacing and readability of content blocks.</li><li>Continued simplifying interactions across the page.</li></ul></div></div></div></div></section>
+<section class="cs-section is-white is-stage" aria-labelledby="after-title"><div class="wrap">
+<div class="cs-head"><h2 class="cs-h2" id="after-title"><span class="cs-kicker">After</span>Direction for the live builder</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Later iteration</h3><p class="cs-text">Final direction: a calmer editor with a clear game → levels → content story and obvious publish paths.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-after-1024.webp?v=8496ad84" srcset="img-v3/ei-after-1024.webp?v=8496ad84 1024w" sizes="(min-width: 820px) 48rem, 100vw" width="1024" height="728" alt="Refined game builder showing a Historical Figures game: level tabs, an orange Add Content button and numbered content rows." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-after-1024.webp?v=8496ad84" data-zoom-alt="Refined game builder showing a Historical Figures game: level tabs, an orange Add Content button and numbered content rows." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
+</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Further reduce density in content areas.</li><li>Continue refining action emphasis for faster scanning.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Clear top-down structure: Game → Levels → Content.</li><li>Primary actions are consistently placed and easy to find.</li><li>Tabs separate tasks (Levels, Resources, Settings).</li><li>Content is organized into scannable, repeatable blocks.</li><li>Versioning and publish controls are accessible without distraction.</li></ul></div></div></div></div></section>
+<section class="cs-section is-white" aria-labelledby="quote-title"><div class="wrap">
+<h2 class="visually-hidden" id="quote-title">Testimonial</h2><blockquote class="cs-quote"><p>“Elevated our product with a design that prioritized both function and user-friendliness. Great experience and an absolute pleasure to work with.”</p><footer>— E.I. Games</footer></blockquote>
+</div></section>
+
+        </article>
+
+        <nav class="more" aria-labelledby="more-title">
+            <div class="wrap">
+                <h2 class="cs-h2" id="more-title">More work</h2>
+                <ul class="more-list">
+<li><a href="scaly-music-app.html"><span><span class="more-title">Scaly Music App</span><span class="more-tag">UX Design, Music Education, Mobile App</span></span><span class="more-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="mobile-app-logos.html"><span><span class="more-title">Loyal App Redesigns</span><span class="more-tag">Logo Design, Brand Identity, Mobile Apps</span></span><span class="more-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="commission-illustrations.html"><span><span class="more-title">Freelance</span><span class="more-tag">Illustration, Client Work, Social Media</span></span><span class="more-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="personal-work.html"><span><span class="more-title">Fashion Design</span><span class="more-tag">Fashion, Sketching, Creative</span></span><span class="more-arrow" aria-hidden="true">→</span></a></li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </nav>
 
-    <section class="gallery-section">
-        <div class="container">
-            <h2>Problems &amp; solutions by stage</h2>
-            <p class="section-description">Each block pairs the screen for that iteration with <strong>Problems</strong> and <strong>Solutions</strong> in the column next to it—stacked so they’re easy to read.</p>
-        </div>
-    </section>
-
-    <section class="gallery-section">
-        <div class="container">
-            <h2>Starting point</h2>
-            <p class="section-description">Before redesign · baseline UI</p>
-            <div class="gallery-item gallery-item--split">
-                <div class="gallery-item-media">
-                    <img src="ei-games-before.png" alt="Game builder UI before redesign" fetchpriority="high" decoding="async">
-                </div>
-                <div class="gallery-item-copy">
-                    <div class="gallery-caption">
-                        <h3>Before</h3>
-                        <p class="case-lead">The live builder worked, but the UI didn’t yet read as one clear path from structuring a game to publishing it.</p>
-                        <div class="ei-ps-grid">
-                            <div class="ei-ps-col ei-ps-col--problems">
-                                <p class="ei-ps-label">Problems</p>
-                                <ul>
-                                    <li>Fragmented layout made it hard to understand the creation flow.</li>
-                                    <li>Key actions (tools, levels, pre/post content) lacked hierarchy.</li>
-                                    <li>No clear guidance on where to start or what comes next.</li>
-                                    <li>Visual weight didn’t match the importance of actions.</li>
-                                </ul>
-                            </div>
-                            <div class="ei-ps-col ei-ps-col--solutions">
-                                <p class="ei-ps-label">Solutions</p>
-                                <ul>
-                                    <li>Introduce a clear structure for building content.</li>
-                                    <li>Establish hierarchy across actions and sections.</li>
-                                    <li>Guide users through a step-by-step workflow.</li>
-                                </ul>
-                            </div>
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="wrap">
+                <div class="contact-grid">
+                    <div class="contact-intro">
+                        <h2 class="contact-title" id="contact-title">Say hello!</h2>
+                        <p class="contact-description">Got a project in mind? I’d love to hear about it! I’m always excited to work on new things and meet cool people.</p>
+                    </div>
+                    <div class="contact-actions">
+                        <div class="contact-email-row">
+                            <a href="mailto:vilma@koivis.to" class="contact-email">vilma@koivis.to</a>
+                            <button type="button" class="copy-btn" data-copy="vilma@koivis.to" aria-describedby="copy-status">Copy email</button>
                         </div>
+                        <p class="contact-status visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+                        <ul class="contact-links" role="list">
+                            <li><a href="https://www.linkedin.com/in/Vilma-M-Koivisto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                            <li><a class="resume-btn" href="files-v3/Vilma_Koivisto_CV_2026.pdf?v=2dc941a6" download="Vilma_Koivisto_CV_2026.pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download my resume<span class="visually-hidden"> (PDF, 1.3 MB)</span></a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="gallery-section alt-bg">
-        <div class="container">
-            <h2>Stage 1</h2>
-            <p class="section-description">Cleaner UI, incomplete mental model</p>
-            <div class="gallery-item gallery-item--split gallery-item--split-reverse">
-                <div class="gallery-item-media">
-                    <img src="ei-games-stage-1.png" alt="Sketched wireframe for game builder tabs and question list" loading="lazy" decoding="async">
-                </div>
-                <div class="gallery-item-copy">
-                    <div class="gallery-caption">
-                        <h3>Wireframe exploration</h3>
-                        <p class="case-lead">Cleaner UI, but missing the core mental model of how teachers build.</p>
-                        <div class="ei-ps-grid">
-                            <div class="ei-ps-col ei-ps-col--problems">
-                                <p class="ei-ps-label">Problems</p>
-                                <ul>
-                                    <li>“Levels” concept was missing from the core flow.</li>
-                                    <li>Structure still felt flat—no sense of progression.</li>
-                                    <li>Users lacked a clear path for building multi-step content.</li>
-                                </ul>
-                            </div>
-                            <div class="ei-ps-col ei-ps-col--solutions">
-                                <p class="ei-ps-label">Solutions</p>
-                                <ul>
-                                    <li>Simplified layout reduced the clutter from the original.</li>
-                                    <li>Introduced clearer grouping of questions and actions.</li>
-                                    <li>Began establishing a more consistent interaction pattern.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="gallery-section">
-        <div class="container">
-            <h2>Stage 2</h2>
-            <p class="section-description">Structure in place, interaction still heavy</p>
-            <div class="gallery-item gallery-item--split">
-                <div class="gallery-item-media">
-                    <img src="ei-games-stage-2.png" alt="Grayscale level editor with content list" loading="lazy" decoding="async">
-                </div>
-                <div class="gallery-item-copy">
-                    <div class="gallery-caption">
-                        <h3>Grayscale structure</h3>
-                        <p class="case-lead">Introduced structure, but needed to simplify how users interact with it.</p>
-                        <div class="ei-ps-grid">
-                            <div class="ei-ps-col ei-ps-col--problems">
-                                <p class="ei-ps-label">Problems</p>
-                                <ul>
-                                    <li>Added complexity made the interface feel heavier.</li>
-                                    <li>Navigation between levels wasn’t intuitive.</li>
-                                    <li>Too many controls competing for attention.</li>
-                                </ul>
-                            </div>
-                            <div class="ei-ps-col ei-ps-col--solutions">
-                                <p class="ei-ps-label">Solutions</p>
-                                <ul>
-                                    <li>Simplified how users switch and manage levels.</li>
-                                    <li>Reduced visual noise to focus on primary actions.</li>
-                                    <li>Strengthened hierarchy to guide the workflow.</li>
-                                    <li>Introduced “Levels” as a core part of the creation flow.</li>
-                                    <li>Added a clearer hierarchy between levels and questions.</li>
-                                    <li>Began separating content into distinct sections (questions, context, resources).</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="gallery-section alt-bg">
-        <div class="container">
-            <h2>Stage 3</h2>
-            <p class="section-description">More intuitive structure, guidance still thin</p>
-            <div class="gallery-item gallery-item--split gallery-item--split-reverse">
-                <div class="gallery-item-media">
-                    <img src="ei-games-stage-3.png" alt="Card-based game builder home with Tools, Prefaces, Levels, Postfaces" loading="lazy" decoding="async">
-                </div>
-                <div class="gallery-item-copy">
-                    <div class="gallery-caption">
-                        <h3>Builder home</h3>
-                        <p class="case-lead">A more intuitive structure, but still needed stronger guidance and clarity.</p>
-                        <div class="ei-ps-grid">
-                            <div class="ei-ps-col ei-ps-col--problems">
-                                <p class="ei-ps-label">Problems</p>
-                                <ul>
-                                    <li>Some actions still lacked clear emphasis.</li>
-                                    <li>Content area still felt slightly dense.</li>
-                                    <li>Workflow wasn’t fully guided yet.</li>
-                                </ul>
-                            </div>
-                            <div class="ei-ps-col ei-ps-col--solutions">
-                                <p class="ei-ps-label">Solutions</p>
-                                <ul>
-                                    <li>Refined level navigation into a more intuitive, horizontal flow.</li>
-                                    <li>Simplified layout to reduce visual noise.</li>
-                                    <li>Strengthened hierarchy between levels and content.</li>
-                                    <li>Clarified primary vs secondary actions.</li>
-                                    <li>Improved spacing and readability of content blocks.</li>
-                                    <li>Continued simplifying interactions across the page.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="gallery-section">
-        <div class="container">
-            <h2>After</h2>
-            <p class="section-description">Direction for the live builder</p>
-            <div class="gallery-item gallery-item--split">
-                <div class="gallery-item-media">
-                    <img src="ei-games-after.png" alt="Refined game builder UI with orange accent and content rows" loading="lazy" decoding="async">
-                </div>
-                <div class="gallery-item-copy">
-                    <div class="gallery-caption">
-                        <h3>Later iteration</h3>
-                        <p class="case-lead">Final direction: a calmer editor with a clear game → levels → content story and obvious publish paths.</p>
-                        <div class="ei-ps-grid">
-                            <div class="ei-ps-col ei-ps-col--problems">
-                                <p class="ei-ps-label">Problems</p>
-                                <ul>
-                                    <li>Further reduce density in content areas.</li>
-                                    <li>Continue refining action emphasis for faster scanning.</li>
-                                </ul>
-                            </div>
-                            <div class="ei-ps-col ei-ps-col--solutions">
-                                <p class="ei-ps-label">Solutions</p>
-                                <ul>
-                                    <li>Clear top-down structure: Game → Levels → Content.</li>
-                                    <li>Primary actions are consistently placed and easy to find.</li>
-                                    <li>Tabs separate tasks (Levels, Resources, Settings).</li>
-                                    <li>Content is organized into scannable, repeatable blocks.</li>
-                                    <li>Versioning and publish controls are accessible without distraction.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonial-section" aria-labelledby="testimonial-heading">
-        <div class="container">
-            <div class="testimonial-inner">
-                <h2 id="testimonial-heading">Testimonial</h2>
-                <blockquote class="testimonial-quote">
-                    <p>&ldquo;Elevated our product with a design that prioritized both function and user-friendliness. Great experience and an absolute pleasure to work with.&rdquo;</p>
-                    <footer class="testimonial-attribution">&mdash; E.I. Games</footer>
-                </blockquote>
-            </div>
-        </div>
-    </section>
-
-    <section class="details-section">
-        <div class="container">
-            <div class="details-grid">
-                <div class="details-content">
-                    <h3>Project overview</h3>
-                    <p>I worked with E.I. Games on remaking their game builder—the tool teachers use to assemble gamified learning experiences. The goal was a more intuitive layout so educators could find levels, add content, and understand publish status without second-guessing where to click.</p>
-                    <h3>What I focused on</h3>
-                    <ul class="process-steps">
-                        <li>Mapping how teachers move between game shell, levels, and individual content blocks</li>
-                        <li>Wireframes for tabs, sidebars, and modals (publish, duplicate, new level)</li>
-                        <li>Iterating toward a calmer editor UI with clearer primary and secondary actions</li>
-                        <li>Aligning patterns with real classroom workflows—not just desktop patterns copied from other products</li>
-                    </ul>
-                </div>
-                <div class="details-content">
-                    <h3>Outcomes</h3>
-                    <p>The redesign direction reduces cognitive load on dense screens: level selection, content lists, and status (private / review / live) read as one story instead of three disconnected areas.</p>
-                    <h3>Collaboration</h3>
-                    <p>I stayed in close sync with stakeholders while wireframing and mocking UI so tradeoffs around scope, engineering effort, and teacher habits stayed visible early—not only at handoff.</p>
-                    <h3>Reflection</h3>
-                    <p>EdTech tools have to work for people who are interrupted constantly. Patterns that feel “standard” elsewhere still need validation when the user is managing a room of kids and a timer at the same time.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="project-navigation">
-        <div class="project-nav-container">
-            <h3 class="project-nav-title">Explore More Projects</h3>
-            <div class="project-nav-grid">
-                <a href="index.html" class="project-nav-item home-nav">
-                    <span class="nav-item-text">Home</span>
-                </a>
-            </div>
-            <div class="project-nav-grid">
-                <a href="scaly-music-app.html" class="project-nav-item">
-                    <span class="nav-item-text">Scaly Music App</span>
-                </a>
-                <a href="mobile-app-logos.html" class="project-nav-item">
-                    <span class="nav-item-text">Mobile App Logos</span>
-                </a>
-                <a href="commission-illustrations.html" class="project-nav-item">
-                    <span class="nav-item-text">Commission Illustrations</span>
-                </a>
-                <a href="personal-work.html" class="project-nav-item">
-                    <span class="nav-item-text">Fashion Design</span>
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2024 Vilma. All rights reserved.</p>
-                </div>
-            </div>
+        <div class="wrap footer-inner">
+            <p>&copy; <span class="js-year">2026</span> Vilma. All rights reserved.</p>
         </div>
+        <button class="frog" type="button" aria-label="Frog: play a ribbit sound"><img class="frog-img" src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button>
     </footer>
+
+    <script src="preview-v3.js?v=b83832f4" defer></script>
 </body>
 </html>
