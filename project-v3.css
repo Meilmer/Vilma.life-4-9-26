@@ -664,3 +664,5 @@
 @media (max-width: 640px) {
     .fg-pair, .fg-pair.is-sketches, .studies-grid.cs-grid-2 { grid-template-columns: 1fr; }
 }
+/* Flow: text comes first in the page (title, text, image on mobile); on wider screens the image sits on the left */
+@media (min-width: 861px) { .media-text-split > .cs-figure { order: -1; } }
