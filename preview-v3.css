@@ -711,7 +711,7 @@ section { padding: var(--section-space) 0; }
 
 /* Download resume button (contact section, on forest green) */
 /* Contact actions: small, quiet pills (Copy email, LinkedIn, resume share one style) */
-.contact-links { align-items: center; gap: .625rem; margin-top: 1rem; }
+.contact-links, .contact-actions .contact-links { align-items: center; gap: .625rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .copy-btn,
 .contact-links a {
     position: relative;

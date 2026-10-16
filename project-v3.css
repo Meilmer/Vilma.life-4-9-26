@@ -656,3 +656,11 @@
 .anim-status { font-size: .9375rem; color: var(--text-soft); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .anim-slide { flex-basis: 72%; } .anim-prev { left: .25rem; } .anim-next { right: .25rem; } }
 @media (prefers-reduced-motion: reduce) { .anim-track, .anim-slide { transition: none; } }
+
+/* Mobile stacking: these come last so the desktop column rules above can't override them */
+@media (max-width: 860px) {
+    .persona-split, .text-media-split, .media-text-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .fg-pair, .fg-pair.is-sketches, .studies-grid.cs-grid-2 { grid-template-columns: 1fr; }
+}
