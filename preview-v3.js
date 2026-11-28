@@ -424,7 +424,7 @@
         setTimeout(function () {
             if (window.openFrogGame) { window.openFrogGame(src); return; }
             var s = document.createElement('script');
-            s.src = 'frog-game.js?v=df6eb1c0';
+            s.src = 'frog-game.js?v=f850b6c3';
             s.onload = function () { if (window.openFrogGame) window.openFrogGame(src); };
             document.head.appendChild(s);
         }, 450);

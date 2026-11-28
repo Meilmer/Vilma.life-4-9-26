@@ -217,18 +217,21 @@
         if (ny === 0) reachTop();
     }
     function reachTop() {
-        var col = Math.round(S.fx), slot = PONDS.indexOf(col);
-        if (slot === -1 || Math.abs(S.fx - col) > 0.45 || S.homes[slot]) { die('Missed the pond!'); return; }
+        var slot = -1, best = 1.01;
+        PONDS.forEach(function (c, i) { var d = Math.abs(S.fx - c); if (!S.homes[i] && d < best) { best = d; slot = i; } });
+        if (slot === -1) { die(S.homes.some(Boolean) ? 'That pond is taken!' : 'Missed the pond!'); return; }
         S.homes[slot] = 1; S.score += 50;
+        var filled = S.homes.filter(Boolean).length;
         if (S.homes.every(Boolean)) {
             S.score += 200; S.level++; S.homes = [0, 0, 0, 0, 0];
             startLevel(); S.mode = 'banner'; S.bannerT = 1.6;
             var L = LEVELS[S.level % 6]; announce('All five ponds filled! Level ' + (S.level + 1) + ', ' + L.name.toLowerCase() + '.');
-        } else { respawn(); announce('Home safe! ' + S.homes.filter(Boolean).length + ' of 5 ponds.'); }
+        } else { respawn(); flash('HOME! ' + filled + '/5'); announce('Home safe! ' + filled + ' of 5 ponds. Fill all five to reach the next level.'); }
     }
+    function flash(msg) { S.msg = msg; S.msgT = 1.1; }
     function die(why) {
         if (S.dead) return;
-        S.dead = 0.9; S.lives--; S.deathAt = { x: S.fx, y: S.fy };
+        S.dead = 0.9; S.lives--; S.deathAt = { x: S.fx, y: S.fy }; if (S.lives > 0) flash(why.toUpperCase());
         if (S.lives <= 0) {
             setTimeout(gameOver, 900);
             announce('Game over. You scored ' + S.score + '.');
@@ -266,6 +269,7 @@
     function wrapX(x) { return ((x + 2) % SPAN + SPAN) % SPAN - 2; }
     function update(dt) {
         S.t += dt;
+        if (S.msgT > 0) S.msgT -= dt;
         if (S.mode === 'banner') { S.bannerT -= dt; if (S.bannerT <= 0) S.mode = 'play'; }
         if ((S.mode === 'play' && !S.paused) || S.mode === 'title' || S.mode === 'banner') {
             S.lanes.forEach(function (l) { l.items.forEach(function (it) { it.x = wrapX(it.x + l.v * dt); }); });
@@ -297,7 +301,12 @@
         ctx.fillStyle = P.hedge; ctx.fillRect(0, GY, W, TILE);
         PONDS.forEach(function (c, i) {
             ctx.fillStyle = P.pond; ctx.fillRect(c * TILE + 1, GY + 1, TILE - 2, TILE - 1);
-            if (S.homes[i]) frogSprite(c * TILE, GY, P);
+            if (S.homes[i]) {   // a resting frog on a lily pad: smaller and darker than the player
+                var px = c * TILE, py = GY;
+                ctx.fillStyle = P.pad; ctx.fillRect(px + 2, py + 2, 6, 7); ctx.fillRect(px + 1, py + 3, 8, 5);
+                ctx.fillStyle = P.frogD; ctx.fillRect(px + 3, py + 4, 4, 3); ctx.fillRect(px + 3, py + 3, 1, 1); ctx.fillRect(px + 6, py + 3, 1, 1);
+                ctx.fillStyle = '#F0C04A'; ctx.fillRect(px + 4, py + 1, 2, 1);   // a little gold star above
+            } else if (Math.floor(S.t * 2) % 2 && S.mode === 'play') { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(c * TILE + 4, GY + 4, 2, 2); }
         });
         // Lanes
         for (var r = 1; r <= 11; r++) {
@@ -338,19 +347,26 @@
         var by = GY + GROWS * TILE + 4;
         for (var i = 0; i < Math.max(0, S.lives); i++) { ctx.fillStyle = P.frog; ctx.fillRect(2 + i * 7, by + 1, 5, 4); ctx.fillStyle = '#fff'; ctx.fillRect(3 + i * 7, by, 1, 1); ctx.fillRect(5 + i * 7, by, 1, 1); }
         var lv = 'LV' + (S.level + 1) + ' ' + L.name; text(lv, W - textW(lv) - 2, by, '#9BA39C');
+        var pc = S.homes.filter(Boolean).length + '/5'; text(pc, 26, by, '#F0C04A');
+        for (var q = 0; q < 5; q++) { ctx.fillStyle = S.homes[q] ? '#F0C04A' : '#3A423C'; ctx.fillRect(40 + q * 3, by + 1, 2, 3); }
         if (S.paused) text('PAUSED', 2, by + 9, '#F0C04A');
 
+        if (S.mode === 'play' && S.msgT > 0 && S.msg) {
+            var mw = textW(S.msg) + 6, mx = Math.round((W - mw) / 2), my = GY + 5 * TILE + 1;
+            ctx.fillStyle = 'rgba(11,14,12,.85)'; ctx.fillRect(mx, my, mw, 9); text(S.msg, mx + 3, my + 2, '#F0C04A');
+        }
         // Screens
         if (S.mode === 'title') panel(function (y) {
             center('HOP ACROSS', y, '#F0C04A', 2); y += 16;
-            center('GET THE FROG HOME', y, '#F5F0E7'); y += 12;
+            center('FILL ALL 5 PONDS', y, '#F5F0E7'); y += 7;
+            center('TO LEVEL UP', y, '#F5F0E7'); y += 10;
             center('TOP 3', y, '#9BA39C'); y += 8;
             S.top.forEach(function (e, i) { center((i + 1) + ' ' + e.n + ' ' + pad(e.s, 5), y, '#F5F0E7'); y += 7; });
             y += 5; if (blink) center('PRESS A TO START', y, '#6BD04F');
-        });
+        }, 84);
         if (S.mode === 'banner') panel(function (y) {
-            center('LEVEL ' + (S.level + 1), y + 6, '#F0C04A', 2); center(L.name, y + 22, '#F5F0E7');
-        }, 40);
+            center('LEVEL ' + (S.level + 1), y + 4, '#F0C04A', 2); center(L.name, y + 19, '#F5F0E7'); center('FILL ALL 5 PONDS', y + 28, '#9BA39C');
+        }, 48);
         if (S.mode === 'entry') panel(function (y) {
             center('NEW HIGH SCORE!', y, blink ? '#F0C04A' : '#F5F0E7'); y += 9;
             center(pad(S.score, 5), y, '#F5F0E7', 2); y += 16;
