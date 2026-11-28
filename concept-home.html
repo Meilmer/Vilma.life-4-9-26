@@ -136,7 +136,8 @@
     /* "I've worked on ___" typewriter */
     .ch-worked { margin-top: .2em; font-size: clamp(1.9rem, 5.2vw, 4.6rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1; color: var(--c-peri); }
     .ch-hero > .wrap { width: 100%; }
-    .ch-rot { display: block; color: var(--c-sand); white-space: nowrap; min-height: 1.25em; }
+    .ch-rot { display: flex; align-items: center; height: 1.35em; overflow: visible; color: var(--c-sand); white-space: nowrap; }   /* fixed height: swapping fonts never moves the page */
+    .ch-rot-text { line-height: 1; }
     .ch-rot-text { display: inline-block; }
     .ch-caret { display: inline-block; width: .06em; height: .9em; margin-left: .06em; vertical-align: -.08em; background: var(--c-sand); animation: ch-blink 1s steps(1) infinite; }
     @keyframes ch-blink { 50% { opacity: 0; } }
