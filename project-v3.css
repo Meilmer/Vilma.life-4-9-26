@@ -724,3 +724,16 @@
     .vr-sprint li:last-child { padding-bottom: 0; }
     .vr-sprint li::before { top: .3rem; left: -8px; }
 }
+
+/* VR testing: scores out of 5 */
+.vr-scores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); }
+.vr-score { display: flex; flex-direction: column; gap: 1rem; }
+.vr-score-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.vr-score-label { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; letter-spacing: -0.02em; color: var(--forest); }
+.vr-score-num { font-size: clamp(2.6rem, 5vw, 3.75rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--forest); font-variant-numeric: tabular-nums; }
+.vr-score.is-low .vr-score-num { color: var(--walnut-text); }
+.vr-score-bar { height: 8px; border-radius: 999px; background: var(--paper-deep); overflow: hidden; }
+.vr-score-bar span { display: block; height: 100%; border-radius: inherit; background: var(--forest); }
+.vr-score.is-low .vr-score-bar span { background: var(--walnut); }
+.vr-score-meaning { color: var(--text-soft); line-height: 1.55; max-width: 34rem; }
+@media (max-width: 760px) { .vr-scores { grid-template-columns: 1fr; } }
