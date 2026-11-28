@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Space+Mono&family=Permanent+Marker&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="preview-v3.css?v=8463461d">
     <script>document.documentElement.classList.add('js');</script>
 
@@ -131,6 +132,23 @@
     .ch-screens img { display: block; width: 78%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 18px 40px rgba(40,69,48,.25); }
     .ch-screens img + img { margin: -18% 0 0 auto; position: relative; }
     .is-navy .ch-card-media { background: var(--c-navy-deep); }
+
+    /* "I've worked on ___" typewriter */
+    .ch-worked { margin-top: .2em; font-size: clamp(1.9rem, 5.2vw, 4.6rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1; color: var(--c-peri); }
+    .ch-hero > .wrap { width: 100%; }
+    .ch-rot { display: block; color: var(--c-sand); white-space: nowrap; min-height: 1.25em; }
+    .ch-rot-text { display: inline-block; }
+    .ch-caret { display: inline-block; width: .06em; height: .9em; margin-left: .06em; vertical-align: -.08em; background: var(--c-sand); animation: ch-blink 1s steps(1) infinite; }
+    @keyframes ch-blink { 50% { opacity: 0; } }
+    .f-hand { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.25em; letter-spacing: 0; }
+    .f-serif { font-family: 'Fraunces', Georgia, serif; font-style: italic; letter-spacing: -0.02em; }
+    .f-mono { font-family: 'Space Mono', ui-monospace, monospace; font-size: .82em; letter-spacing: -0.04em; }
+    .f-marker { font-family: 'Permanent Marker', cursive; font-size: .95em; letter-spacing: 0; }
+    .f-bold { font-weight: 700; letter-spacing: -0.045em; }
+    .ch-hero .ch-hero-lede { margin-top: clamp(1.25rem, 3vw, 2rem); font-size: clamp(1.125rem, 1.8vw, 1.4rem); color: var(--c-soft); }
+    .ch-rot-pause { align-self: flex-start; margin-top: 1rem; min-height: 32px; padding: 0 .85rem; border-radius: 999px; border: 1px solid rgba(224,209,183,.45); background: none; color: #F5F0E7; font: inherit; font-size: .8125rem; cursor: pointer; }
+    .ch-rot-pause:hover { background: rgba(245,240,231,.12); }
+    @media (prefers-reduced-motion: reduce) { .ch-caret { animation: none; } .ch-rot-pause { display: none; } }
     </style>
 </head>
 <body>
@@ -157,9 +175,10 @@
     <main id="main" tabindex="-1">
         <section id="home" class="hero ch-hero" aria-labelledby="hero-title">
             <div class="wrap">
-                <p class="ch-hello">Hi, I’m Vilma <span aria-hidden="true">·</span> UX Researcher, Designer &amp; Illustrator</p>
-                <h1 class="hero-title" id="hero-title"><span class="hero-name">Understand the user.</span><span class="hero-role">Then design what makes sense.</span></h1>
-                <p class="ch-hero-lede">I watch how people really use things, find where they get stuck, and design solutions that fit them.</p>
+                <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span></h1>
+                <p class="ch-worked"><span class="visually-hidden">I’ve worked on learning apps, VR training, app logos, brain games, user testing, T-shirt designs and fashion sketches.</span><span aria-hidden="true">I’ve worked on <span class="ch-rot"><span class="ch-rot-text">learning apps</span><span class="ch-caret"></span></span></span></p>
+                <p class="ch-hero-lede">Understand the user. Then design what makes sense.</p>
+                <button class="ch-rot-pause" type="button" aria-pressed="false">Pause animation</button>
                 <ul class="ch-doors" role="list" aria-label="What I do">
                     <li><a href="#area-research"><span class="ch-door-num">01</span><span class="ch-door-name">UX Research <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Testing, protocols, findings</span></a></li>
                     <li><a href="#area-design"><span class="ch-door-num">02</span><span class="ch-door-name">UX Design <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Flows, wireframes, interfaces</span></a></li>
@@ -378,5 +397,33 @@
     </footer>
 
     <script src="preview-v3.js?v=b83832f4" defer></script>
+
+    <script>
+    // Hero typewriter: types and deletes each phrase in its own typeface. Pausable (WCAG 2.2.2); static when reduced motion is on.
+    (function () {
+        var el = document.querySelector('.ch-rot-text'), btn = document.querySelector('.ch-rot-pause');
+        if (!el) return;
+        var items = [['learning apps','f-hand'],['VR training','f-mono'],['app logos','f-serif'],['brain games','f-marker'],['user testing','f-bold'],['T-shirt designs','f-hand'],['fashion sketches','f-serif']];
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = 'learning apps, VR training & more'; return; }
+        var i = 0, n = 0, deleting = false, paused = false, timer;
+        function tick() {
+            var word = items[i][0];
+            el.className = 'ch-rot-text ' + items[i][1];
+            n += deleting ? -1 : 1;
+            el.textContent = word.slice(0, n);
+            var wait = deleting ? 45 : 85;
+            if (!deleting && n === word.length) { deleting = true; wait = 1500; }
+            else if (deleting && n === 0) { deleting = false; i = (i + 1) % items.length; wait = 300; }
+            timer = setTimeout(function () { if (!paused) tick(); }, wait);
+        }
+        el.textContent = ''; tick();
+        btn.addEventListener('click', function () {
+            paused = !paused;
+            btn.setAttribute('aria-pressed', String(paused));
+            btn.textContent = paused ? 'Play animation' : 'Pause animation';
+            if (!paused) { clearTimeout(timer); tick(); }
+        });
+    })();
+    </script>
 </body>
 </html>
