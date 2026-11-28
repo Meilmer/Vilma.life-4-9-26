@@ -14,53 +14,34 @@
     <script>document.documentElement.classList.add('js');</script>
 
     <style>
-    /* ===== Concept palette: navy, periwinkle, sand, olive ===== */
-    :root {
-        --c-navy: #2B2E57; --c-navy-deep: #1F2142; --c-peri: #ACAFD6; --c-sand: #D6C8AB; --c-olive: #57532B;
-        --paper: #F4EFE6;          /* light sand tint for the page */
-        --paper-deep: #E9E1D1;
-        --linen: #D6C8AB;
-        --forest: #2B2E57;         /* headings, buttons -> navy */
-        --forest-deep: #1F2142;
-        --walnut: #57532B;         /* secondary -> olive (6.9:1 on paper) */
-        --walnut-text: #57532B;
-        --text-soft: #4A4C68;      /* 7.6:1 on paper */
-        --on-forest-soft: #ACAFD6; /* periwinkle on navy, 6:1 */
-        --mist: #ACAFD6;
-        --ink: #2B2E57;
-    }
-    body { background: var(--paper); color: var(--ink); }
-    .nav { background: color-mix(in srgb, var(--c-navy) 96%, transparent); border-bottom-color: transparent; }
-    .nav-logo, .nav-menu a, .nav-toggle { color: #F4EFE6; }
-    .nav-toggle { border-color: color-mix(in srgb, #F4EFE6 45%, transparent); }
-    .nav-menu a[aria-current], .nav-menu a:hover { color: var(--c-peri); }
-    @media (max-width: 860px) { .nav-menu { background: var(--c-navy); } }
+    /* Homepage concept: original palette (forest, walnut, linen, mist, cream) */
+    :root { --c-navy: #34593D; --c-navy-deep: #284530; --c-peri: #A8BCC0; --c-sand: #E0D1B7; --c-olive: #76604B; --c-soft: #D2D5C8; }
 
     /* Hero on navy */
-    .ch-hero { background: var(--c-navy); color: #F4EFE6; padding: clamp(3.5rem, 11vw, 9rem) 0 0; overflow: hidden; }
+    .ch-hero { background: var(--c-navy); color: #F5F0E7; padding: clamp(3.5rem, 11vw, 9rem) 0 0; overflow: hidden; }
     .ch-hero .hero-title { color: var(--c-sand); }
     .ch-hero .hero-name { color: var(--c-sand); }
     .ch-hero .hero-role { color: var(--c-peri); }
-    .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 2.5rem); max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.6; color: #E4E0EE; }
-    .ch-doors { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(172,175,214,.35); }
-    .ch-doors li + li { border-left: 1px solid rgba(172,175,214,.35); }
-    .ch-doors a { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1.5rem 2.25rem; min-height: 9rem; color: #F4EFE6; text-decoration: none; transition: background-color var(--fast) ease; }
+    .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 2.5rem); max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.6; color: #F5F0E7; }
+    .ch-hero .ch-doors { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(224,209,183,.35); }
+    .ch-doors li + li { border-left: 1px solid rgba(224,209,183,.35); }
+    .ch-doors a { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1.5rem 2.25rem; min-height: 9rem; color: #F5F0E7; text-decoration: none; transition: background-color var(--fast) ease; }
     .ch-doors li:first-child a { padding-left: 0; }
-    .ch-door-num { font-size: .875rem; color: var(--c-peri); font-variant-numeric: tabular-nums; }
+    .ch-door-num { font-size: .875rem; color: var(--c-soft); font-variant-numeric: tabular-nums; }
     .ch-door-name { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; display: flex; justify-content: space-between; gap: 1rem; }
-    .ch-door-note { color: #CFCDE0; font-size: .9375rem; }
+    .ch-door-note { color: var(--c-soft); font-size: .9375rem; }
     @media (hover: hover) and (pointer: fine) { .ch-doors a:hover .ch-door-name { color: var(--c-peri); } .ch-doors a:hover .ch-arrow { transform: translateX(4px); } }
     .ch-arrow { transition: transform var(--fast) ease; }
     @media (max-width: 760px) {
-        .ch-doors { grid-template-columns: 1fr; }
-        .ch-doors li + li { border-left: 0; border-top: 1px solid rgba(172,175,214,.35); }
+        .ch-hero .ch-doors { grid-template-columns: 1fr; }
+        .ch-doors li + li { border-left: 0; border-top: 1px solid rgba(224,209,183,.35); }
         .ch-doors a { padding: 1.25rem 0 1.5rem; min-height: 0; }
     }
 
     /* Featured work: three big rows, each on its own colour */
     .ch-featured { padding: var(--section-space) 0; }
-    .ch-eyebrow { font-size: .9375rem; color: var(--c-olive); margin-bottom: .6rem; }
-    .ch-list { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+    .ch-eyebrow { font-size: .9375rem; color: var(--walnut-text); margin-bottom: .6rem; }
+    .ch-featured .ch-list { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
     .ch-card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: 20px; overflow: hidden; min-height: 26rem; }
     .ch-card:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .ch-card:nth-child(even) .ch-card-text { order: 2; }
@@ -72,23 +53,23 @@
     .ch-card p { margin-top: 1rem; line-height: 1.55; max-width: 28rem; }
     .ch-more { font-weight: 500; display: inline-flex; gap: .5rem; align-items: center; }
     .ch-card:hover .ch-arrow { transform: translateX(4px); }
-    .ch-card:focus-within { outline: 3px solid var(--c-navy); outline-offset: 4px; }
+    .ch-card:focus-within { outline: 3px solid var(--forest); outline-offset: 4px; }
     .ch-card-media { position: relative; display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
     .ch-card-media img { display: block; }
 
-    .is-peri { background: var(--c-peri); color: var(--c-navy); }           /* 6:1 */
-    .is-peri .ch-tag, .is-peri .ch-more { color: var(--c-navy); }
-    .is-peri .ch-card-media { background: #9DA0CB; }
-    .is-navy { background: var(--c-navy); color: #F4EFE6; }
-    .is-navy .ch-tag { color: var(--c-peri); }
-    .is-navy p { color: #DAD8E8; }
+    .is-peri { background: var(--c-peri); color: var(--c-navy-deep); }   /* 5.3:1 */
+    .is-peri .ch-tag, .is-peri .ch-more, .is-peri h3 { color: var(--c-navy-deep); }
+    .is-peri .ch-card-media { background: #97ADB2; }
+    .is-navy { background: var(--c-navy); color: #F5F0E7; }
+    .is-navy .ch-tag { color: var(--c-soft); }
+    .is-navy p { color: var(--c-soft); }
     .is-navy .ch-card-media { background: var(--c-navy-deep); }
-    .is-sand { background: var(--c-sand); color: var(--c-navy); }           /* 7.8:1 */
-    .is-sand .ch-tag { color: var(--c-olive); }                              /* 4.75:1 */
-    .is-sand .ch-card-media { background: #CBBC9C; }
+    .is-sand { background: var(--c-sand); color: var(--c-navy-deep); }   /* 7:1 */
+    .is-sand .ch-tag { color: var(--c-navy-deep); }
+    .is-sand .ch-card-media { background: #D5C3A3; }
 
     .ch-phones { display: flex; gap: clamp(.75rem, 2vw, 1.25rem); align-items: flex-start; }
-    .ch-phones img { width: clamp(7.5rem, 14vw, 11.5rem); height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(31,33,66,.25); }
+    .ch-phones img { width: clamp(7.5rem, 14vw, 11.5rem); height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(40,69,48,.22); }
     .ch-phones img:nth-child(2) { margin-top: 2.5rem; }
     .ch-hook { font-size: clamp(1.9rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; color: var(--c-sand); max-width: 12ch; }
     .ch-hook span { display: block; font-weight: 300; color: var(--c-peri); }
@@ -104,27 +85,19 @@
 
     /* The three areas */
     .ch-areas { padding: var(--section-space) 0; background: var(--paper-deep); }
-    .ch-area-grid { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+    .ch-areas .ch-area-grid { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
     .ch-area { border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1.25rem; min-height: 22rem; }
     .ch-area h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
     .ch-area > p { line-height: 1.55; }
     .ch-area ul { list-style: none; margin: auto 0 0; padding: 0; }
     .ch-area li a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 48px; padding: .6rem 0; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 30%, transparent); color: inherit; text-decoration: none; font-weight: 500; }
     @media (hover: hover) and (pointer: fine) { .ch-area li a:hover { text-decoration: underline; text-underline-offset: .25em; } .ch-area li a:hover .ch-arrow { transform: translateX(4px); } }
-    .ch-area.is-navy > p { color: #DAD8E8; }
-    .ch-area.is-olive { background: var(--c-olive); color: #F4EFE6; }       /* 7.8:1 */
-    .ch-area.is-olive > p { color: #EAE4D2; }
-    @media (max-width: 960px) { .ch-area-grid { grid-template-columns: 1fr; } .ch-area { min-height: 0; } }
+    .ch-area.is-navy > p { color: var(--c-soft); }
+    .ch-area.is-olive { background: var(--c-olive); color: #F5F0E7; }   /* 5.2:1 */
+    .ch-area.is-olive > p { color: #F5F0E7; }
+    @media (max-width: 960px) { .ch-areas .ch-area-grid { grid-template-columns: 1fr; } .ch-area { min-height: 0; } }
 
-    /* Palette strip, just for this concept */
-    .ch-swatches { display: flex; gap: .5rem 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
-    .ch-swatches span { display: inline-flex; align-items: center; gap: .45rem; font-size: .8125rem; color: #CFCDE0; }
-    .ch-swatches i { width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid rgba(244,239,230,.4); }
 
-    /* Rest of the page picks up the new tokens; a few tweaks */
-    .contact { background: var(--c-navy); }
-    .footer { background: var(--c-navy-deep); }
-    .section-title, .about .section-title { color: var(--c-navy); }
     </style>
 </head>
 <body>
@@ -153,7 +126,6 @@
             <div class="wrap">
                 <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
                 <p class="ch-hero-lede">I test products with real people, design what they need next, and draw along the way.</p>
-                <div class="ch-swatches" aria-hidden="true"><span><i style="background:#2B2E57"></i>#2B2E57</span><span><i style="background:#ACAFD6"></i>#ACAFD6</span><span><i style="background:#D6C8AB"></i>#D6C8AB</span><span><i style="background:#57532B"></i>#57532B</span></div>
                 <ul class="ch-doors" role="list" aria-label="What I do">
                     <li><a href="#area-research"><span class="ch-door-num">01</span><span class="ch-door-name">UX Research <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Testing, protocols, findings</span></a></li>
                     <li><a href="#area-design"><span class="ch-door-num">02</span><span class="ch-door-name">UX Design <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Flows, wireframes, interfaces</span></a></li>
