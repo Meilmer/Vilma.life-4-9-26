@@ -737,3 +737,26 @@
 .vr-score.is-low .vr-score-bar span { background: var(--walnut); }
 .vr-score-meaning { color: var(--text-soft); line-height: 1.55; max-width: 34rem; }
 @media (max-width: 760px) { .vr-scores { grid-template-columns: 1fr; } }
+
+/* ---------- Skillprint case study ---------- */
+.vr-sprint.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vr-sprint.is-5 li:nth-child(4) { border-top-color: color-mix(in srgb, var(--forest) 25%, var(--paper)); }
+@media (max-width: 760px) { .vr-sprint.is-5 { grid-template-columns: 1fr; } }
+
+.sp-findings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.25rem); }
+.sp-findings li { border-top: 2px solid var(--forest); padding-top: 1.1rem; }
+.sp-find-num { display: block; font-size: clamp(2.2rem, 4.2vw, 3.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--forest); font-variant-numeric: tabular-nums; margin-bottom: .75rem; white-space: nowrap; }
+.sp-findings p { color: var(--text-soft); line-height: 1.5; }
+.sp-find-quote { margin-top: clamp(2.5rem, 5vw, 4rem); max-width: 48rem; }
+@media (max-width: 960px) { .sp-findings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .sp-findings { grid-template-columns: 1fr; } }
+
+.sp-sketch-pair { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.is-deep .cs-frame.is-outlined { background: #fff; }
+
+.sp-phones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.sp-phones .cs-frame { border-radius: 14px; }
+.cs-figure figcaption.sp-cap { flex-direction: column; gap: .25rem; }
+.sp-cap strong { color: var(--forest); font-weight: 600; font-size: 1rem; }
+.sp-cap span { color: var(--text-soft); line-height: 1.45; }
+@media (max-width: 860px) { .sp-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
