@@ -706,3 +706,21 @@
 .vr-close .vr-quote { max-width: 52rem; }
 .vr-close .vr-quote p { font-size: clamp(1.5rem, 3.4vw, 2.6rem); }
 .vr-close-note { margin-top: clamp(2rem, 4vw, 3rem); }
+
+/* VR testing: the 2.5-week sprint as a simple four-step track */
+.vr-sprint { list-style: none; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: sprint; }
+.vr-sprint li { counter-increment: sprint; position: relative; padding: 1.4rem 1.25rem 0 0; border-top: 3px solid var(--forest); display: flex; flex-direction: column; gap: .3rem; }
+.vr-sprint li + li { border-top-color: color-mix(in srgb, var(--forest) 55%, var(--paper)); }
+.vr-sprint li + li + li { border-top-color: color-mix(in srgb, var(--forest) 35%, var(--paper)); }
+.vr-sprint li:last-child { border-top-color: var(--walnut); }
+.vr-sprint li::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 3px #E6EEE7; }
+.vr-sprint li:last-child::before { background: var(--walnut); }
+.vr-sprint-step { font-weight: 600; color: var(--forest); letter-spacing: -0.01em; }
+.vr-sprint-step::before { content: counter(sprint, decimal-leading-zero) "  "; white-space: pre; font-weight: 500; color: var(--walnut-text); font-variant-numeric: tabular-nums; }
+.vr-sprint-note { font-size: .9375rem; color: var(--text-soft); line-height: 1.45; }
+@media (max-width: 760px) {
+    .vr-sprint { grid-template-columns: 1fr; border-left: 3px solid var(--forest); margin-left: 5px; }
+    .vr-sprint li, .vr-sprint li + li, .vr-sprint li + li + li, .vr-sprint li:last-child { border-top: 0; padding: 0 0 1.25rem 1.25rem; }
+    .vr-sprint li:last-child { padding-bottom: 0; }
+    .vr-sprint li::before { top: .3rem; left: -8px; }
+}
