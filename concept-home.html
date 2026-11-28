@@ -98,6 +98,39 @@
     @media (max-width: 960px) { .ch-areas .ch-area-grid { grid-template-columns: 1fr; } .ch-area { min-height: 0; } }
 
 
+
+    /* Bigger, louder hero */
+    .ch-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding-top: clamp(3rem, 8vw, 6rem); --walnut: #A8BCC0; }
+    .ch-hello { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--c-soft); margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+    .ch-hello span { margin: 0 .4em; }
+    .ch-hero .hero-title { font-size: clamp(3rem, 9.6vw, 9rem); line-height: .95; letter-spacing: -0.05em; }
+    .ch-hero .hero-role { display: block; margin-top: .08em; font-size: 1em; font-weight: 300; letter-spacing: -0.05em; line-height: .98; color: var(--c-peri); }
+    .ch-hero-lede { font-size: clamp(1.125rem, 1.8vw, 1.4rem); }
+
+    /* Floating cards, shared by all three featured projects */
+    .ch-stack { position: relative; width: min(100%, 26rem); }
+    .ch-ui { background: #fff; color: #2c3e50; border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 18px 40px rgba(20,35,24,.35); font-size: .875rem; }
+    .ch-ui-a { width: 82%; }
+    .ch-ui-b { width: 82%; margin: .9rem 0 0 auto; position: relative; }
+    .ch-card .ch-ui p { margin-top: 0; max-width: none; }
+    .ch-card .ch-ui .ch-ui-label { color: #536455; }
+    .ch-card .ch-ui .ch-ui-quote { margin-top: 1rem; color: #34593D; }
+    .ch-ui-label { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #536455; margin-bottom: .75rem; }
+    .ch-ui-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: .6rem; }
+    .ch-ui-row b { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; color: #34593D; }
+    .ch-ui-row b.is-low { color: #76604B; }
+    .ch-ui-row small { font-size: .55em; font-weight: 400; color: #76604B; }
+    .ch-ui-bar { height: 6px; border-radius: 99px; background: #EDE5D6; margin-top: .35rem; overflow: hidden; }
+    .ch-ui-bar i { display: block; height: 100%; background: #34593D; border-radius: inherit; }
+    .ch-ui-bar i.is-low { background: #8C735A; }
+    .ch-ui-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #34593D; }
+    .ch-ui-steps li { padding-top: .5rem; padding-right: .25rem; font-size: .75rem; color: #2c3e50; position: relative; }
+    .ch-ui-steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #34593D; }
+    .ch-ui-quote { margin-top: 1rem; font-size: 1.05rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; color: #34593D; }
+    .ch-screens { position: relative; width: min(100%, 30rem); }
+    .ch-screens img { display: block; width: 78%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 18px 40px rgba(40,69,48,.25); }
+    .ch-screens img + img { margin: -18% 0 0 auto; position: relative; }
+    .is-navy .ch-card-media { background: var(--c-navy-deep); }
     </style>
 </head>
 <body>
@@ -124,8 +157,9 @@
     <main id="main" tabindex="-1">
         <section id="home" class="hero ch-hero" aria-labelledby="hero-title">
             <div class="wrap">
-                <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
-                <p class="ch-hero-lede">I test products with real people, design what they need next, and draw along the way.</p>
+                <p class="ch-hello">Hi, I’m Vilma <span aria-hidden="true">·</span> UX Researcher, Designer &amp; Illustrator</p>
+                <h1 class="hero-title" id="hero-title"><span class="hero-name">Understand the user.</span><span class="hero-role">Then design what makes sense.</span></h1>
+                <p class="ch-hero-lede">I watch how people really use things, find where they get stuck, and design solutions that fit them.</p>
                 <ul class="ch-doors" role="list" aria-label="What I do">
                     <li><a href="#area-research"><span class="ch-door-num">01</span><span class="ch-door-name">UX Research <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Testing, protocols, findings</span></a></li>
                     <li><a href="#area-design"><span class="ch-door-num">02</span><span class="ch-door-name">UX Design <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Flows, wireframes, interfaces</span></a></li>
@@ -145,11 +179,18 @@
                     </li>
                     <li class="ch-card is-navy">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Research</span><h3><a href="vr-conduit-testing.html">VR Conduit Bending Trainer</a></h3><p>A 2.5-week testing sprint with electrical students and apprentices, from protocol to a prioritized plan.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><p class="ch-hook" aria-hidden="true">Everyone had fun. <span>Everyone fumbled the tools.</span></p></div>
+                        <div class="ch-card-media" aria-hidden="true"><div class="ch-stack">
+                            <div class="ch-ui ch-ui-a"><p class="ch-ui-label">How it scored</p>
+                                <div class="ch-ui-row"><span>Feedback displays</span><b>5<small>/5</small></b></div><div class="ch-ui-bar"><i style="width:100%"></i></div>
+                                <div class="ch-ui-row"><span>Hand tracking</span><b class="is-low">2.4<small>/5</small></b></div><div class="ch-ui-bar"><i class="is-low" style="width:48%"></i></div></div>
+                            <div class="ch-ui ch-ui-b"><p class="ch-ui-label">2.5-week sprint</p>
+                                <ol class="ch-ui-steps"><li>Protocol</li><li>Recruit</li><li>Test</li><li>Findings</li></ol>
+                                <p class="ch-ui-quote">“Everyone had fun. Everyone fumbled the tools.”</p></div>
+                        </div></div>
                     </li>
-                    <li class="ch-card is-sand is-wide">
-                        <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, backed by research and a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media ch-ei"><img src="img-v3/ei-games-1600.webp?v=a28be75d" width="960" height="251" alt="" loading="lazy"></div>
+                    <li class="ch-card is-sand">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media"><div class="ch-screens"><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" width="1023" height="530" alt="" loading="lazy"><img src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" loading="lazy"></div></div>
                     </li>
                 </ul>
             </div>
