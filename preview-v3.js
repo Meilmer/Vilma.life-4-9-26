@@ -419,5 +419,14 @@
         frog.classList.remove('is-hopping');
         void frog.offsetWidth;
         frog.classList.add('is-hopping');
+        // Easter egg: after the hop, open the Hop Across mini game (its script loads only now)
+        var img = frog.querySelector('img'), src = img ? img.currentSrc || img.src : '';
+        setTimeout(function () {
+            if (window.openFrogGame) { window.openFrogGame(src); return; }
+            var s = document.createElement('script');
+            s.src = 'frog-game.js?v=f8c750c2';
+            s.onload = function () { if (window.openFrogGame) window.openFrogGame(src); };
+            document.head.appendChild(s);
+        }, 450);
     });
 })();
