@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Homepage concept · Vilma Koivisto</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Portfolio of Vilma Koivisto, a UX designer and illustrator focused on user-centred digital products.">
+    <meta name="theme-color" content="#F5F0E7">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="preview-v3.css?v=8463461d">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+    /* ===== Concept palette: navy, periwinkle, sand, olive ===== */
+    :root {
+        --c-navy: #2B2E57; --c-navy-deep: #1F2142; --c-peri: #ACAFD6; --c-sand: #D6C8AB; --c-olive: #57532B;
+        --paper: #F4EFE6;          /* light sand tint for the page */
+        --paper-deep: #E9E1D1;
+        --linen: #D6C8AB;
+        --forest: #2B2E57;         /* headings, buttons -> navy */
+        --forest-deep: #1F2142;
+        --walnut: #57532B;         /* secondary -> olive (6.9:1 on paper) */
+        --walnut-text: #57532B;
+        --text-soft: #4A4C68;      /* 7.6:1 on paper */
+        --on-forest-soft: #ACAFD6; /* periwinkle on navy, 6:1 */
+        --mist: #ACAFD6;
+        --ink: #2B2E57;
+    }
+    body { background: var(--paper); color: var(--ink); }
+    .nav { background: color-mix(in srgb, var(--c-navy) 96%, transparent); border-bottom-color: transparent; }
+    .nav-logo, .nav-menu a, .nav-toggle { color: #F4EFE6; }
+    .nav-toggle { border-color: color-mix(in srgb, #F4EFE6 45%, transparent); }
+    .nav-menu a[aria-current], .nav-menu a:hover { color: var(--c-peri); }
+    @media (max-width: 860px) { .nav-menu { background: var(--c-navy); } }
+
+    /* Hero on navy */
+    .ch-hero { background: var(--c-navy); color: #F4EFE6; padding: clamp(3.5rem, 11vw, 9rem) 0 0; overflow: hidden; }
+    .ch-hero .hero-title { color: var(--c-sand); }
+    .ch-hero .hero-name { color: var(--c-sand); }
+    .ch-hero .hero-role { color: var(--c-peri); }
+    .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 2.5rem); max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.6; color: #E4E0EE; }
+    .ch-doors { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(172,175,214,.35); }
+    .ch-doors li + li { border-left: 1px solid rgba(172,175,214,.35); }
+    .ch-doors a { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1.5rem 2.25rem; min-height: 9rem; color: #F4EFE6; text-decoration: none; transition: background-color var(--fast) ease; }
+    .ch-doors li:first-child a { padding-left: 0; }
+    .ch-door-num { font-size: .875rem; color: var(--c-peri); font-variant-numeric: tabular-nums; }
+    .ch-door-name { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; display: flex; justify-content: space-between; gap: 1rem; }
+    .ch-door-note { color: #CFCDE0; font-size: .9375rem; }
+    @media (hover: hover) and (pointer: fine) { .ch-doors a:hover .ch-door-name { color: var(--c-peri); } .ch-doors a:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-arrow { transition: transform var(--fast) ease; }
+    @media (max-width: 760px) {
+        .ch-doors { grid-template-columns: 1fr; }
+        .ch-doors li + li { border-left: 0; border-top: 1px solid rgba(172,175,214,.35); }
+        .ch-doors a { padding: 1.25rem 0 1.5rem; min-height: 0; }
+    }
+
+    /* Featured work: three big rows, each on its own colour */
+    .ch-featured { padding: var(--section-space) 0; }
+    .ch-eyebrow { font-size: .9375rem; color: var(--c-olive); margin-bottom: .6rem; }
+    .ch-list { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+    .ch-card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: 20px; overflow: hidden; min-height: 26rem; }
+    .ch-card:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .ch-card:nth-child(even) .ch-card-text { order: 2; }
+    .ch-card-text { padding: clamp(1.75rem, 4vw, 3.25rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+    .ch-tag { display: inline-block; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .ch-card h3 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin-top: .75rem; }
+    .ch-card h3 a { color: inherit; text-decoration: none; }
+    .ch-card h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is the link */
+    .ch-card p { margin-top: 1rem; line-height: 1.55; max-width: 28rem; }
+    .ch-more { font-weight: 500; display: inline-flex; gap: .5rem; align-items: center; }
+    .ch-card:hover .ch-arrow { transform: translateX(4px); }
+    .ch-card:focus-within { outline: 3px solid var(--c-navy); outline-offset: 4px; }
+    .ch-card-media { position: relative; display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
+    .ch-card-media img { display: block; }
+
+    .is-peri { background: var(--c-peri); color: var(--c-navy); }           /* 6:1 */
+    .is-peri .ch-tag, .is-peri .ch-more { color: var(--c-navy); }
+    .is-peri .ch-card-media { background: #9DA0CB; }
+    .is-navy { background: var(--c-navy); color: #F4EFE6; }
+    .is-navy .ch-tag { color: var(--c-peri); }
+    .is-navy p { color: #DAD8E8; }
+    .is-navy .ch-card-media { background: var(--c-navy-deep); }
+    .is-sand { background: var(--c-sand); color: var(--c-navy); }           /* 7.8:1 */
+    .is-sand .ch-tag { color: var(--c-olive); }                              /* 4.75:1 */
+    .is-sand .ch-card-media { background: #CBBC9C; }
+
+    .ch-phones { display: flex; gap: clamp(.75rem, 2vw, 1.25rem); align-items: flex-start; }
+    .ch-phones img { width: clamp(7.5rem, 14vw, 11.5rem); height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(31,33,66,.25); }
+    .ch-phones img:nth-child(2) { margin-top: 2.5rem; }
+    .ch-hook { font-size: clamp(1.9rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; color: var(--c-sand); max-width: 12ch; }
+    .ch-hook span { display: block; font-weight: 300; color: var(--c-peri); }
+    .ch-list .ch-card.is-wide { grid-template-columns: 1fr; min-height: 0; }
+    .ch-list .ch-card.is-wide .ch-card-text { order: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+    .ch-card.is-wide .ch-card-media { order: 1; padding: 0; background: none; }
+    .ch-ei img { width: 100%; height: auto; display: block; }
+    @media (max-width: 860px) {
+        .ch-card, .ch-card:nth-child(even) { grid-template-columns: 1fr; min-height: 0; }
+        .ch-card:nth-child(even) .ch-card-text { order: 0; }
+        .ch-card-media { order: -1; }
+    }
+
+    /* The three areas */
+    .ch-areas { padding: var(--section-space) 0; background: var(--paper-deep); }
+    .ch-area-grid { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+    .ch-area { border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1.25rem; min-height: 22rem; }
+    .ch-area h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+    .ch-area > p { line-height: 1.55; }
+    .ch-area ul { list-style: none; margin: auto 0 0; padding: 0; }
+    .ch-area li a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 48px; padding: .6rem 0; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 30%, transparent); color: inherit; text-decoration: none; font-weight: 500; }
+    @media (hover: hover) and (pointer: fine) { .ch-area li a:hover { text-decoration: underline; text-underline-offset: .25em; } .ch-area li a:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-area.is-navy > p { color: #DAD8E8; }
+    .ch-area.is-olive { background: var(--c-olive); color: #F4EFE6; }       /* 7.8:1 */
+    .ch-area.is-olive > p { color: #EAE4D2; }
+    @media (max-width: 960px) { .ch-area-grid { grid-template-columns: 1fr; } .ch-area { min-height: 0; } }
+
+    /* Palette strip, just for this concept */
+    .ch-swatches { display: flex; gap: .5rem 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .ch-swatches span { display: inline-flex; align-items: center; gap: .45rem; font-size: .8125rem; color: #CFCDE0; }
+    .ch-swatches i { width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid rgba(244,239,230,.4); }
+
+    /* Rest of the page picks up the new tokens; a few tweaks */
+    .contact { background: var(--c-navy); }
+    .footer { background: var(--c-navy-deep); }
+    .section-title, .about .section-title { color: var(--c-navy); }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="nav">
+        <nav class="wrap nav-inner" aria-label="Main">
+            <a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#selected">Work</a></li>
+                <li><a href="#areas">Research · Design · Illustration</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work-history">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <section id="home" class="hero ch-hero" aria-labelledby="hero-title">
+            <div class="wrap">
+                <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
+                <p class="ch-hero-lede">I test products with real people, design what they need next, and draw along the way.</p>
+                <div class="ch-swatches" aria-hidden="true"><span><i style="background:#2B2E57"></i>#2B2E57</span><span><i style="background:#ACAFD6"></i>#ACAFD6</span><span><i style="background:#D6C8AB"></i>#D6C8AB</span><span><i style="background:#57532B"></i>#57532B</span></div>
+                <ul class="ch-doors" role="list" aria-label="What I do">
+                    <li><a href="#area-research"><span class="ch-door-num">01</span><span class="ch-door-name">UX Research <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Testing, protocols, findings</span></a></li>
+                    <li><a href="#area-design"><span class="ch-door-num">02</span><span class="ch-door-name">UX Design <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Flows, wireframes, interfaces</span></a></li>
+                    <li><a href="#area-illustration"><span class="ch-door-num">03</span><span class="ch-door-name">Illustration <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Commissions, characters, fashion</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="selected" class="ch-featured" aria-labelledby="selected-title">
+            <div class="wrap">
+                <p class="ch-eyebrow">Hand-picked</p>
+                <h2 class="section-title" id="selected-title">Selected work</h2>
+                <ul class="ch-list" role="list">
+                    <li class="ch-card is-peri">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Research · UX Design</span><h3><a href="skillprint.html">Skillprint</a></h3><p>Everyone skipped the tour, and their scores made no sense. I tested the first-time experience and wireframed the fixes.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media"><div class="ch-phones"><img src="img-v3/sp-v2-home-402.webp?v=6950856c" width="402" height="874" alt="" loading="lazy"><img src="img-v3/sp-v2-game5-402.webp?v=4e3d8cfa" width="402" height="874" alt="" loading="lazy"></div></div>
+                    </li>
+                    <li class="ch-card is-navy">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Research</span><h3><a href="vr-conduit-testing.html">VR Conduit Bending Trainer</a></h3><p>A 2.5-week testing sprint with electrical students and apprentices, from protocol to a prioritized plan.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media"><p class="ch-hook" aria-hidden="true">Everyone had fun. <span>Everyone fumbled the tools.</span></p></div>
+                    </li>
+                    <li class="ch-card is-sand is-wide">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, backed by research and a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media ch-ei"><img src="img-v3/ei-games-1600.webp?v=a28be75d" width="960" height="251" alt="" loading="lazy"></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="areas" class="ch-areas" aria-labelledby="areas-title">
+            <div class="wrap">
+                <p class="ch-eyebrow">Explore more</p>
+                <h2 class="section-title" id="areas-title">Three ways I work</h2>
+                <ul class="ch-area-grid" role="list">
+                    <li class="ch-area is-navy" id="area-research"><h3>UX Research</h3><p>Test protocols and scripts, moderated sessions and findings teams can act on.</p>
+                        <ul role="list"><li><a href="vr-conduit-testing.html">VR Conduit Bending Trainer <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="skillprint.html">Skillprint <span class="ch-arrow" aria-hidden="true">→</span></a></li></ul></li>
+                    <li class="ch-area is-peri" id="area-design"><h3>UX Design</h3><p>Flows, sketches, wireframes and polished interfaces for web and mobile.</p>
+                        <ul role="list"><li><a href="ei-games-game-builder.html">E.I. Games · Game Builder <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="scaly-music-app.html">Scaly Music App <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="skillprint.html">Skillprint wireframes <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="mobile-app-logos.html">Loyal App Redesigns <span class="ch-arrow" aria-hidden="true">→</span></a></li></ul></li>
+                    <li class="ch-area is-olive" id="area-illustration"><h3>Illustration</h3><p>Commissions, social media animation, character design and fashion studies.</p>
+                        <ul role="list"><li><a href="commission-illustrations.html">Freelance <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="personal-work.html">Fashion Design <span class="ch-arrow" aria-hidden="true">→</span></a></li></ul></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about" class="about" aria-labelledby="about-title">
+            <div class="wrap about-grid">
+                <img src="img-v3/about-480.webp?v=c3853c38" srcset="img-v3/about-480.webp?v=c3853c38 480w, img-v3/about-800.webp?v=538cbc06 800w"
+                     sizes="(min-width: 900px) 26rem, 20rem" width="480" height="640"
+                     alt="Portrait of Vilma." class="about-photo" loading="lazy" decoding="async">
+                <div class="about-text">
+                    <h2 class="section-title" id="about-title">About Me</h2>
+                    <p>I’m a passionate UX designer and illustrator who bridges the gap between beautiful aesthetics and user-centered functionality. My approach combines strategic thinking with creative execution, always keeping the user at the center.</p>
+                    <p>With over 5 years of customer service experience, I bring deep empathy and user advocacy to every project. I’m AI-forward, leveraging cutting-edge tools to enhance design workflows and create innovative solutions.</p>
+                    <dl class="about-stats">
+                        <div><dt class="stat-label">Years</dt><dd class="stat-number">3+</dd></div>
+                        <div><dt class="stat-label">Projects</dt><dd class="stat-number">10+</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="work-history" class="experience" aria-labelledby="exp-title">
+            <div class="wrap">
+                <h2 class="section-title" id="exp-title">Experience</h2>
+                <p class="section-hint" id="exp-hint">Select a role to see what I did there.</p>
+                <ul class="roles" role="list">
+                    <li class="role">
+                        <h3 class="role-heading">
+                            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-0">
+                                <span class="role-year">Jun 2026 – Current</span>
+                                <span class="role-main"><span class="role-title">Student Systems Coordinator</span><span class="role-company">Arizona State University, Tempe AZ</span></span>
+                                <span class="role-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="role-body" id="role-0"><div class="role-body-inner">
+                            <ul class="role-points"><li>Identified system bottlenecks and set up straightforward solutions to fix daily operational issues.</li><li>Tracked practical metrics and compiled data into clear reports to help leadership make decisions.</li><li>Kept projects on schedule by assigning tasks, organizing records, and giving direct feedback.</li></ul>
+                        </div></div>
+                    </li>
+                    <li class="role">
+                        <h3 class="role-heading">
+                            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-1">
+                                <span class="role-year">Feb 2024 – Jun 2026</span>
+                                <span class="role-main"><span class="role-title">Fill-In Manager &amp; Restaurant Operations</span><span class="role-company">Brigantine Restaurants, San Diego CA</span></span>
+                                <span class="role-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="role-body" id="role-1"><div class="role-body-inner">
+                            <ul class="role-points"><li>Promoted to fill-in manager within one year in a high-volume environment.</li><li>Applied conflict resolution and leadership to manage high-volume team dynamics under pressure.</li><li>Balanced management and back-of-house responsibilities.</li></ul>
+                        </div></div>
+                    </li>
+                    <li class="role">
+                        <h3 class="role-heading">
+                            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-2">
+                                <span class="role-year">Oct 2025 – Jan 2026</span>
+                                <span class="role-main"><span class="role-title">UX/UI Designer, Game Builder App Redesign</span><span class="role-company">E.I Games, London</span></span>
+                                <span class="role-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="role-body" id="role-2"><div class="role-body-inner">
+                            <ul class="role-points"><li>Led end-to-end UX process from ideation and wireframes to high-fidelity designs.</li><li>Conducted user research and task analysis to optimize complex teacher workflows, reducing friction in the game-building process.</li><li>Architected a scalable design system that ensured visual and functional consistency across the educational platform.</li></ul>
+                            <a class="role-link" href="ei-games-game-builder.html">Go to project<span class="visually-hidden">: E.I. Games Game Builder case study</span> <span aria-hidden="true">→</span></a>
+                        </div></div>
+                    </li>
+                    <li class="role">
+                        <h3 class="role-heading">
+                            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-3">
+                                <span class="role-year">Sep – Oct 2025</span>
+                                <span class="role-main"><span class="role-title">Music Learning App Design</span><span class="role-company">Scaly, Phoenix AZ</span></span>
+                                <span class="role-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="role-body" id="role-3"><div class="role-body-inner">
+                            <ul class="role-points"><li>Full-cycle product design, including persona development, user flows, and the delivery of the final high-fidelity UI.</li><li>Engineered an interactive experience for musicians by iterating on designs through rapid prototyping and direct client collaboration.</li></ul>
+                            <a class="role-link" href="scaly-music-app.html">Go to project<span class="visually-hidden">: Scaly Music App case study</span> <span aria-hidden="true">→</span></a>
+                        </div></div>
+                    </li>
+                    <li class="role">
+                        <h3 class="role-heading">
+                            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-4">
+                                <span class="role-year">2022 – 2024</span>
+                                <span class="role-main"><span class="role-title">Community Manager</span><span class="role-company">Kast, San Diego CA</span></span>
+                                <span class="role-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="role-body" id="role-4"><div class="role-body-inner">
+                            <ul class="role-points"><li>Cultivated engagement for a global community of 4 million members across social platforms, Discord, and newsletters.</li><li>Leveraged community insights and survey data to design strategic product launch communications and inform future design decisions.</li></ul>
+                        </div></div>
+                    </li>
+                    <li class="role">
+                        <h3 class="role-heading">
+                            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-5">
+                                <span class="role-year">2017 – 2022</span>
+                                <span class="role-main"><span class="role-title">Freelance Illustration</span><span class="role-company">San Diego CA</span></span>
+                                <span class="role-icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="role-body" id="role-5"><div class="role-body-inner">
+                            <ul class="role-points"><li>Website illustrations and animations for Moves The Needle (2022)</li><li>Album cover design for musician Bene (2021)</li><li>Fashion marketing illustrations for Feature (2020)</li><li>Book illustrations for Plum Pantry (2017–2018)</li></ul>
+                            <a class="role-link" href="commission-illustrations.html">Go to project<span class="visually-hidden">: Freelance illustration work</span> <span aria-hidden="true">→</span></a>
+                        </div></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills" class="skills" aria-labelledby="skills-title">
+            <div class="wrap">
+                <h2 class="section-title" id="skills-title">Skills</h2>
+                <div class="skills-grid">
+                    <div>
+                        <h3 class="skill-title">Research &amp; Analysis</h3>
+                        <ul class="skill-list"><li>User Research</li><li>Information Architecture</li><li>Visual Design &amp; Typography</li><li>SPSS</li><li>SurveyMonkey</li></ul>
+                    </div>
+                    <div>
+                        <h3 class="skill-title">Design &amp; Prototyping</h3>
+                        <ul class="skill-list"><li>Figma</li><li>Adobe Creative Suite</li><li>Wireframing</li><li>Design Systems</li><li>Interaction Design</li></ul>
+                    </div>
+                    <div>
+                        <h3 class="skill-title">Strategy &amp; Soft Skills</h3>
+                        <ul class="skill-list"><li>QA Testing</li><li>Leadership</li><li>Team Communication</li><li>Conflict Resolution</li><li>Fast-Paced Environments</li></ul>
+                    </div>
+                    <div>
+                        <h3 class="skill-title">Languages</h3>
+                        <ul class="skill-list"><li>English, fluent</li><li><span lang="fi">Suomi</span> (Finnish), proficient</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="education" aria-labelledby="edu-title">
+            <div class="wrap">
+                <h2 class="section-title" id="edu-title">Education</h2>
+                <ul class="edu-list" role="list">
+                    <li class="edu-item"><p class="role-year">Expected Fall 2026</p><div><h3 class="edu-degree">BS Human Systems Engineering</h3><p class="edu-school">Arizona State University</p></div></li>
+                    <li class="edu-item"><p class="role-year">May 2022</p><div><h3 class="edu-degree">Associates in Illustration</h3><p class="edu-school">Palomar College, San Diego, CA</p></div></li>
+                    <li class="edu-item"><p class="role-year">2022 – 2023</p><div><h3 class="edu-degree">Additional Training</h3><p class="edu-school">CGMA: Analytical Figure Drawing, Brainstorm Online: Perspective Bootcamp &amp; Form Language</p></div></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="wrap">
+                <div class="contact-grid">
+                    <div class="contact-intro">
+                        <h2 class="contact-title" id="contact-title">Say hello!</h2>
+                        <p class="contact-description">Got a project in mind? I’d love to hear about it! I’m always excited to work on new things and meet cool people.</p>
+                    </div>
+                    <div class="contact-actions">
+                        <div class="contact-email-row">
+                            <a href="mailto:vilma@koivis.to" class="contact-email">vilma@koivis.to</a>
+                            <button type="button" class="copy-btn" data-copy="vilma@koivis.to" aria-describedby="copy-status">Copy email</button>
+                        </div>
+                        <p class="contact-status visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+                        <ul class="contact-links" role="list">
+                            <li><a href="https://www.linkedin.com/in/Vilma-M-Koivisto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                            <li><a class="resume-btn" href="files-v3/Vilma_Koivisto_CV_2026.pdf?v=2dc941a6" download="Vilma_Koivisto_CV_2026.pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download my resume<span class="visually-hidden"> (PDF, 1.3 MB)</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>&copy; <span class="js-year">2026</span> Vilma. All rights reserved.</p>
+        </div>
+        <button class="frog" type="button" aria-label="Frog: play a ribbit sound"><img class="frog-img" src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button>
+    </footer>
+
+    <script src="preview-v3.js?v=b83832f4" defer></script>
+</body>
+</html>
