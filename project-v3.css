@@ -764,22 +764,34 @@
 .sp-contact-note { margin-top: 1rem; }
 
 /* ---------- ilmi case study ---------- */
-.il-statement { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; color: var(--forest); margin: 1rem 0; text-wrap: balance; }
-.il-insights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
-.il-insights li { border-top: 2px solid var(--forest); padding-top: 1rem; }
-.il-insights h3 { font-size: 1.125rem; font-weight: 600; color: var(--forest); letter-spacing: -0.015em; margin-bottom: .35rem; }
-.il-insights p { color: var(--text-soft); line-height: 1.5; }
-.il-source { margin-top: 2rem; font-size: .875rem; color: var(--walnut-text); }
-@media (max-width: 560px) { .il-insights { grid-template-columns: 1fr; } }
-.il-phones { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.il-glance { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); }
+.il-glance li { background: #fff; border-radius: 16px; padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+.il-glance h3 { font-size: .875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--walnut-text); margin-bottom: .6rem; }
+.il-glance p { color: var(--ink); line-height: 1.55; }
+@media (max-width: 860px) { .il-glance { grid-template-columns: 1fr; } }
+
+.il-shot { border-radius: 18px; overflow: hidden; background: #122D40; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 14px 32px rgba(18,45,64,.14); }
+.il-shot img { display: block; width: 100%; height: auto; }
 .il-note { margin-top: 1.25rem; font-size: .875rem; color: var(--walnut-text); }
+
 .il-change { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding: clamp(2rem, 4vw, 3rem) 0; border-top: 1px solid var(--linen); }
 .il-change:last-child { border-bottom: 1px solid var(--linen); }
 .il-change-text .cs-h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -0.025em; margin: .5rem 0 .75rem; }
-.il-change-text p { color: var(--text-soft); line-height: 1.6; }
+.il-change-text p { color: var(--text-soft); line-height: 1.6; max-width: 26rem; }
+.il-ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.25rem); align-items: start; max-width: 36rem; }
+.il-ba-arrow { align-self: center; color: var(--walnut-text); font-size: 1.25rem; }
+.il-ba-item { margin: 0; }
+.il-ba-tag { display: inline-block; margin-bottom: .6rem; padding: .2rem .65rem; border-radius: 999px; font-size: .8125rem; font-weight: 600; background: var(--paper); color: var(--walnut-text); border: 1px solid var(--linen); }
+.il-ba-tag.is-after { background: var(--forest); color: var(--paper); border-color: var(--forest); }
 @media (max-width: 960px) { .il-change { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .il-ba-arrow { display: none; } .il-ba { grid-template-columns: 1fr 1fr; } }
+
 .cs-section .il-scores { margin-top: clamp(2.5rem, 5vw, 3.5rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .cs-section .il-scores { grid-template-columns: 1fr; } }
-.cs-hero-cta { margin-top: 1.5rem; }
-.il-proto { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; background: var(--forest); color: var(--paper); font-weight: 500; text-decoration: none; transition: background-color var(--fast) ease; }
+.il-after-test { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.il-mini { font-size: .875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--walnut-text); margin-bottom: .75rem; }
+.il-next li { margin-bottom: .4rem; }
+.il-cta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+.il-proto { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; background: var(--forest); color: var(--paper); font-weight: 500; text-decoration: none; transition: background-color var(--fast) ease; }
 @media (hover: hover) and (pointer: fine) { .il-proto:hover { background: var(--forest-deep); } }
+.cs-hero-cta { margin-top: 1.5rem; }
