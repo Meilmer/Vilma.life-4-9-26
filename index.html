@@ -3,15 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Vilma Koivisto · UX Designer &amp; Illustrator</title>
+    <title>Vilma Koivisto · UX Researcher, Designer &amp; Illustrator</title>
     <meta name="description" content="Portfolio of Vilma Koivisto, a UX designer and illustrator focused on user-centred digital products.">
     <meta name="theme-color" content="#F6F0E6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="img-v3/ei-games-1600.webp?v=9bb788f5" imagesrcset="img-v3/ei-games-960.webp?v=a28be75d 960w, img-v3/ei-games-1600.webp?v=9bb788f5 1600w, img-v3/ei-games-2400.webp?v=d7da9418 2400w" imagesizes="(min-width: 1240px) 1112px, 100vw">
     <link rel="stylesheet" href="preview-v3.css?v=d03e627b">
     <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+    /* Homepage concept: original palette (forest, walnut, linen, mist, cream) */
+    :root { --c-navy: #2B1B14; --c-navy-deep: #140C08; --c-peri: #EE6A3C; --c-sand: #EFE2D2; --c-olive: #9E3A1E; --c-soft: #F2D9C4; }
+
+    /* Hero on navy */
+    .ch-hero { background: var(--c-navy); color: #F6F0E6; padding: clamp(3.5rem, 11vw, 9rem) 0 0; overflow: hidden; }
+    .ch-hero .hero-title { color: var(--c-sand); }
+    .ch-hero .hero-name { color: var(--c-sand); }
+    .ch-hero .hero-role { color: var(--c-peri); }
+    .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 2.5rem); max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.6; color: #F6F0E6; }
+    .ch-hero .ch-doors { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(224,209,183,.35); }
+    .ch-doors li + li { border-left: 1px solid rgba(224,209,183,.35); }
+    .ch-doors a { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1.5rem 2.25rem; min-height: 9rem; color: #F6F0E6; text-decoration: none; transition: background-color var(--fast) ease; }
+    .ch-doors li:first-child a { padding-left: 0; }
+    .ch-door-num { font-size: .875rem; color: var(--c-soft); font-variant-numeric: tabular-nums; }
+    .ch-door-name { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; display: flex; justify-content: space-between; gap: 1rem; }
+    .ch-door-note { color: var(--c-soft); font-size: .9375rem; }
+    @media (hover: hover) and (pointer: fine) { .ch-doors a:hover .ch-door-name { color: var(--c-peri); } .ch-doors a:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-arrow { transition: transform var(--fast) ease; }
+    @media (max-width: 760px) {
+        .ch-hero .ch-doors { grid-template-columns: 1fr; }
+        .ch-doors li + li { border-left: 0; border-top: 1px solid rgba(224,209,183,.35); }
+        .ch-doors a { padding: 1.25rem 0 1.5rem; min-height: 0; }
+    }
+
+    /* Featured work: three big rows, each on its own colour */
+    .ch-featured { padding: var(--section-space) 0; }
+    .ch-eyebrow { font-size: .9375rem; color: var(--walnut-text); margin-bottom: .6rem; }
+    .ch-featured .ch-list { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+    .ch-card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: 20px; overflow: hidden; min-height: 26rem; }
+    .ch-card:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .ch-card:nth-child(even) .ch-card-text { order: 2; }
+    .ch-card-text { padding: clamp(1.75rem, 4vw, 3.25rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+    .ch-tag { display: inline-block; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .ch-card h3 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; margin-top: .75rem; }
+    .ch-card h3 a { color: inherit; text-decoration: none; }
+    .ch-card h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is the link */
+    .ch-card p { margin-top: 1rem; line-height: 1.55; max-width: 28rem; }
+    .ch-more { font-weight: 500; display: inline-flex; gap: .5rem; align-items: center; }
+    .ch-card:hover .ch-arrow { transform: translateX(4px); }
+    .ch-card:focus-within { outline: 3px solid var(--forest); outline-offset: 4px; }
+    .ch-card-media { position: relative; display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
+    .ch-card-media img { display: block; }
+
+    .is-peri { background: var(--c-peri); color: var(--c-navy-deep); }   /* 5.3:1 */
+    .is-peri .ch-tag, .is-peri .ch-more, .is-peri h3 { color: var(--c-navy-deep); }
+    .is-peri .ch-card-media { background: #1A100B; }
+    .is-navy { background: var(--c-navy); color: #F6F0E6; }
+    .is-navy .ch-tag { color: var(--c-soft); }
+    .is-navy p { color: var(--c-soft); }
+    .is-navy .ch-card-media { background: var(--c-navy-deep); }
+    .is-sand { background: var(--c-sand); color: var(--c-navy-deep); }   /* 7:1 */
+    .is-sand .ch-tag { color: var(--c-navy-deep); }
+    .is-sand .ch-card-media { background: #E3D0BA; }
+
+    .ch-phones { display: flex; gap: clamp(.75rem, 2vw, 1.25rem); align-items: flex-start; }
+    .ch-phones img { width: clamp(7.5rem, 14vw, 11.5rem); height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(40,69,48,.22); }
+    .ch-phones img:nth-child(2) { margin-top: 2.5rem; }
+    .ch-hook { font-size: clamp(1.9rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; color: var(--c-sand); max-width: 12ch; }
+    .ch-hook span { display: block; font-weight: 300; color: var(--c-peri); }
+    .ch-list .ch-card.is-wide { grid-template-columns: 1fr; min-height: 0; }
+    .ch-list .ch-card.is-wide .ch-card-text { order: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+    .ch-card.is-wide .ch-card-media { order: 1; padding: 0; background: none; }
+    .ch-ei img { width: 100%; height: auto; display: block; }
+    @media (max-width: 860px) {
+        .ch-card, .ch-card:nth-child(even) { grid-template-columns: 1fr; min-height: 0; }
+        .ch-card:nth-child(even) .ch-card-text { order: 0; }
+        .ch-card-media { order: -1; }
+    }
+
+    /* The three areas */
+    .ch-areas { padding: var(--section-space) 0; background: var(--paper-deep); }
+    .ch-areas .ch-area-grid { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+    .ch-area { border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1.25rem; min-height: 22rem; }
+    .ch-area h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+    .ch-area > p { line-height: 1.55; }
+    .ch-area ul { list-style: none; margin: auto 0 0; padding: 0; }
+    .ch-area li a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 48px; padding: .6rem 0; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 30%, transparent); color: inherit; text-decoration: none; font-weight: 500; }
+    @media (hover: hover) and (pointer: fine) { .ch-area li a:hover { text-decoration: underline; text-underline-offset: .25em; } .ch-area li a:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-area.is-navy > p { color: var(--c-soft); }
+    .ch-area.is-olive { background: var(--c-olive); color: #F6F0E6; }   /* 5.2:1 */
+    .ch-area.is-olive > p { color: #F6F0E6; }
+    @media (max-width: 960px) { .ch-areas .ch-area-grid { grid-template-columns: 1fr; } .ch-area { min-height: 0; } }
+
+
+
+    /* Bigger, louder hero */
+    .ch-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding-top: clamp(3rem, 8vw, 6rem); --walnut: #9E3A1E; }
+    .ch-hello { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--c-soft); margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+    .ch-hello span { margin: 0 .4em; }
+    .ch-hero .hero-title { font-size: clamp(3rem, 9.6vw, 9rem); line-height: .95; letter-spacing: -0.05em; }
+    .ch-hero .hero-role { display: block; margin-top: .08em; font-size: 1em; font-weight: 300; letter-spacing: -0.05em; line-height: .98; color: var(--c-peri); }
+    .ch-hero-lede { font-size: clamp(1.125rem, 1.8vw, 1.4rem); }
+
+    /* Floating cards, shared by all three featured projects */
+    .ch-stack { position: relative; width: min(100%, 26rem); }
+    .ch-ui { background: #fff; color: #1A1A1A; border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 18px 40px rgba(20,35,24,.35); font-size: .875rem; }
+    .ch-ui-a { width: 82%; }
+    .ch-ui-b { width: 82%; margin: .9rem 0 0 auto; position: relative; }
+    .ch-card .ch-ui p { margin-top: 0; max-width: none; }
+    .ch-card .ch-ui .ch-ui-label { color: #4A4A4A; }
+    .ch-card .ch-ui .ch-ui-quote { margin-top: 1rem; color: #2B1B14; }
+    .ch-ui-label { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4A4A4A; margin-bottom: .75rem; }
+    .ch-ui-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: .6rem; }
+    .ch-ui-row b { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; color: #2B1B14; }
+    .ch-ui-row b.is-low { color: #9E3A1E; }
+    .ch-ui-row small { font-size: .55em; font-weight: 400; color: #9E3A1E; }
+    .ch-ui-bar { height: 6px; border-radius: 99px; background: #EFE2D2; margin-top: .35rem; overflow: hidden; }
+    .ch-ui-bar i { display: block; height: 100%; background: #2B1B14; border-radius: inherit; }
+    .ch-ui-bar i.is-low { background: #9E3A1E; }
+    .ch-ui-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #2B1B14; }
+    .ch-ui-steps li { padding-top: .5rem; padding-right: .25rem; font-size: .75rem; color: #1A1A1A; position: relative; }
+    .ch-ui-steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #2B1B14; }
+    .ch-ui-quote { margin-top: 1rem; font-size: 1.05rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; color: #2B1B14; }
+    .ch-screens { position: relative; width: min(100%, 30rem); }
+    .ch-screens img { display: block; width: 78%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 18px 40px rgba(40,69,48,.25); }
+    .ch-screens img + img { margin: -18% 0 0 auto; position: relative; }
+    .is-navy .ch-card-media { background: var(--c-navy-deep); }
+
+    /* Hero: name, role, tagline */
+    .ch-hero .hero-role { display: block; margin-top: .3em; font-size: clamp(1.6rem, 4.2vw, 3.6rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1; color: var(--c-peri); }
+    .ch-hero .ch-hero-lede { margin-top: clamp(1.5rem, 3.5vw, 2.5rem); font-size: clamp(1.125rem, 1.8vw, 1.4rem); color: var(--c-soft); }
+    .ch-list .ch-card-media.ch-scene { padding: 0; }
+    .ch-card-media.ch-scene img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block; }
+    .ch-screens.is-outlined img { border: 3px solid #111; border-radius: 10px; }
+    .ch-phones img { border: 4px solid #111; }
+
+    /* ===== Bold refresh: equal featured cards, square corners, solid colour panels ===== */
+    .ch-featured .ch-list .ch-card, .ch-featured .ch-list .ch-card:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 0; height: clamp(26rem, 38vw, 32rem); min-height: 0; }
+    .ch-list .ch-card-media { overflow: hidden; }
+    .ch-list .ch-card-media img { max-height: 100%; }
+    .ch-phones img { box-shadow: none; }
+    .ch-screens img { border-radius: 0; box-shadow: none; }
+    .ch-screens.is-outlined img { border-radius: 0; }
+    .ch-card h3 { font-weight: 700; letter-spacing: -0.045em; }
+    .ch-list .ch-card.is-peri .ch-card-text { background: var(--forest); color: #F6F0E6; }
+    .ch-list .ch-card.is-peri .ch-card-text .ch-tag, .ch-list .ch-card.is-peri .ch-card-text h3, .ch-list .ch-card.is-peri .ch-card-text .ch-more { color: #F6F0E6; }
+    .ch-list .ch-card.is-peri .ch-card-text p { color: #F2D9C4; }
+    .ch-list .ch-card.is-peri .ch-card-media { background: #EFE2D2; }
+    .ch-list .ch-card.is-navy { background: #9E3A1E; }
+    .ch-list .ch-card.is-navy .ch-tag, .ch-list .ch-card.is-navy p { color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-text { background: #1A1A1A; color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-text .ch-tag, .ch-list .ch-card.is-sand .ch-card-text h3, .ch-list .ch-card.is-sand .ch-card-text .ch-more { color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-text p { color: #E6E0D6; }
+    .ch-list .ch-card.is-sand .ch-card-media { background: #EFE2D2; }
+    .ch-card:focus-within { outline-offset: 0; }
+    .ch-area { border-radius: 0; }
+    .ch-hero .ch-doors li + li { border-left-width: 2px; }
+    .ch-hero .ch-doors { border-top-width: 2px; }
+    .ch-hero .hero-title .hero-name { font-weight: 700; }
+    @media (max-width: 860px) { .ch-featured .ch-list .ch-card, .ch-featured .ch-list .ch-card:nth-child(even) { grid-template-columns: 1fr; height: auto; } .ch-list .ch-card-media { height: 18rem; } }
+
+    /* ===== Lingonberry ===== */
+    .ch-card h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+    .ch-hero .hero-title .hero-name { font-family: var(--display); font-weight: 400; letter-spacing: -0.015em; }
+    .ch-hero .hero-role { font-weight: 400; letter-spacing: -0.02em; }
+    .ch-allwork { background: #EE6A3C; color: #2B1B14; padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .ch-allwork .ch-eyebrow { color: #EFE2D2; }
+    .ch-allwork .section-title { color: #F6F0E6; margin: 0; }
+    .ch-allwork-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .ch-allwork-note { margin-top: 1rem; max-width: 34rem; color: #E6E0D6; font-size: 1.0625rem; line-height: 1.6; }
+    .ch-allwork-btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1.05rem 1.6rem; background: #F6F0E6; color: #1A1A1A; font-weight: 600; text-decoration: none; border: 2px solid #F6F0E6; min-height: 44px; transition: background-color var(--fast) ease, color var(--fast) ease; }
+    .ch-allwork-btn .ch-arrow { transition: transform var(--fast) ease; }
+    @media (hover: hover) and (pointer: fine) { .ch-allwork-btn:hover { background: transparent; color: #F6F0E6; } .ch-allwork-btn:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-allwork-btn:active { transform: translateY(1px); }
+    .ch-allwork-btn:focus-visible { outline: 3px solid #F2D9C4; outline-offset: 3px; }
+    /* ===== Sauna ===== */
+    .ch-list .ch-card.is-navy { background: #EE6A3C; }
+    .ch-list .ch-card.is-navy .ch-card-text, .ch-list .ch-card.is-navy .ch-tag, .ch-list .ch-card.is-navy p, .ch-list .ch-card.is-navy h3, .ch-list .ch-card.is-navy h3 a, .ch-list .ch-card.is-navy .ch-more { color: #2B1B14; }
+    .ch-list .ch-card.is-sand .ch-card-text { background: #E3D0BA; color: #2B1B14; }
+    .ch-list .ch-card.is-sand .ch-card-text .ch-tag, .ch-list .ch-card.is-sand .ch-card-text h3, .ch-list .ch-card.is-sand .ch-card-text h3 a, .ch-list .ch-card.is-sand .ch-card-text .ch-more { color: #2B1B14; }
+    .ch-list .ch-card.is-sand .ch-card-text p { color: #3A2A22; }
+    .ch-list .ch-card.is-sand .ch-card-media { background: #F6F0E6; }
+    .ch-allwork .ch-eyebrow, .ch-allwork .section-title, .ch-allwork-note { color: #2B1B14; }
+    .ch-allwork-btn { background: #2B1B14; color: #F6F0E6; border-color: #2B1B14; }
+    @media (hover: hover) and (pointer: fine) { .ch-allwork-btn:hover { background: transparent; color: #2B1B14; } }
+    .ch-allwork-btn:focus-visible { outline-color: #2B1B14; }
+    .ch-hero .hero-role { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+    .ch-hero .hero-title .hero-name { letter-spacing: -0.025em; }
+    .ch-card h3 { letter-spacing: -0.02em; line-height: 1.02; }
+    /* About portrait + viewer */
+    .about-art { margin: 0; width: 100%; max-width: 30rem; }
+    .about-art-box { display: block; width: 100%; aspect-ratio: 4 / 5; padding: clamp(.5rem, 1.5vw, .9rem); border: 0; border-radius: 0; background: #2B1B14; cursor: zoom-in; position: static; height: auto; box-shadow: none; }
+    .about-art-box img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .35s var(--ease); }
+    @media (hover: hover) and (pointer: fine) { .about-art-box:hover { background: #2B1B14; } .about-art-box:hover img { transform: scale(1.02); } }
+    .about-art-cap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-size: .8125rem; color: var(--text-soft); }
+    .about-art-zoom { position: static; display: inline-flex; align-items: center; gap: .4rem; width: auto; height: auto; min-height: 44px; padding: 0 .25rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink); font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .2em; }
+    .about-art-zoom svg { width: 16px; height: 16px; }
+    @media (hover: hover) and (pointer: fine) { .about-art-zoom:hover { text-decoration-color: currentColor; } }
+    .about-art-zoom:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+    @media (max-width: 860px) { .about-art { max-width: 22rem; } }
+    @media (prefers-reduced-motion: reduce) { .about-art-box img { transition: none; } }
+    /* Image viewer (shared with project pages) */
+.lb {
+    width: 100vw; height: 100vh; height: 100dvh;
+    max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: #2B1B14;
+    color: var(--paper);
+    overflow: hidden;
+}
+.lb::backdrop { background: transparent; }
+.lb-stage {
+    position: absolute; inset: 3rem 0 5.5rem;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-in;
+}
+.lb.is-zoomed .lb-stage { cursor: grab; }
+.lb.is-dragging .lb-stage { cursor: grabbing; }
+.lb-img {
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100% - 2rem);
+    width: auto; height: auto;
+    background: #fff;
+    transform-origin: 0 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.lb-bar {
+    position: absolute; left: 50%; bottom: 1rem;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: .25rem;
+    padding: .3rem;
+    background: var(--paper);
+    border-radius: 999px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+}
+.lb-bar button {
+    min-width: 44px; height: 44px; padding: 0 .9rem;
+    border: 0; border-radius: 999px;
+    background: none; color: var(--forest);
+    font-size: 1.35rem; font-weight: 500; line-height: 1;
+    cursor: pointer;
+}
+.lb-bar .lb-fit { font-size: .9rem; }
+.lb-bar .lb-close { background: var(--forest); color: var(--paper); font-size: 1.5rem; margin-left: .25rem; }
+@media (hover: hover) and (pointer: fine) { .lb-bar button:not(.lb-close):hover { background: var(--paper-deep); } }
+.lb-bar button:disabled { opacity: .35; cursor: default; }
+.lb-level { min-width: 3.5rem; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.lb :focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+.lb .lb-close:focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 5px var(--forest); }
+.lb-hint { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); font-size: .85rem; color: var(--linen); white-space: nowrap; }
+@media (max-width: 480px) { .lb-hint { display: none; } .lb-stage { top: 0; } }
+    .lb-img { background: transparent; }
+    /* ===== Warm poster: orange as accent only ===== */
+    .ch-card h3, .ch-hero .hero-title .hero-name { font-weight: 800; letter-spacing: -0.035em; }
+    .ch-hero .hero-role { font-weight: 700; letter-spacing: -0.025em; }
+    .ch-tag, .ch-ui-label { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+    .ch-list .ch-card.is-navy { background: #E3D0BA; }
+    .ch-list .ch-card.is-sand .ch-card-text { background: #2B1B14; color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-text .ch-tag, .ch-list .ch-card.is-sand .ch-card-text h3, .ch-list .ch-card.is-sand .ch-card-text h3 a, .ch-list .ch-card.is-sand .ch-card-text .ch-more { color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-text p { color: #E6E0D6; }
+    .ch-list .ch-card.is-sand .ch-card-media { background: #EFE2D2; }
+    .ch-list .ch-card.is-peri .ch-card-text .ch-tag, .ch-list .ch-card.is-sand .ch-card-text .ch-tag { color: #EE6A3C; }
+    .ch-allwork { background: #2B1B14; color: #F6F0E6; }
+    .ch-allwork .ch-eyebrow { color: #EE6A3C; }
+    .ch-allwork .section-title { color: #F6F0E6; }
+    .ch-allwork-note { color: #E6E0D6; }
+    .ch-allwork-btn { background: #EE6A3C; color: #2B1B14; border-color: #EE6A3C; }
+    @media (hover: hover) and (pointer: fine) { .ch-allwork-btn:hover { background: transparent; color: #EE6A3C; } }
+    .ch-allwork-btn:focus-visible { outline-color: #EE6A3C; }
+    /* About: sketch on kraft, centred, no viewer */
+    .about-art-box { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: clamp(1.25rem, 4vw, 2.5rem); background: #E3D0BA; cursor: default; }
+    .about-art-box img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    @media (hover: hover) and (pointer: fine) { .about-art-box:hover { background: #E3D0BA; } .about-art-box:hover img { transform: none; } }
+    /* About: LinkedIn beside the stats */
+    .about-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--linen); }
+    .about-meta .about-stats { margin-top: 0; padding-top: 0; border-top: 0; }
+    .about-li { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem; border: 2px solid #2B1B14; color: #2B1B14; font-weight: 600; text-decoration: none; transition: background-color var(--fast) ease, color var(--fast) ease; }
+    .about-li-arrow { transition: transform var(--fast) ease; }
+    @media (hover: hover) and (pointer: fine) { .about-li:hover { background: #2B1B14; color: #F6F0E6; } .about-li:hover .about-li-arrow { transform: translate(2px, -2px); } }
+    .about-li:active { transform: translateY(1px); }
+    .about-li:focus-visible { outline: 3px solid #2B1B14; outline-offset: 3px; }
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -24,8 +300,8 @@
                 <span class="nav-toggle-label">Menu</span>
             </button>
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#work">UX Work</a></li>
-                <li><a href="#illustration">Illustration</a></li>
+                <li><a href="#selected">Work</a></li>
+                <li><a href="work.html">All work</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#work-history">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -35,100 +311,67 @@
     </header>
 
     <main id="main" tabindex="-1">
-        <section id="home" class="hero" aria-labelledby="hero-title">
+        <section id="home" class="hero ch-hero" aria-labelledby="hero-title">
             <div class="wrap">
-                <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Designer &amp; Illustrator</span></h1>
-                <div class="hero-foot">
-                    <p class="hero-description">I create digital experiences that balance creativity with user-centered design, transforming complex problems into intuitive solutions.</p>
-                    <div class="hero-actions">
-                        <a href="#work" class="btn btn-primary">View my work</a>
-                        <a href="#contact" class="btn btn-quiet">Get in touch</a>
-                    </div>
-                </div>
+                <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
+                <p class="ch-hero-lede">Curious about people, careful with the details.</p>
+                <ul class="ch-doors" role="list" aria-label="What I do">
+                    <li><a href="work.html#research"><span class="ch-door-num">01</span><span class="ch-door-name">UX Research <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Testing, protocols, findings</span></a></li>
+                    <li><a href="work.html#design"><span class="ch-door-num">02</span><span class="ch-door-name">UX Design <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Flows, wireframes, interfaces</span></a></li>
+                    <li><a href="work.html#illustration"><span class="ch-door-num">03</span><span class="ch-door-name">Illustration <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Commissions, characters, fashion</span></a></li>
+                </ul>
             </div>
         </section>
 
-        <section id="work" class="work" aria-labelledby="work-title">
+        <section id="selected" class="ch-featured" aria-labelledby="selected-title"><span id="work"></span>
             <div class="wrap">
-                <h2 class="section-title" id="work-title">UX Work</h2>
-                <ul class="work-grid" role="list">
-                    <li class="card is-feature">
-                        <div class="card-frame">
-                            <img src="img-v3/ei-games-1600.webp?v=9bb788f5"
-                                 srcset="img-v3/ei-games-960.webp?v=a28be75d 960w, img-v3/ei-games-1600.webp?v=9bb788f5 1600w, img-v3/ei-games-2400.webp?v=d7da9418 2400w"
-                                 sizes="(min-width: 1240px) 1112px, 100vw"
-                                 width="1600" height="419"
-                                 alt="Three tablets showing the Game Builder: a folder library, a History 400 course and a question editor."
-                                 fetchpriority="high" decoding="async">
-                        </div>
-                        <h3 class="card-title"><a href="ei-games-game-builder.html" class="card-link">E.I. Games · Game Builder</a></h3>
-                        <p class="card-tags">UX / UI, EdTech, Product design</p>
+                <p class="ch-eyebrow">Hand-picked</p>
+                <h2 class="section-title" id="selected-title">Selected work</h2>
+                <ul class="ch-list" role="list">
+                    <li class="ch-card is-peri">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Research · UX Design</span><h3><a href="skillprint.html">Skillprint</a></h3><p>Everyone skipped the tour, and their scores made no sense. I tested the first-time experience and wireframed the fixes.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media"><div class="ch-phones"><img src="img-v3/sp-v2-home-402.webp?v=6950856c" width="402" height="874" alt="" decoding="async"><img src="img-v3/sp-v2-game5-402.webp?v=4e3d8cfa" width="402" height="874" alt="" decoding="async"></div></div>
                     </li>
-                    <li class="card">
-                        <div class="card-frame">
-                            <img src="img-v3/scaly-720.webp?v=07fa187d" srcset="img-v3/scaly-720.webp?v=07fa187d 720w, img-v3/scaly-1200.webp?v=e408e511 1200w"
-                                 sizes="(min-width: 900px) 50vw, 100vw" width="720" height="359"
-                                 alt="Scaly music app screens on a patterned background." loading="lazy" decoding="async">
-                        </div>
-                        <h3 class="card-title"><a href="scaly-music-app.html" class="card-link">Scaly Music App</a></h3>
-                        <p class="card-tags">UX Design, Music Education, Mobile App</p>
+                    <li class="ch-card is-navy">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Research</span><h3><a href="vr-conduit-testing.html">VR Conduit Bending Trainer</a></h3><p>A 2.5-week testing sprint with electrical students and apprentices, from protocol to a prioritized plan.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media ch-scene" aria-hidden="true"><img src="img-v3/vr-scene-900.webp?v=7ff04ddf" srcset="img-v3/vr-scene-900.webp?v=7ff04ddf 900w, img-v3/vr-scene-1600.webp?v=d7d6844b 1600w" sizes="(min-width: 1000px) 36rem, 100vw" width="900" height="506" alt="" decoding="async"></div>
                     </li>
-                    <li class="card">
-                        <div class="card-frame">
-                            <img src="img-v3/loyal-720.webp?v=65def8ee" srcset="img-v3/loyal-720.webp?v=65def8ee 720w, img-v3/loyal-1200.webp?v=3711e85b 1200w"
-                                 sizes="(min-width: 900px) 50vw, 100vw" width="720" height="383"
-                                 alt="A collection of redesigned mobile app icons." loading="lazy" decoding="async">
-                        </div>
-                        <h3 class="card-title"><a href="mobile-app-logos.html" class="card-link">Loyal App Redesigns</a></h3>
-                        <p class="card-tags">Logo Design, Brand Identity, Mobile Apps</p>
+                    <li class="ch-card is-sand">
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media"><div class="ch-screens is-outlined"><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" width="1023" height="530" alt="" loading="lazy" decoding="async"><img src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" loading="lazy" decoding="async"></div></div>
                     </li>
                 </ul>
-                <p class="work-more">See more of my work on <a class="text-link" href="https://www.figma.com/design/4xMJXX2lDwUTSmAfzx9rxB/Vilma-Figma-Portfolio?node-id=1-56694&amp;t=NnYY9jGuqxiaJ5Eg-1" target="_blank" rel="noopener">Figma<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
             </div>
         </section>
 
-        <section id="illustration" class="illustration" aria-labelledby="ill-title">
-            <div class="wrap">
-                <div class="ill-head">
-                    <h2 class="ill-title" id="ill-title">Illustration</h2>
-                    <p class="ill-intro">Alongside UX, I illustrate for clients and for myself.</p>
+        <section id="all-work" class="ch-allwork" aria-labelledby="allwork-title">
+            <div class="wrap ch-allwork-inner">
+                <div>
+                    <p class="ch-eyebrow">There's more</p>
+                    <h2 class="section-title" id="allwork-title">View all work</h2>
+                    <p class="ch-allwork-note">Eight projects across UX research, UX design and illustration, from ilmi and Scaly to freelance commissions and fashion.</p>
                 </div>
-                <ul class="work-grid ill-grid" role="list">
-                    <li class="card">
-                        <div class="card-frame">
-                            <img src="img-v3/freelance-720.webp?v=1a707971" srcset="img-v3/freelance-720.webp?v=1a707971 720w, img-v3/freelance-1200.webp?v=21c7f8fc 1200w"
-                                 sizes="(min-width: 720px) 50vw, 100vw" width="720" height="344"
-                                 alt="A selection of commissioned illustrations." loading="lazy" decoding="async">
-                        </div>
-                        <h3 class="card-title"><a href="commission-illustrations.html" class="card-link">Freelance</a></h3>
-                        <p class="card-tags">Illustration, Client Work, Social Media</p>
-                    </li>
-                    <li class="card">
-                        <div class="card-frame">
-                            <img src="img-v3/fashion-720.webp?v=52dd22e3" srcset="img-v3/fashion-720.webp?v=52dd22e3 720w, img-v3/fashion-1200.webp?v=7964d28b 1200w"
-                                 sizes="(min-width: 720px) 50vw, 100vw" width="720" height="344"
-                                 alt="Fashion design sketches." loading="lazy" decoding="async">
-                        </div>
-                        <h3 class="card-title"><a href="personal-work.html" class="card-link">Fashion Design</a></h3>
-                        <p class="card-tags">Fashion, Sketching, Creative</p>
-                    </li>
-                </ul>
+                <a class="ch-allwork-btn" href="work.html">See all eight projects <span class="ch-arrow" aria-hidden="true">→</span></a>
             </div>
         </section>
 
         <section id="about" class="about" aria-labelledby="about-title">
             <div class="wrap about-grid">
-                <img src="img-v3/about-480.webp?v=c3853c38" srcset="img-v3/about-480.webp?v=c3853c38 480w, img-v3/about-800.webp?v=538cbc06 800w"
-                     sizes="(min-width: 900px) 26rem, 20rem" width="480" height="640"
-                     alt="Portrait of Vilma." class="about-photo" loading="lazy" decoding="async">
+                <figure class="about-art">
+                    <div class="about-art-box"><img src="img-v3/about-sketch-1000.webp?v=c263f32b" width="1016" height="790" alt="Ink sketch of Vilma, a self-portrait with long hair parted to the side." loading="lazy" decoding="async"></div>
+                    <figcaption class="about-art-cap">Self-portrait, ink on a sticky note</figcaption>
+                </figure>
                 <div class="about-text">
                     <h2 class="section-title" id="about-title">About Me</h2>
                     <p>I’m a UX designer and illustrator who pairs careful research with a good eye, always keeping the user at the centre.</p>
                     <p>Five years in customer service taught me empathy for users. I also use AI tools to speed up how I design.</p>
-                    <dl class="about-stats">
-                        <div><dt class="stat-label">Years</dt><dd class="stat-number">3+</dd></div>
-                        <div><dt class="stat-label">Projects</dt><dd class="stat-number">10+</dd></div>
-                    </dl>
+                    <div class="about-meta">
+                        <dl class="about-stats">
+                            <div><dt class="stat-label">Years</dt><dd class="stat-number">3+</dd></div>
+                            <div><dt class="stat-label">Projects</dt><dd class="stat-number">10+</dd></div>
+                        </dl>
+                        <a class="about-li" href="https://www.linkedin.com/in/Vilma-M-Koivisto" target="_blank" rel="noopener">Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span class="about-li-arrow" aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
             </div>
         </section>
