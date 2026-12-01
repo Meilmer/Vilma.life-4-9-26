@@ -753,3 +753,14 @@ section { padding: var(--section-space) 0; }
 .tool-chips { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .tool-chips li { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 1rem 0 .8rem; border: 1px solid var(--linen); border-radius: 999px; background: #fff; color: var(--ink); font-size: .9375rem; }
 .tool-chips svg { color: var(--forest); flex: none; }
+
+/* ===================== Bold refresh: square corners, flat, stronger type ===================== */
+:root { --r: 0px; }
+.section-title { font-weight: 700; letter-spacing: -0.05em; }
+.cs-h2 { font-weight: 700; letter-spacing: -0.04em; }
+.about-photo { border-radius: 0; }
+.resume-btn, .copy-btn, .contact-links a, .nav-toggle, .tool-chips li, .ch-rot-pause { border-radius: 2px; }
+.tool-chips li { background: none; border-color: var(--forest); }
+.roles { border-top: 3px solid var(--forest); }
+.role-icon { border-radius: 2px; }
+.skill-title { border-bottom-width: 3px; border-bottom-color: var(--forest); }

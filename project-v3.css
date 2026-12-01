@@ -848,3 +848,18 @@
 .pw-sub { margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.25rem; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--forest); }
 .wk-screens.is-outlined img { border: 3px solid #111; border-radius: 9px; }
 .wk-screens.is-device img { background: none; border-radius: 0; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(40,69,48,.25)); }
+
+/* ===================== Bold refresh (project pages) ===================== */
+.cs-back, .il-proto, .wk-filters button, .il-ba-tag, .anim-toggle, .zoom-btn { border-radius: 2px; }
+.cs-frame, .cs-frame.is-outlined, .is-white .cs-frame.is-outlined, .anim-video { border-radius: 0; }
+.il-glance li { border-radius: 0; border-top: 3px solid var(--forest); }
+.wk-link { border-radius: 0; box-shadow: none; border: 2px solid var(--forest); }
+@media (hover: hover) and (pointer: fine) { .wk-link:hover { transform: none; box-shadow: none; background: var(--paper-deep); } }
+.wk-cover { border-bottom: 2px solid var(--forest); }
+.wk-tile, .wk-ui { border-radius: 0; box-shadow: none; border: 2px solid #111; }
+.wk-screens img { border-radius: 0; box-shadow: none; }
+.wk-screens.is-outlined img { border-radius: 0; }
+.wk-phones img { box-shadow: none; }
+.vr-score-bar, .vr-score-bar span, .wk-ui-bar, .wk-ui-bar i { border-radius: 0; }
+.il-shot { border-radius: 18px; box-shadow: none; }
+.wk-cover.is-mist { background: #A8BCC0; } .wk-cover.is-linen { background: #E0D1B7; }
