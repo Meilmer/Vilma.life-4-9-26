@@ -135,7 +135,11 @@
     /* Hero: name, role, tagline */
     .ch-hero .hero-role { display: block; margin-top: .3em; font-size: clamp(1.6rem, 4.2vw, 3.6rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1; color: var(--c-peri); }
     .ch-hero .ch-hero-lede { margin-top: clamp(1.5rem, 3.5vw, 2.5rem); font-size: clamp(1.125rem, 1.8vw, 1.4rem); color: var(--c-soft); }
-    .ch-list .ch-card-media.ch-media-mist { background: #A8BCC0; }
+    .ch-list .ch-card-media.ch-scene { padding: 0; }
+    .ch-card-media.ch-scene img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block; }
+    .ch-list .ch-card-media.ch-ei { padding: 0; }
+    .ch-card-media.ch-ei img { width: 100%; height: auto; display: block; }
+    .ch-phones img { border: 4px solid #111; }
     </style>
 </head>
 <body>
@@ -183,11 +187,11 @@
                     </li>
                     <li class="ch-card is-navy">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Research</span><h3><a href="vr-conduit-testing.html">VR Conduit Bending Trainer</a></h3><p>A 2.5-week testing sprint with electrical students and apprentices, from protocol to a prioritized plan.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media ch-media-mist" aria-hidden="true"><div class="ch-screens"><img src="img-v3/cov-vr-welcome.webp?v=f82922b7" width="720" height="405" alt="" decoding="async"><img src="img-v3/cov-vr-cart.webp?v=9386f450" width="720" height="405" alt="" decoding="async"></div></div>
+                        <div class="ch-card-media ch-scene" aria-hidden="true"><img src="img-v3/vr-scene-900.webp?v=7ff04ddf" srcset="img-v3/vr-scene-900.webp?v=7ff04ddf 900w, img-v3/vr-scene-1600.webp?v=d7d6844b 1600w" sizes="(min-width: 1000px) 36rem, 100vw" width="900" height="506" alt="" decoding="async"></div>
                     </li>
                     <li class="ch-card is-sand">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><div class="ch-screens"><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" width="1023" height="530" alt="" decoding="async"><img src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" decoding="async"></div></div>
+                        <div class="ch-card-media ch-ei" style="background:#B8A0A8"><img src="img-v3/ei-games-960.webp?v=a28be75d" srcset="img-v3/ei-games-960.webp?v=a28be75d 960w, img-v3/ei-games-1600.webp?v=9bb788f5 1600w" sizes="(min-width: 1000px) 36rem, 100vw" width="960" height="251" alt="" loading="lazy" decoding="async"></div>
                     </li>
                 </ul>
             </div>
