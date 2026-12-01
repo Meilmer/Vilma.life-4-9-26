@@ -390,13 +390,13 @@
     width: 100vw; height: 100vh; height: 100dvh;
     max-width: none; max-height: none;
     margin: 0; padding: 0; border: 0;
-    background: rgba(24, 38, 28, .94);
+    background: #2B1B14;
     color: var(--paper);
     overflow: hidden;
 }
 .lb::backdrop { background: transparent; }
 .lb-stage {
-    position: absolute; inset: 0 0 5.5rem;
+    position: absolute; inset: 3rem 0 5.5rem;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
     touch-action: none;
@@ -437,7 +437,7 @@
 .lb :focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
 .lb .lb-close:focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 5px var(--forest); }
 .lb-hint { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); font-size: .85rem; color: var(--linen); white-space: nowrap; }
-@media (max-width: 480px) { .lb-hint { display: none; } }
+@media (max-width: 480px) { .lb-hint { display: none; } .lb-stage { top: 0; } }
 
 /* ---------- Consistent image sizes ---------- */
 /* Single landscape images: 48rem (768px). Tall single images: 32rem. Grids use the full content width. */
