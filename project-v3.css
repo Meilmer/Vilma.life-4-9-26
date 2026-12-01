@@ -842,4 +842,5 @@
 /* ilmi: how preferences work */
 .il-pref-steps { counter-reset: pref; }
 .il-pref-steps .sp-cap strong::before { counter-increment: pref; content: counter(pref) ". "; color: var(--walnut-text); }
-.wk-cover.is-scene img { object-position: 40% 50%; }
+.wk-tile { background: #fff; border-radius: 14px; padding: 6%; width: 78%; box-shadow: 0 12px 26px rgba(40,69,48,.22); }
+.wk-tile img { display: block; width: 100%; height: auto; }
