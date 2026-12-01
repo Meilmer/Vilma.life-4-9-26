@@ -781,3 +781,21 @@ h1, h2, .hero-name, .section-title, .contact-title { letter-spacing: -0.02em; }
 h1, h2, .hero-name, .section-title, .contact-title, .nav-logo { font-weight: 800; letter-spacing: -0.035em; font-optical-sizing: auto; }
 .nav-logo { letter-spacing: -0.02em; }
 .nav-cat { text-transform: none; letter-spacing: 0; font-size: .8125rem; }
+
+/* Experience: quiet chevron instead of the boxed plus (the whole row is the button) */
+.role-icon { width: 44px; height: 44px; border: 0; border-radius: 0; background: none; display: flex; align-items: center; justify-content: center; }
+.role-icon::after { content: none; }
+.role-icon::before {
+    position: static; margin: 0; width: 11px; height: 11px;
+    border: 0; border-right: 2.5px solid var(--forest); border-bottom: 2.5px solid var(--forest);
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform var(--med) var(--ease);
+}
+.role-head[aria-expanded="true"] .role-icon { background: none; }
+.role-head[aria-expanded="true"] .role-icon::before { border-color: var(--forest); transform: translateY(3px) rotate(-135deg); }
+@media (hover: hover) and (pointer: fine) {
+    .role-head:hover .role-icon { background: none; }
+    .role-head:hover .role-icon::before { border-color: #9E3A1E; }
+}
+@media (forced-colors: active) { .role-icon::before { border-color: ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .role-icon::before { transition: none; } }
