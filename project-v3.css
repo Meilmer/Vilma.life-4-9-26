@@ -908,3 +908,7 @@
 .il-proto.is-secondary { background: transparent; color: var(--forest); box-shadow: inset 0 0 0 2px var(--forest); }
 @media (hover: hover) and (pointer: fine) { .il-proto.is-secondary:hover { background: var(--forest); color: var(--paper); } }
 .il-proto-meta { font-size: .75rem; font-weight: 600; padding: .1rem .35rem; border: 1px solid currentColor; line-height: 1.2; }
+
+/* Section bands: tones far enough apart to read as separate sections */
+.cs-section.is-glance { background: #E3D0BA; }
+.is-glance .glance-card, .is-glance .glance-steps li { border-color: #CDB596; }
