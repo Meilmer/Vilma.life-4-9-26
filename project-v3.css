@@ -846,3 +846,4 @@
 .wk-tile img { display: block; width: 100%; height: auto; }
 .wk-phones.is-outlined img { border: 4px solid #111; border-radius: 14px; }
 .wk-cover.is-ei img { display: block; width: 100%; height: auto; }
+.pw-sub { margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.25rem; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--forest); }
