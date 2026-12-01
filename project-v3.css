@@ -902,3 +902,9 @@
 /* Fashion: self-portrait painting on tar so the transparent edges read cleanly */
 .pw-portrait .cs-frame { background: #2B1B14; padding: clamp(.75rem, 2vw, 1.25rem); }
 .pw-portrait .cs-frame img { background: transparent; }
+
+/* ilmi: two closing buttons, prototype primary, presentation secondary */
+.il-cta-btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+.il-proto.is-secondary { background: transparent; color: var(--forest); box-shadow: inset 0 0 0 2px var(--forest); }
+@media (hover: hover) and (pointer: fine) { .il-proto.is-secondary:hover { background: var(--forest); color: var(--paper); } }
+.il-proto-meta { font-size: .75rem; font-weight: 600; padding: .1rem .35rem; border: 1px solid currentColor; line-height: 1.2; }
