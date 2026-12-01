@@ -5,20 +5,24 @@
 .cs-back {
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
+    gap: .55rem;
     min-height: 44px;
-    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    padding: 0 1.15rem 0 .95rem;
+    margin-bottom: clamp(2.25rem, 6vw, 4rem);
+    border: 1px solid var(--forest);
+    border-radius: 999px;
     color: var(--forest);
-    font-size: .9375rem;
+    font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
+    transition: background-color var(--fast) ease, color var(--fast) ease;
 }
 .cs-back span[aria-hidden] { transition: transform var(--fast) ease; }
 @media (hover: hover) and (pointer: fine) {
-    .cs-back:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .cs-back:hover { background: var(--forest); color: var(--paper); }
     .cs-back:hover span[aria-hidden] { transform: translateX(-3px); }
 }
-.cs-eyebrow { font-size: .9375rem; color: var(--walnut-text); margin-bottom: .75rem; }
+.cs-eyebrow { font-size: .875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--walnut-text); margin-bottom: 1rem; }
 .cs-title {
     font-size: clamp(2.5rem, 8vw, 6.5rem);
     font-weight: 600;
@@ -834,3 +838,7 @@
 .wk-more span { display: inline-block; transition: transform var(--fast) ease; }
 @media (max-width: 1000px) { .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .wk-grid { grid-template-columns: 1fr; } }
+
+/* ilmi: how preferences work */
+.il-pref-steps { counter-reset: pref; }
+.il-pref-steps .sp-cap strong::before { counter-increment: pref; content: counter(pref) ". "; color: var(--walnut-text); }
