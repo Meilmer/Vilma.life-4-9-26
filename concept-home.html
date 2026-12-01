@@ -280,6 +280,14 @@
     .about-art-box { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: clamp(1.25rem, 4vw, 2.5rem); background: #E3D0BA; cursor: default; }
     .about-art-box img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
     @media (hover: hover) and (pointer: fine) { .about-art-box:hover { background: #E3D0BA; } .about-art-box:hover img { transform: none; } }
+    /* About: LinkedIn beside the stats */
+    .about-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--linen); }
+    .about-meta .about-stats { margin-top: 0; padding-top: 0; border-top: 0; }
+    .about-li { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem; border: 2px solid #2B1B14; color: #2B1B14; font-weight: 600; text-decoration: none; transition: background-color var(--fast) ease, color var(--fast) ease; }
+    .about-li-arrow { transition: transform var(--fast) ease; }
+    @media (hover: hover) and (pointer: fine) { .about-li:hover { background: #2B1B14; color: #F6F0E6; } .about-li:hover .about-li-arrow { transform: translate(2px, -2px); } }
+    .about-li:active { transform: translateY(1px); }
+    .about-li:focus-visible { outline: 3px solid #2B1B14; outline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -358,10 +366,13 @@
                     <h2 class="section-title" id="about-title">About Me</h2>
                     <p>I’m a UX designer and illustrator who pairs careful research with a good eye, always keeping the user at the centre.</p>
                     <p>Five years in customer service taught me empathy for users. I also use AI tools to speed up how I design.</p>
-                    <dl class="about-stats">
-                        <div><dt class="stat-label">Years</dt><dd class="stat-number">3+</dd></div>
-                        <div><dt class="stat-label">Projects</dt><dd class="stat-number">10+</dd></div>
-                    </dl>
+                    <div class="about-meta">
+                        <dl class="about-stats">
+                            <div><dt class="stat-label">Years</dt><dd class="stat-number">3+</dd></div>
+                            <div><dt class="stat-label">Projects</dt><dd class="stat-number">10+</dd></div>
+                        </dl>
+                        <a class="about-li" href="https://www.linkedin.com/in/Vilma-M-Koivisto" target="_blank" rel="noopener">Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span class="about-li-arrow" aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
             </div>
         </section>
