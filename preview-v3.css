@@ -747,3 +747,9 @@ section { padding: var(--section-space) 0; }
     .role-link:hover { text-decoration-thickness: 2px; }
     .role-link:hover span[aria-hidden] { transform: translateX(3px); }
 }
+
+/* Skills: tools as icon chips */
+.tool-block { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(1.75rem, 3vw, 2.25rem); border-top: 1px solid var(--linen); }
+.tool-chips { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.tool-chips li { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 1rem 0 .8rem; border: 1px solid var(--linen); border-radius: 999px; background: #fff; color: var(--ink); font-size: .9375rem; }
+.tool-chips svg { color: var(--forest); flex: none; }
