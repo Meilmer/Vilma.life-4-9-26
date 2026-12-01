@@ -9,16 +9,16 @@
     --linen: #EFE2D2;
     --forest: #2B1B14;
     --forest-deep: #140C08;
-    --walnut: #A63F0C;        /* large text and decoration only (3.9:1) */
-    --mist: #A63F0C;
+    --walnut: #9E3A1E;        /* large text and decoration only (3.9:1) */
+    --mist: #9E3A1E;
     --ink: #1A1A1A;
 
     /* Accessible text shades */
-    --walnut-text: #A63F0C;   /* 5.2:1 on cream, 4.7:1 on deep cream */
+    --walnut-text: #9E3A1E;   /* 5.2:1 on cream, 4.7:1 on deep cream */
     --text-soft: #4A4A4A;     /* 5.6:1 on cream, 5.1:1 on deep cream */
     --on-forest-soft: #F2D9C4;/* 5.3:1 on forest */
 
-    --display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+    --display: 'Bricolage Grotesque', 'Archivo', system-ui, sans-serif;
     --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --gutter: clamp(1.25rem, 5vw, 4rem);
     --max: 1240px;
@@ -776,3 +776,8 @@ h1, h2, .hero-name, .section-title, .contact-title, .nav-logo { font-family: var
 
 /* ===================== Sauna theme ===================== */
 h1, h2, .hero-name, .section-title, .contact-title { letter-spacing: -0.02em; }
+
+/* ===================== Warm poster (Sauna, less hardware) ===================== */
+h1, h2, .hero-name, .section-title, .contact-title, .nav-logo { font-weight: 800; letter-spacing: -0.035em; font-optical-sizing: auto; }
+.nav-logo { letter-spacing: -0.02em; }
+.nav-cat { text-transform: none; letter-spacing: 0; font-size: .8125rem; }
