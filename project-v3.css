@@ -898,3 +898,7 @@
 .cs-eyebrow, .il-glance h3, .il-mini, .wk-ui-label { text-transform: none; letter-spacing: 0; }
 .cs-eyebrow, .il-glance h3, .il-mini { font-size: .9375rem; }
 .wk-cover.is-mist { background: #E3D0BA; }
+
+/* Fashion: self-portrait painting on tar so the transparent edges read cleanly */
+.pw-portrait .cs-frame { background: #2B1B14; padding: clamp(.75rem, 2vw, 1.25rem); }
+.pw-portrait .cs-frame img { background: transparent; }

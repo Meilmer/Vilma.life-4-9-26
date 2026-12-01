@@ -276,6 +276,10 @@
     .ch-allwork-btn { background: #EE6A3C; color: #2B1B14; border-color: #EE6A3C; }
     @media (hover: hover) and (pointer: fine) { .ch-allwork-btn:hover { background: transparent; color: #EE6A3C; } }
     .ch-allwork-btn:focus-visible { outline-color: #EE6A3C; }
+    /* About: sketch on kraft, centred, no viewer */
+    .about-art-box { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: clamp(1.25rem, 4vw, 2.5rem); background: #E3D0BA; cursor: default; }
+    .about-art-box img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    @media (hover: hover) and (pointer: fine) { .about-art-box:hover { background: #E3D0BA; } .about-art-box:hover img { transform: none; } }
     </style>
 </head>
 <body>
@@ -347,8 +351,8 @@
         <section id="about" class="about" aria-labelledby="about-title">
             <div class="wrap about-grid">
                 <figure class="about-art">
-                    <button type="button" class="zoom-btn about-art-box" tabindex="-1" aria-hidden="true" data-zoom-src="img-v3/about-portrait-1563.webp?v=1e2d697c" data-zoom-alt="Digital painting of Vilma: a self-portrait in bright, hatched pinks, blues and oranges with long hair."><img src="img-v3/about-portrait-900.webp?v=53b9feef" srcset="img-v3/about-portrait-500.webp?v=4d8d505a 500w, img-v3/about-portrait-900.webp?v=53b9feef 900w" sizes="(min-width: 900px) 30rem, 22rem" width="900" height="1145" alt="Digital painting of Vilma: a self-portrait in bright, hatched pinks, blues and oranges with long hair." loading="lazy" decoding="async"></button>
-                    <figcaption class="about-art-cap"><span>Self-portrait, digital painting</span><button type="button" class="zoom-btn about-art-zoom" aria-haspopup="dialog" data-zoom-src="img-v3/about-portrait-1563.webp?v=1e2d697c" data-zoom-alt="Digital painting of Vilma: a self-portrait in bright, hatched pinks, blues and oranges with long hair."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>View full image</button></figcaption>
+                    <div class="about-art-box"><img src="img-v3/about-sketch-1000.webp?v=c263f32b" width="1016" height="790" alt="Ink sketch of Vilma, a self-portrait with long hair parted to the side." loading="lazy" decoding="async"></div>
+                    <figcaption class="about-art-cap">Self-portrait, ink on a sticky note</figcaption>
                 </figure>
                 <div class="about-text">
                     <h2 class="section-title" id="about-title">About Me</h2>
