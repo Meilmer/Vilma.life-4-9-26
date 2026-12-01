@@ -842,3 +842,5 @@
 /* ilmi: how preferences work */
 .il-pref-steps { counter-reset: pref; }
 .il-pref-steps .sp-cap strong::before { counter-increment: pref; content: counter(pref) ". "; color: var(--walnut-text); }
+.wk-cover.is-cutout { align-items: flex-end; }
+.wk-cover.is-cutout img { display: block; width: 74%; height: auto; }
