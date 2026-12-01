@@ -795,3 +795,42 @@
 .il-proto { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; background: var(--forest); color: var(--paper); font-weight: 500; text-decoration: none; transition: background-color var(--fast) ease; }
 @media (hover: hover) and (pointer: fine) { .il-proto:hover { background: var(--forest-deep); } }
 .cs-hero-cta { margin-top: 1.5rem; }
+
+/* ---------- Work index ---------- */
+.wk-hero { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.wk-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.wk-filters button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--forest); background: none; color: var(--forest); font: inherit; font-weight: 500; cursor: pointer; transition: background-color var(--fast) ease, color var(--fast) ease; }
+.wk-filters button[aria-pressed="true"] { background: var(--forest); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .wk-filters button:hover { background: var(--paper-deep); } .wk-filters button[aria-pressed="true"]:hover { background: var(--forest-deep); } }
+.wk-section { padding: 0 0 var(--section-space); }
+.wk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.wk-card[hidden] { display: none; }
+.wk-link { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: 18px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 0 0 1px var(--linen); transition: transform var(--fast) ease, box-shadow var(--fast) ease; }
+@media (hover: hover) and (pointer: fine) { .wk-link:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--linen), 0 16px 32px -18px rgba(40,69,48,.35); } .wk-link:hover .wk-more span { transform: translateX(4px); } }
+.wk-link:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.wk-cover { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.wk-cover.is-mist { background: #A8BCC0; } .wk-cover.is-linen { background: #E0D1B7; } .wk-cover.is-forest { background: #34593D; } .wk-cover.is-img { background: var(--paper-deep); }
+.wk-cover.is-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wk-phones { display: flex; gap: 6%; align-items: flex-start; width: 62%; padding-top: 14%; }
+.wk-phones img { width: 47%; height: auto; border-radius: 10px; box-shadow: 0 12px 26px rgba(40,69,48,.25); }
+.wk-phones img + img { margin-top: 12%; }
+.wk-screens { width: 80%; }
+.wk-screens img { display: block; width: 78%; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 12px 26px rgba(40,69,48,.22); }
+.wk-screens img + img { margin: -16% 0 0 auto; position: relative; }
+.wk-ui { width: 70%; background: #fff; border-radius: 12px; padding: 1rem 1.1rem; box-shadow: 0 14px 30px rgba(20,35,24,.35); font-size: .8125rem; color: var(--ink); }
+.wk-ui-label { font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-soft); margin-bottom: .5rem; }
+.wk-ui-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: .5rem; }
+.wk-ui-row b { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; color: var(--forest); }
+.wk-ui-row b.is-low { color: var(--walnut-text); }
+.wk-ui-row small { font-size: .55em; font-weight: 400; color: var(--walnut-text); }
+.wk-ui-bar { height: 5px; border-radius: 99px; background: var(--paper-deep); margin-top: .3rem; overflow: hidden; }
+.wk-ui-bar i { display: block; height: 100%; background: var(--forest); border-radius: inherit; }
+.wk-ui-bar i.is-low { background: var(--walnut); }
+.wk-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.25rem 1.35rem 1.4rem; flex: 1; }
+.wk-meta { font-size: .8125rem; color: var(--walnut-text); }
+.wk-title { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--forest); }
+.wk-summary { color: var(--text-soft); line-height: 1.5; }
+.wk-more { margin-top: auto; padding-top: .5rem; font-weight: 500; color: var(--forest); }
+.wk-more span { display: inline-block; transition: transform var(--fast) ease; }
+@media (max-width: 1000px) { .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .wk-grid { grid-template-columns: 1fr; } }

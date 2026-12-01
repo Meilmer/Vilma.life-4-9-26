@@ -686,6 +686,7 @@ section { padding: var(--section-space) 0; }
 
 /* ---------- Project-page nav: Home set apart, projects grouped by category ---------- */
 .nav-home { padding-right: clamp(.5rem, 1.5vw, 1.25rem); margin-right: clamp(.25rem, 1vw, .75rem); border-right: 1px solid var(--linen); }
+.nav-home:has(+ .nav-home) { border-right: 0; padding-right: 0; margin-right: 0; }   /* Home + All work share one divider */
 .nav-group { display: flex; align-items: center; }
 .nav-sub { display: flex; list-style: none; margin: 0; padding: 0; gap: clamp(0rem, .6vw, .5rem); }
 .nav-cat {
