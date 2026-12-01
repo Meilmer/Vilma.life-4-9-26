@@ -4,21 +4,22 @@
 
 :root {
     /* Palette (unchanged) */
-    --paper: #F5F0E7;
-    --paper-deep: #EDE5D6;
-    --linen: #E0D1B7;
-    --forest: #34593D;
-    --forest-deep: #284530;
-    --walnut: #8C735A;        /* large text and decoration only (3.9:1) */
-    --mist: #A8BCC0;
-    --ink: #2c3e50;
+    --paper: #FBF6EE;
+    --paper-deep: #F0E1C8;
+    --linen: #F0E1C8;
+    --forest: #A3243B;
+    --forest-deep: #7F1B2E;
+    --walnut: #2F4A3A;        /* large text and decoration only (3.9:1) */
+    --mist: #2F4A3A;
+    --ink: #1A1A1A;
 
     /* Accessible text shades */
-    --walnut-text: #76604B;   /* 5.2:1 on cream, 4.7:1 on deep cream */
-    --text-soft: #536455;     /* 5.6:1 on cream, 5.1:1 on deep cream */
-    --on-forest-soft: #D2D5C8;/* 5.3:1 on forest */
+    --walnut-text: #2F4A3A;   /* 5.2:1 on cream, 4.7:1 on deep cream */
+    --text-soft: #4A4A4A;     /* 5.6:1 on cream, 5.1:1 on deep cream */
+    --on-forest-soft: #F6D9DE;/* 5.3:1 on forest */
 
-    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --gutter: clamp(1.25rem, 5vw, 4rem);
     --max: 1240px;
     --section-space: clamp(4rem, 10vw, 9rem);
@@ -764,3 +765,11 @@ section { padding: var(--section-space) 0; }
 .roles { border-top: 3px solid var(--forest); }
 .role-icon { border-radius: 2px; }
 .skill-title { border-bottom-width: 3px; border-bottom-color: var(--forest); }
+
+/* ===================== Lingonberry theme ===================== */
+h1, h2, .hero-name, .section-title, .contact-title, .nav-logo { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.section-title { font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+.role-heading, .skill-title { font-family: var(--font); font-weight: 700; letter-spacing: -0.01em; }
+.visually-hidden { font-family: var(--font); }
+@keyframes name-wave { from { opacity: .25; transform: translateY(.12em); } to { opacity: 1; transform: none; } }
+.hero-name, .hero-name .ch { font-synthesis: none; }

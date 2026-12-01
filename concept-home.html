@@ -6,26 +6,26 @@
     <title>Homepage concept · Vilma Koivisto</title>
     <meta name="robots" content="noindex">
     <meta name="description" content="Portfolio of Vilma Koivisto, a UX designer and illustrator focused on user-centred digital products.">
-    <meta name="theme-color" content="#F5F0E7">
+    <meta name="theme-color" content="#FBF6EE">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="preview-v3.css?v=c21ee055">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="preview-v3.css?v=0cfe704a">
     <script>document.documentElement.classList.add('js');</script>
 
     <style>
     /* Homepage concept: original palette (forest, walnut, linen, mist, cream) */
-    :root { --c-navy: #34593D; --c-navy-deep: #284530; --c-peri: #A8BCC0; --c-sand: #E0D1B7; --c-olive: #76604B; --c-soft: #D2D5C8; }
+    :root { --c-navy: #A3243B; --c-navy-deep: #7F1B2E; --c-peri: #F6D9DE; --c-sand: #F0E1C8; --c-olive: #2F4A3A; --c-soft: #F6D9DE; }
 
     /* Hero on navy */
-    .ch-hero { background: var(--c-navy); color: #F5F0E7; padding: clamp(3.5rem, 11vw, 9rem) 0 0; overflow: hidden; }
+    .ch-hero { background: var(--c-navy); color: #FBF6EE; padding: clamp(3.5rem, 11vw, 9rem) 0 0; overflow: hidden; }
     .ch-hero .hero-title { color: var(--c-sand); }
     .ch-hero .hero-name { color: var(--c-sand); }
     .ch-hero .hero-role { color: var(--c-peri); }
-    .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 2.5rem); max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.6; color: #F5F0E7; }
+    .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 2.5rem); max-width: 36rem; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.6; color: #FBF6EE; }
     .ch-hero .ch-doors { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(224,209,183,.35); }
     .ch-doors li + li { border-left: 1px solid rgba(224,209,183,.35); }
-    .ch-doors a { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1.5rem 2.25rem; min-height: 9rem; color: #F5F0E7; text-decoration: none; transition: background-color var(--fast) ease; }
+    .ch-doors a { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1.5rem 2.25rem; min-height: 9rem; color: #FBF6EE; text-decoration: none; transition: background-color var(--fast) ease; }
     .ch-doors li:first-child a { padding-left: 0; }
     .ch-door-num { font-size: .875rem; color: var(--c-soft); font-variant-numeric: tabular-nums; }
     .ch-door-name { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; display: flex; justify-content: space-between; gap: 1rem; }
@@ -59,14 +59,14 @@
 
     .is-peri { background: var(--c-peri); color: var(--c-navy-deep); }   /* 5.3:1 */
     .is-peri .ch-tag, .is-peri .ch-more, .is-peri h3 { color: var(--c-navy-deep); }
-    .is-peri .ch-card-media { background: #97ADB2; }
-    .is-navy { background: var(--c-navy); color: #F5F0E7; }
+    .is-peri .ch-card-media { background: #26402F; }
+    .is-navy { background: var(--c-navy); color: #FBF6EE; }
     .is-navy .ch-tag { color: var(--c-soft); }
     .is-navy p { color: var(--c-soft); }
     .is-navy .ch-card-media { background: var(--c-navy-deep); }
     .is-sand { background: var(--c-sand); color: var(--c-navy-deep); }   /* 7:1 */
     .is-sand .ch-tag { color: var(--c-navy-deep); }
-    .is-sand .ch-card-media { background: #D5C3A3; }
+    .is-sand .ch-card-media { background: #E2CDA8; }
 
     .ch-phones { display: flex; gap: clamp(.75rem, 2vw, 1.25rem); align-items: flex-start; }
     .ch-phones img { width: clamp(7.5rem, 14vw, 11.5rem); height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(40,69,48,.22); }
@@ -93,14 +93,14 @@
     .ch-area li a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 48px; padding: .6rem 0; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 30%, transparent); color: inherit; text-decoration: none; font-weight: 500; }
     @media (hover: hover) and (pointer: fine) { .ch-area li a:hover { text-decoration: underline; text-underline-offset: .25em; } .ch-area li a:hover .ch-arrow { transform: translateX(4px); } }
     .ch-area.is-navy > p { color: var(--c-soft); }
-    .ch-area.is-olive { background: var(--c-olive); color: #F5F0E7; }   /* 5.2:1 */
-    .ch-area.is-olive > p { color: #F5F0E7; }
+    .ch-area.is-olive { background: var(--c-olive); color: #FBF6EE; }   /* 5.2:1 */
+    .ch-area.is-olive > p { color: #FBF6EE; }
     @media (max-width: 960px) { .ch-areas .ch-area-grid { grid-template-columns: 1fr; } .ch-area { min-height: 0; } }
 
 
 
     /* Bigger, louder hero */
-    .ch-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding-top: clamp(3rem, 8vw, 6rem); --walnut: #A8BCC0; }
+    .ch-hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding-top: clamp(3rem, 8vw, 6rem); --walnut: #2F4A3A; }
     .ch-hello { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--c-soft); margin-bottom: clamp(1.25rem, 3vw, 2rem); }
     .ch-hello span { margin: 0 .4em; }
     .ch-hero .hero-title { font-size: clamp(3rem, 9.6vw, 9rem); line-height: .95; letter-spacing: -0.05em; }
@@ -109,24 +109,24 @@
 
     /* Floating cards, shared by all three featured projects */
     .ch-stack { position: relative; width: min(100%, 26rem); }
-    .ch-ui { background: #fff; color: #2c3e50; border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 18px 40px rgba(20,35,24,.35); font-size: .875rem; }
+    .ch-ui { background: #fff; color: #1A1A1A; border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 18px 40px rgba(20,35,24,.35); font-size: .875rem; }
     .ch-ui-a { width: 82%; }
     .ch-ui-b { width: 82%; margin: .9rem 0 0 auto; position: relative; }
     .ch-card .ch-ui p { margin-top: 0; max-width: none; }
-    .ch-card .ch-ui .ch-ui-label { color: #536455; }
-    .ch-card .ch-ui .ch-ui-quote { margin-top: 1rem; color: #34593D; }
-    .ch-ui-label { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #536455; margin-bottom: .75rem; }
+    .ch-card .ch-ui .ch-ui-label { color: #4A4A4A; }
+    .ch-card .ch-ui .ch-ui-quote { margin-top: 1rem; color: #A3243B; }
+    .ch-ui-label { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4A4A4A; margin-bottom: .75rem; }
     .ch-ui-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: .6rem; }
-    .ch-ui-row b { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; color: #34593D; }
-    .ch-ui-row b.is-low { color: #76604B; }
-    .ch-ui-row small { font-size: .55em; font-weight: 400; color: #76604B; }
-    .ch-ui-bar { height: 6px; border-radius: 99px; background: #EDE5D6; margin-top: .35rem; overflow: hidden; }
-    .ch-ui-bar i { display: block; height: 100%; background: #34593D; border-radius: inherit; }
-    .ch-ui-bar i.is-low { background: #8C735A; }
-    .ch-ui-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #34593D; }
-    .ch-ui-steps li { padding-top: .5rem; padding-right: .25rem; font-size: .75rem; color: #2c3e50; position: relative; }
-    .ch-ui-steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #34593D; }
-    .ch-ui-quote { margin-top: 1rem; font-size: 1.05rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; color: #34593D; }
+    .ch-ui-row b { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; color: #A3243B; }
+    .ch-ui-row b.is-low { color: #2F4A3A; }
+    .ch-ui-row small { font-size: .55em; font-weight: 400; color: #2F4A3A; }
+    .ch-ui-bar { height: 6px; border-radius: 99px; background: #F0E1C8; margin-top: .35rem; overflow: hidden; }
+    .ch-ui-bar i { display: block; height: 100%; background: #A3243B; border-radius: inherit; }
+    .ch-ui-bar i.is-low { background: #2F4A3A; }
+    .ch-ui-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #A3243B; }
+    .ch-ui-steps li { padding-top: .5rem; padding-right: .25rem; font-size: .75rem; color: #1A1A1A; position: relative; }
+    .ch-ui-steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #A3243B; }
+    .ch-ui-quote { margin-top: 1rem; font-size: 1.05rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; color: #A3243B; }
     .ch-screens { position: relative; width: min(100%, 30rem); }
     .ch-screens img { display: block; width: 78%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 18px 40px rgba(40,69,48,.25); }
     .ch-screens img + img { margin: -18% 0 0 auto; position: relative; }
@@ -148,20 +148,37 @@
     .ch-screens img { border-radius: 0; box-shadow: none; }
     .ch-screens.is-outlined img { border-radius: 0; }
     .ch-card h3 { font-weight: 700; letter-spacing: -0.045em; }
-    .ch-list .ch-card.is-peri .ch-card-text { background: var(--forest); color: #F5F0E7; }
-    .ch-list .ch-card.is-peri .ch-card-text .ch-tag, .ch-list .ch-card.is-peri .ch-card-text h3, .ch-list .ch-card.is-peri .ch-card-text .ch-more { color: #F5F0E7; }
-    .ch-list .ch-card.is-peri .ch-card-text p { color: #D2D5C8; }
-    .ch-list .ch-card.is-peri .ch-card-media { background: #E0D1B7; }
-    .ch-list .ch-card.is-navy { background: #76604B; }
-    .ch-list .ch-card.is-navy .ch-tag, .ch-list .ch-card.is-navy p { color: #F5F0E7; }
-    .ch-list .ch-card.is-sand .ch-card-text { background: #A8BCC0; }
-    .ch-list .ch-card.is-sand .ch-card-media { background: #E0D1B7; }
+    .ch-list .ch-card.is-peri .ch-card-text { background: var(--forest); color: #FBF6EE; }
+    .ch-list .ch-card.is-peri .ch-card-text .ch-tag, .ch-list .ch-card.is-peri .ch-card-text h3, .ch-list .ch-card.is-peri .ch-card-text .ch-more { color: #FBF6EE; }
+    .ch-list .ch-card.is-peri .ch-card-text p { color: #F6D9DE; }
+    .ch-list .ch-card.is-peri .ch-card-media { background: #F0E1C8; }
+    .ch-list .ch-card.is-navy { background: #2F4A3A; }
+    .ch-list .ch-card.is-navy .ch-tag, .ch-list .ch-card.is-navy p { color: #FBF6EE; }
+    .ch-list .ch-card.is-sand .ch-card-text { background: #1A1A1A; color: #FBF6EE; }
+    .ch-list .ch-card.is-sand .ch-card-text .ch-tag, .ch-list .ch-card.is-sand .ch-card-text h3, .ch-list .ch-card.is-sand .ch-card-text .ch-more { color: #FBF6EE; }
+    .ch-list .ch-card.is-sand .ch-card-text p { color: #E6E0D6; }
+    .ch-list .ch-card.is-sand .ch-card-media { background: #F0E1C8; }
     .ch-card:focus-within { outline-offset: 0; }
     .ch-area { border-radius: 0; }
     .ch-hero .ch-doors li + li { border-left-width: 2px; }
     .ch-hero .ch-doors { border-top-width: 2px; }
     .ch-hero .hero-title .hero-name { font-weight: 700; }
     @media (max-width: 860px) { .ch-featured .ch-list .ch-card, .ch-featured .ch-list .ch-card:nth-child(even) { grid-template-columns: 1fr; height: auto; } .ch-list .ch-card-media { height: 18rem; } }
+
+    /* ===== Lingonberry ===== */
+    .ch-card h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+    .ch-hero .hero-title .hero-name { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
+    .ch-hero .hero-role { font-weight: 400; letter-spacing: -0.02em; }
+    .ch-allwork { background: var(--c-peri-bold, #2F4A3A); color: #FBF6EE; padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .ch-allwork .ch-eyebrow { color: #F0E1C8; }
+    .ch-allwork .section-title { color: #FBF6EE; margin: 0; }
+    .ch-allwork-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .ch-allwork-note { margin-top: 1rem; max-width: 34rem; color: #E6E0D6; font-size: 1.0625rem; line-height: 1.6; }
+    .ch-allwork-btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1.05rem 1.6rem; background: #FBF6EE; color: #1A1A1A; font-weight: 600; text-decoration: none; border: 2px solid #FBF6EE; min-height: 44px; transition: background-color var(--fast) ease, color var(--fast) ease; }
+    .ch-allwork-btn .ch-arrow { transition: transform var(--fast) ease; }
+    @media (hover: hover) and (pointer: fine) { .ch-allwork-btn:hover { background: transparent; color: #FBF6EE; } .ch-allwork-btn:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-allwork-btn:active { transform: translateY(1px); }
+    .ch-allwork-btn:focus-visible { outline: 3px solid #F6D9DE; outline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -219,18 +236,14 @@
             </div>
         </section>
 
-        <section id="areas" class="ch-areas" aria-labelledby="areas-title">
-            <div class="wrap">
-                <p class="ch-eyebrow">Explore more</p>
-                <h2 class="section-title" id="areas-title">Three ways I work</h2>
-                <ul class="ch-area-grid" role="list">
-                    <li class="ch-area is-navy" id="area-research"><h3>UX Research</h3><p>Test protocols and scripts, moderated sessions and findings teams can act on.</p>
-                        <ul role="list"><li><a href="vr-conduit-testing.html">VR Conduit Bending Trainer <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="skillprint.html">Skillprint <span class="ch-arrow" aria-hidden="true">→</span></a></li></ul></li>
-                    <li class="ch-area is-peri" id="area-design"><h3>UX Design</h3><p>Flows, sketches, wireframes and polished interfaces for web and mobile.</p>
-                        <ul role="list"><li><a href="ei-games-game-builder.html">E.I. Games · Game Builder <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="scaly-music-app.html">Scaly Music App <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="skillprint.html">Skillprint wireframes <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="mobile-app-logos.html">Loyal App Redesigns <span class="ch-arrow" aria-hidden="true">→</span></a></li></ul></li>
-                    <li class="ch-area is-olive" id="area-illustration"><h3>Illustration</h3><p>Commissions, social media animation, character design and fashion studies.</p>
-                        <ul role="list"><li><a href="commission-illustrations.html">Freelance <span class="ch-arrow" aria-hidden="true">→</span></a></li><li><a href="personal-work.html">Fashion Design <span class="ch-arrow" aria-hidden="true">→</span></a></li></ul></li>
-                </ul>
+        <section id="all-work" class="ch-allwork" aria-labelledby="allwork-title">
+            <div class="wrap ch-allwork-inner">
+                <div>
+                    <p class="ch-eyebrow">There's more</p>
+                    <h2 class="section-title" id="allwork-title">View all work</h2>
+                    <p class="ch-allwork-note">Eight projects across UX research, UX design and illustration, from ilmi and Scaly to freelance commissions and fashion.</p>
+                </div>
+                <a class="ch-allwork-btn" href="work.html">See all eight projects <span class="ch-arrow" aria-hidden="true">→</span></a>
             </div>
         </section>
 

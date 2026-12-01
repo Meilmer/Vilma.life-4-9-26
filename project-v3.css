@@ -458,7 +458,7 @@
 
 /* At a glance: its own cool mist tint so it separates from the cream title block */
 /* At a glance: soft sage green drawn from the forest colour (forest text 6.3:1, ink 9.6:1) */
-.cs-section.is-glance { background: #E6EEE7; border-top: 0; }
+.cs-section.is-glance { background: #E4EBE1; border-top: 0; }
 .is-glance + .cs-section { border-top: 0; }          /* no stray tan line under it */
 .is-glance .glance-card, .is-glance .glance-steps li { background: #fff; border-color: #CFDDD1; }
 
@@ -717,7 +717,7 @@
 .vr-sprint li + li { border-top-color: color-mix(in srgb, var(--forest) 55%, var(--paper)); }
 .vr-sprint li + li + li { border-top-color: color-mix(in srgb, var(--forest) 35%, var(--paper)); }
 .vr-sprint li:last-child { border-top-color: var(--walnut); }
-.vr-sprint li::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 3px #E6EEE7; }
+.vr-sprint li::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 3px #E4EBE1; }
 .vr-sprint li:last-child::before { background: var(--walnut); }
 .vr-sprint-step { font-weight: 600; color: var(--forest); letter-spacing: -0.01em; }
 .vr-sprint-step::before { content: counter(sprint, decimal-leading-zero) "  "; white-space: pre; font-weight: 500; color: var(--walnut-text); font-variant-numeric: tabular-nums; }
@@ -813,7 +813,7 @@
 @media (hover: hover) and (pointer: fine) { .wk-link:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--linen), 0 16px 32px -18px rgba(40,69,48,.35); } .wk-link:hover .wk-more span { transform: translateX(4px); } }
 .wk-link:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
 .wk-cover { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.wk-cover.is-mist { background: #A8BCC0; } .wk-cover.is-linen { background: #E0D1B7; } .wk-cover.is-forest { background: #34593D; } .wk-cover.is-img { background: var(--paper-deep); }
+.wk-cover.is-mist { background: #2F4A3A; } .wk-cover.is-linen { background: #F0E1C8; } .wk-cover.is-forest { background: #A3243B; } .wk-cover.is-img { background: var(--paper-deep); }
 .wk-cover.is-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .wk-phones { display: flex; gap: 6%; align-items: flex-start; width: 62%; padding-top: 14%; }
 .wk-phones img { width: 47%; height: auto; border-radius: 10px; box-shadow: 0 12px 26px rgba(40,69,48,.25); }
@@ -862,4 +862,23 @@
 .wk-phones img { box-shadow: none; }
 .vr-score-bar, .vr-score-bar span, .wk-ui-bar, .wk-ui-bar i { border-radius: 0; }
 .il-shot { border-radius: 18px; box-shadow: none; }
-.wk-cover.is-mist { background: #A8BCC0; } .wk-cover.is-linen { background: #E0D1B7; }
+.wk-cover.is-mist { background: #2F4A3A; } .wk-cover.is-linen { background: #F0E1C8; }
+
+/* ===================== Lingonberry theme (project pages + Work) ===================== */
+.cs-title, .cs-h2, .vr-hook, .wk-title, .pw-sub, .il-hero h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.wk-title { font-size: clamp(1.4rem, 2vw, 1.7rem); line-height: 1.1; }
+
+/* Work cards: quiet, quick feedback. No colour flood. */
+.wk-link { border: 2px solid #1A1A1A; background: #fff; transition: border-color var(--fast) ease; }
+.wk-cover { border-bottom: 2px solid #1A1A1A; }
+.wk-cover > * { transition: transform .35s var(--ease); }
+.wk-title { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .18em; transition: text-decoration-color var(--fast) ease; }
+@media (hover: hover) and (pointer: fine) {
+    .wk-link:hover { transform: none; box-shadow: none; background: #fff; border-color: var(--forest); }
+    .wk-link:hover .wk-cover > * { transform: scale(1.03); }
+    .wk-link:hover .wk-title { text-decoration-color: currentColor; }
+    .wk-link:hover .wk-more span { transform: translateX(4px); }
+}
+.wk-link:active { border-color: var(--forest-deep); }
+.wk-link:active .wk-cover > * { transform: scale(1.01); transition-duration: .08s; }
+@media (prefers-reduced-motion: reduce) { .wk-cover > *, .wk-more span { transition: none; } .wk-link:hover .wk-cover > * { transform: none; } }
