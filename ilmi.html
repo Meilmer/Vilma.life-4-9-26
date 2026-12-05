@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ilmi · Vilma Koivisto</title>
-    <meta name="description" content="UX case study: ilmi, an app that scans personal care products to show what’s in them and who’s behind them. Research, design and usability testing.">
+    <meta name="description" content="ilmi: a mobile app that shows what’s in your skincare and who’s behind it. From paper sketches to a tested prototype.">
     <meta name="theme-color" content="#F6F0E6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="preview-v3.css?v=d03e627b">
     <link rel="stylesheet" href="project-v3.css?v=6e1259ad">
+    <link rel="stylesheet" href="case-v4.css?v=c3aecd46">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -30,75 +31,163 @@
     </header>
 
     <main id="main" tabindex="-1">
-        <article aria-labelledby="page-title">
-            <div class="cs-hero vr-hero"><div class="wrap">
-                <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
-                <p class="cs-eyebrow">UX design &amp; usability · ilmi</p>
-                <h1 class="vr-hook" id="page-title">What’s in it? <span>And who’s behind it?</span></h1>
-                <p class="cs-lede">ilmi (Finnish for “to come to light”) scans a personal care product and shows its ingredients and the company behind it, right in the aisle. I took it from research to a tested prototype.</p>
-                <p class="cs-hero-cta"><a class="il-proto" href="https://meilmer.github.io/ilmi-prototype" target="_blank" rel="noopener">See the prototype<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
-                <dl class="cs-meta"><div><dt>Role</dt><dd>Research, UX/UI, branding, testing</dd></div><div><dt>Course</dt><dd>Information Design &amp; Usability, ASU</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
-            </div></div>
-<section class="cs-section is-glance" aria-labelledby="glance-title"><div class="wrap">
-<h2 class="visually-hidden" id="glance-title">At a glance</h2>
-<ul class="il-glance" role="list">
-<li><h3>The problem</h3><p>Shoppers can’t judge ingredients or the companies behind them in the aisle. Ingredient apps ignore the company, and company apps ignore the ingredients.</p></li>
-<li><h3>What I did</h3><p>Interviews and pilot tests, competitor analysis, user flows, paper wireframes, the brand, the high-fidelity app and remote usability testing.</p></li>
-<li><h3>The result</h3><p>A clickable prototype that testers rated 5 out of 5 for navigation and readability, plus a clear list of fixes for the next round.</p></li>
-</ul>
-</div></section>
-<section class="cs-section is-white" aria-labelledby="app-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="app-title">The app</h2><p class="cs-intro">Scan a product, see what’s in it and who makes it, and find a better swap if it isn’t a fit.</p></div>
-<ul class="sp-phones" role="list">
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-scan-402.webp?v=f3ad8657" width="402" height="874" alt="Barcode scanner screen showing a hand holding a serum bottle, with a toggle to scan by barcode or image." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-scan-full.webp?v=f83b2f27" data-zoom-alt="Barcode scanner screen showing a hand holding a serum bottle, with a toggle to scan by barcode or image. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Scan</strong><span>Point at the barcode or the front of the product.</span></figcaption></figure></li>
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-ingredients-402.webp?v=d06cdad5" width="402" height="874" alt="Ingredient details: a general score of 7.5 out of 10 based on ingredient hazards, then flagged ingredients labelled irritant or carcinogen." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-ingredients-full.webp?v=5c2e6496" data-zoom-alt="Ingredient details: a general score of 7.5 out of 10 based on ingredient hazards, then flagged ingredients labelled irritant or carcinogen. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Ingredients</strong><span>A general hazard score, plus flagged ingredients in plain language.</span></figcaption></figure></li>
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-company-402.webp?v=3d5ae69a" width="402" height="874" alt="Company details: a personal score of 8 out of 10, political leaning with donation history, and advertising versus research spending." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-company-full.webp?v=45ea03b0" data-zoom-alt="Company details: a personal score of 8 out of 10, political leaning with donation history, and advertising versus research spending. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Company</strong><span>A personal score, political ties and spending.</span></figcaption></figure></li>
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-swapscreen-402.webp?v=e9052c7f" width="402" height="874" alt="Swaps screen: the current product with its ingredient and company scores next to a top recommendation and other options." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-swapscreen-full.webp?v=45ea03b0" data-zoom-alt="Swaps screen: the current product with its ingredient and company scores next to a top recommendation and other options. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Swaps</strong><span>Your product next to better options.</span></figcaption></figure></li>
-</ul>
-<p class="il-note">Brands, donations and scores shown are sample data for the prototype.</p>
-</div></section>
-<section class="cs-section is-glance" aria-labelledby="pref-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="pref-title">How preferences work</h2><p class="cs-intro">Facts are the same for everyone, but what matters isn’t. A few quick questions tune each score to you. Skip any of them and the score just gets less precise, and guests still get a general score.</p></div>
-<ul class="sp-phones il-pref-steps" role="list">
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-pref-choose-402.webp?v=3daf323d" width="402" height="874" alt="Which one would you like to do first? Two options: ingredient preferences and company preferences." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-pref-choose-full.webp?v=e1922da1" data-zoom-alt="Which one would you like to do first? Two options: ingredient preferences and company preferences. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Pick where to start</strong><span>Ingredients or company first.</span></figcaption></figure></li>
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-pref-ingredient-402.webp?v=2ea128dc" width="402" height="874" alt="Ingredient question 2 of 6: how sensitive is your skin, with answers from very sensitive to not sure, and a note that skipping makes the score less accurate." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-pref-ingredient-full.webp?v=9d83ee80" data-zoom-alt="Ingredient question 2 of 6: how sensitive is your skin, with answers from very sensitive to not sure, and a note that skipping makes the score less accurate. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Ingredient questions</strong><span>Skin type, sensitivity, allergies and goals.</span></figcaption></figure></li>
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-pref-company-402.webp?v=897d5c91" width="402" height="874" alt="Company question 1 of 6: how important is a brand’s political activity, from only showing aligned brands to no preference." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-pref-company-full.webp?v=c1d732c3" data-zoom-alt="Company question 1 of 6: how important is a brand’s political activity, from only showing aligned brands to no preference. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Company questions</strong><span>Politics, ownership, spending and transparency.</span></figcaption></figure></li>
-<li><figure class="cs-figure"><div class="cs-frame il-shot"><img src="img-v3/ilmi-pref-finish-402.webp?v=6127c3c0" width="402" height="874" alt="Let’s finish your preferences: ingredient preferences are done, company preferences remain, with an option to continue with only ingredient preferences." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-pref-finish-full.webp?v=a4b69b83" data-zoom-alt="Let’s finish your preferences: ingredient preferences are done, company preferences remain, with an option to continue with only ingredient preferences. Full-length screen." aria-label="View the full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><figcaption class="sp-cap"><strong>Finish or skip</strong><span>One set is enough to start. Edit anytime.</span></figcaption></figure></li>
-</ul>
-</div></section>
-<section class="cs-section is-white" aria-labelledby="changes-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="changes-title">Three design decisions</h2></div>
-<div class="il-change"><div class="il-change-text"><span class="vr-card-num" aria-hidden="true">01</span><h3 class="cs-h3">Lock only what’s personal</h3><p>Guests couldn’t see any company facts. Those are the same for everyone, so now only the personal score is locked.</p></div>
-<div class="il-ba"><figure class="cs-figure il-ba-item"><p class="il-ba-tag">Before</p><div class="cs-frame il-shot"><img src="img-v3/ilmi-lock-before-720.webp?v=d2e6ee90" width="720" height="1565" alt="Before: the whole company section is blurred behind a set preferences message." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-lock-before-720.webp?v=d2e6ee90" data-zoom-alt="Before: the whole company section is blurred behind a set preferences message." aria-label="View larger: before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure><span class="il-ba-arrow" aria-hidden="true">→</span><figure class="cs-figure il-ba-item"><p class="il-ba-tag is-after">After</p><div class="cs-frame il-shot"><img src="img-v3/ilmi-lock-after-720.webp?v=9a86aaa9" width="720" height="1567" alt="After: political ties and donation history are visible to guests; only the score asks for preferences." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-lock-after-720.webp?v=9a86aaa9" data-zoom-alt="After: political ties and donation history are visible to guests; only the score asks for preferences." aria-label="View larger: after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div></div>
-<div class="il-change"><div class="il-change-text"><span class="vr-card-num" aria-hidden="true">02</span><h3 class="cs-h3">Give every warning an action</h3><p>Warnings only had a small text link. Now there are two clear buttons.</p></div>
-<div class="il-ba"><figure class="cs-figure il-ba-item"><p class="il-ba-tag">Before</p><div class="cs-frame il-shot"><img src="img-v3/ilmi-flag-before-720.webp?v=79fb0b9e" width="720" height="910" alt="Before: a flagged ingredient with a small Set preferences text link." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-flag-before-720.webp?v=79fb0b9e" data-zoom-alt="Before: a flagged ingredient with a small Set preferences text link." aria-label="View larger: before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure><span class="il-ba-arrow" aria-hidden="true">→</span><figure class="cs-figure il-ba-item"><p class="il-ba-tag is-after">After</p><div class="cs-frame il-shot"><img src="img-v3/ilmi-flag-after-720.webp?v=c6d239c6" width="720" height="983" alt="After: the same ingredient with two buttons, Set preferences and See research." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-flag-after-720.webp?v=c6d239c6" data-zoom-alt="After: the same ingredient with two buttons, Set preferences and See research." aria-label="View larger: after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div></div>
-<div class="il-change"><div class="il-change-text"><span class="vr-card-num" aria-hidden="true">03</span><h3 class="cs-h3">Make swaps easy to compare</h3><p>Colour now separates your product from the swap, and any option can be tapped in to compare.</p></div>
-<div class="il-ba"><figure class="cs-figure il-ba-item"><p class="il-ba-tag">Before</p><div class="cs-frame il-shot"><img src="img-v3/ilmi-swap-before-720.webp?v=6a234dfb" width="720" height="1295" alt="Before: the current product and top recommendation in identical lime cards." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-swap-before-720.webp?v=6a234dfb" data-zoom-alt="Before: the current product and top recommendation in identical lime cards." aria-label="View larger: before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure><span class="il-ba-arrow" aria-hidden="true">→</span><figure class="cs-figure il-ba-item"><p class="il-ba-tag is-after">After</p><div class="cs-frame il-shot"><img src="img-v3/ilmi-swap-after-720.webp?v=2a89aef1" width="720" height="1172" alt="After: the recommendation sits in a lighter card with a marker, and options can be swapped into the comparison." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ilmi-swap-after-720.webp?v=2a89aef1" data-zoom-alt="After: the recommendation sits in a lighter card with a marker, and options can be swapped into the comparison." aria-label="View larger: after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div></div>
-</div></section>
-<section class="cs-section is-glance" aria-labelledby="test-title"><div class="wrap">
-<div class="vr-split"><div><h2 class="cs-h2" id="test-title">Did it work?</h2>
-<p class="cs-intro">Remote usability tests: three tasks and nine follow-up questions on navigation, clarity and understanding.</p></div>
-<ul class="vr-stats is-3" role="list">
-<li><span class="vr-stat-num">2</span><span class="vr-stat-label">participants</span></li>
-<li><span class="vr-stat-num">3</span><span class="vr-stat-label">tasks</span></li>
-<li><span class="vr-stat-num">~22</span><span class="vr-stat-label">minutes each</span></li>
-</ul></div>
-<ul class="vr-scores il-scores" role="list">
-<li class="vr-score"><div class="vr-score-top"><h3 class="vr-score-label">Navigation</h3><p class="vr-score-num"><span aria-hidden="true">5<span class="vr-stat-of">/5</span></span><span class="visually-hidden">5 out of 5</span></p></div><div class="vr-score-bar" aria-hidden="true"><span style="width:100.0%"></span></div><p class="vr-score-meaning">Moving between ingredients and company was easy.</p></li>
-<li class="vr-score"><div class="vr-score-top"><h3 class="vr-score-label">Readable text</h3><p class="vr-score-num"><span aria-hidden="true">5<span class="vr-stat-of">/5</span></span><span class="visually-hidden">5 out of 5</span></p></div><div class="vr-score-bar" aria-hidden="true"><span style="width:100.0%"></span></div><p class="vr-score-meaning">Both found the text easy to read.</p></li>
-<li class="vr-score"><div class="vr-score-top"><h3 class="vr-score-label">Understanding scores</h3><p class="vr-score-num"><span aria-hidden="true">4.95<span class="vr-stat-of">/5</span></span><span class="visually-hidden">4.95 out of 5</span></p></div><div class="vr-score-bar" aria-hidden="true"><span style="width:99.0%"></span></div><p class="vr-score-meaning">Clear, but both wanted to see how scores are worked out.</p></li>
-<li class="vr-score"><div class="vr-score-top"><h3 class="vr-score-label">Ease of use</h3><p class="vr-score-num"><span aria-hidden="true">4.5<span class="vr-stat-of">/5</span></span><span class="visually-hidden">4.5 out of 5</span></p></div><div class="vr-score-bar" aria-hidden="true"><span style="width:90.0%"></span></div><p class="vr-score-meaning">Testers wanted to tap a donation to learn more.</p></li>
-</ul>
-<div class="vr-split is-top il-after-test">
-<figure class="vr-quote"><blockquote><p>“Pretty much anybody would be able to go between the two without needing any extra assistance.”</p></blockquote><figcaption>Participant 1, on switching between ingredients and company</figcaption></figure>
-<div><h3 class="il-mini">Next round</h3><ul class="cs-list il-next"><li>Tap a donation to see what it is and where it came from</li><li>“How is this calculated” for every score</li><li>“Not sure” answers so questions don’t assume knowledge</li></ul></div>
-</div>
-</div></section>
-<section class="cs-section is-white vr-close" aria-labelledby="try-title"><div class="wrap il-cta">
-<div><h2 class="cs-h2" id="try-title">Try it yourself</h2><p class="cs-intro">The prototype runs in your browser. Start with a scan. The full presentation walks through the whole project, slide by slide.</p></div>
-<div class="il-cta-btns"><a class="il-proto" href="https://meilmer.github.io/ilmi-prototype" target="_blank" rel="noopener">Try the prototype<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><a class="il-proto is-secondary" href="files-v3/ilmi-case-study.pdf?v=55244494" target="_blank" rel="noopener">See full presentation<span class="visually-hidden"> (PDF, 11 MB, opens in a new tab)</span> <span class="il-proto-meta" aria-hidden="true">PDF</span></a></div>
-</div></section>
+        <article class="v4" aria-labelledby="page-title">
+            <header class="v4-hook">
+                <div class="wrap v4-hook-grid">
+                    <div class="v4-hook-text">
+                        <a class="v4-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+                        <p class="v4-kicker">Mobile app · UX research &amp; design · Class project</p>
+                        <h1 class="v4-title" id="page-title">ilmi: an app that shows what’s in your skincare, and who’s behind it</h1>
+                        <p class="v4-lede">Scan a product in the store and see its ingredients, the company’s donations and spending, and a better swap if it isn’t a fit.</p>
+                        <dl class="v4-meta"><div><dt>Role</dt><dd>Research, UX/UI, branding, testing</dd></div><div><dt>Course</dt><dd>GIT 340, ASU</dd></div><div><dt>Timeline</dt><dd>Fall 2026 semester</dd></div></dl>
+                        <div class="v4-actions"><a class="v4-btn" href="https://meilmer.github.io/ilmi-prototype" target="_blank" rel="noopener">See the prototype<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="ba" style="--ba-ratio: 402 / 819">
+                        <div class="ba-frame">
+                            <img src="img-v3/ilmi-ba-sketch.webp?v=0462bce9" width="402" height="819" alt="" decoding="async">
+                            <img class="ba-after" src="img-v3/ilmi-ba-final.webp?v=5fdbd2fb" width="402" height="819" alt="" decoding="async">
+                            <span class="ba-tag is-before" aria-hidden="true">Sketch</span><span class="ba-tag is-after" aria-hidden="true">Final</span>
+                            <span class="ba-line" aria-hidden="true"></span>
+                            <span class="ba-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+                            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the paper sketch with the final product screen">
+                            <span class="ba-focus" aria-hidden="true"></span>
+                        </div>
+                        <p class="ba-hint">Drag to compare my paper sketch with the final screen</p>
+                    </div>
+                </div>
+            </header>
 
+            <section class="v4-sec is-birch" aria-labelledby="problem-title">
+                <div class="wrap">
+                    <span class="v4-step">The problem</span>
+                    <h2 class="v4-h2" id="problem-title">You can’t judge a product standing in the aisle</h2>
+                    <p class="v4-big">Labels are full of ingredients most people can’t read, and nothing tells you who’s behind the brand. I’ve used apps like Yuka, and I’ve always worried about two things at once: buying products that are bad for me, and supporting companies that don’t share my values. No app covered both.</p>
+                    <ul class="v4-pains" role="list">
+                        <li><b>Ingredient confusion</b><span>Unfamiliar names make labels hard to judge or trust.</span></li>
+                        <li><b>Greenwashing</b><span>People want eco-friendly choices but can’t tell real claims from marketing.</span></li>
+                        <li><b>No plan B</b><span>When the usual product isn’t on the shelf, a new brand feels like a gamble.</span></li>
+                    </ul>
+                    <p class="v4-gap"><strong>The gap:</strong> ingredient apps like Yuka ignore the company, and company trackers like Wallet Vote ignore the ingredients. Nobody suggests a better option that covers both.</p>
+                    <details class="v4-more">
+                        <summary>Who I talked to, and who it’s for</summary>
+                        <div class="v4-more-body">
+                            <div>
+                                <h3>Pilot interviews</h3>
+                                <p>I started the semester with pilot interviews to find my users: shoppers aged 18 to 40 who care about what they buy but don’t have the ingredient knowledge to judge it. The four pain points that kept coming up were ingredient confusion, greenwashing, trust in new brands and accountability when a product causes a reaction.</p>
+                                <p>“I don’t trust brands that spend a lot of money on advertising, it makes them seem less trustworthy.”</p>
+                            </div>
+                            <div class="v4-cols">
+                                <div><b>Yuka</b><span>Scores ingredient safety from a barcode and offers swaps. No company context.</span></div>
+                                <div><b>Skin-type matchers</b><span>Tailored ratings and price comparisons. No barcode scanner, and a subscription after the trial.</span></div>
+                                <div><b>Wallet Vote</b><span>Detailed donation and lawsuit tracking. No ingredient or health scoring.</span></div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="v4-sec is-white" aria-labelledby="story-title">
+                <div class="wrap">
+                    <span class="v4-step">How I got there</span>
+                    <h2 class="v4-h2" id="story-title">Sketches, two wrong turns and a round of testing</h2>
+                    <ol class="v4-beats">
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Paper before pixels</h3>
+                                <p>I sketched eight versions of the scan and product screens, then pulled the strongest parts of each into one layout: product up top, an ingredients/company switch, a score and the flagged ingredients.</p>
+                            </div>
+                            <figure class="v4-media"><div class="v4-duo"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Paper sketches of four scanning and product-detail layouts" data-zoom-src="img-v3/ilmi-sketches-b.webp?v=502ef216" data-zoom-alt="Paper sketches of four scanning and product-detail layouts"><img src="img-v3/ilmi-sketches-b.webp?v=502ef216" width="1386" height="1065" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Paper sketches of four product-detail layouts with scores and swaps" data-zoom-src="img-v3/ilmi-sketches-a.webp?v=6af631ec" data-zoom-alt="Paper sketches of four product-detail layouts with scores and swaps"><img src="img-v3/ilmi-sketches-a.webp?v=6af631ec" width="1427" height="1065" alt="" loading="lazy" decoding="async"></button></div><figcaption>Eight layouts on paper, before anything went into Figma.</figcaption></figure>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Wrong turn: I forgot how people get around</h3>
+                                <p>My first hi-fi round had no navigation bar and no first screen. Feedback caught both. I added a welcome screen and tested navigation styles, rugged or smooth and blue or neon, before picking one.</p>
+                            </div>
+                            <figure class="v4-media is-dark"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Navigation style test: rugged versus smooth tab shapes, in blue and in neon lime" data-zoom-src="img-v3/ilmi-styletest.webp?v=da23b737" data-zoom-alt="Navigation style test: rugged versus smooth tab shapes, in blue and in neon lime"><img src="img-v3/ilmi-styletest.webp?v=da23b737" width="2000" height="1606" alt="" loading="lazy" decoding="async"></button><figcaption>The navigation style test: rugged vs smooth, blue vs neon.</figcaption></figure>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Wrong turn: I locked everything behind sign-up</h3>
+                                <p>Guests couldn’t see any company information until they set preferences, which made them less likely to come back. Company facts are the same for everyone, so now only the personal score is locked. I also made the ingredient view clearer.</p>
+                            </div>
+                            <div class="v4-pair">
+                                <figure><img src="img-v3/ilmi-lock-before-720.webp?v=d2e6ee90" width="720" height="1565" alt="Before: the company tab is blurred with a message saying you need to set your preferences to see company information." loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
+                                <figure><img src="img-v3/ilmi-lock-after-720.webp?v=9a86aaa9" width="720" height="1567" alt="After: only the personal score asks for preferences; political ties and donation history are open to everyone." loading="lazy" decoding="async"><figcaption class="is-after">After</figcaption></figure>
+                            </div>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Tested with real people</h3>
+                                <p>Two participants, three tasks, about 22 minutes each, done remotely. Recruiting was harder than I expected, so these are early findings, but they still gave me a clear list of fixes.</p>
+                                <p class="v4-oops"><strong>Surprise:</strong> both testers wanted to tap a donation to see what it was, and both wanted to see how the score is worked out. “It would have been cool to see the formula.”</p>
+                            </div>
+                            <div class="v4-pair">
+                                <figure><img src="img-v3/ilmi-flag-before-720.webp?v=79fb0b9e" width="720" height="910" alt="Before: flagged ingredients with only a small text link as the action." loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
+                                <figure><img src="img-v3/ilmi-flag-after-720.webp?v=c6d239c6" width="720" height="983" alt="After: each flagged ingredient has two clear buttons, set preferences or see research." loading="lazy" decoding="async"><figcaption class="is-after">After</figcaption></figure>
+                            </div>
+                        </li>
+                    </ol>
+                    <details class="v4-more">
+                        <summary>One more design change: clearer swaps</summary>
+                        <div class="v4-more-body">
+                            <div>
+                                <p>Before, only the top recommendation showed details, and every card was the same colour. Now tapping any option moves it into the comparison, and a slight colour change sets your current product apart from the swap.</p>
+                                <div class="v4-pair">
+                                    <figure><img src="img-v3/ilmi-swap-before-720.webp?v=6a234dfb" width="720" height="1295" alt="Before: swap cards all the same colour, with details only on the top recommendation." loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
+                                    <figure><img src="img-v3/ilmi-swap-after-720.webp?v=2a89aef1" width="720" height="1172" alt="After: the current product and the chosen swap are compared side by side, in different colours." loading="lazy" decoding="async"><figcaption class="is-after">After</figcaption></figure>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="v4-sec is-tar" aria-labelledby="result-title">
+                <div class="wrap">
+                    <span class="v4-step">The result</span>
+                    <h2 class="v4-h2" id="result-title">A working prototype people found easy, on the first try</h2>
+                    <div class="v4-result">
+                        <div class="v4-video">
+                            <div class="v4-video-frame">
+                                <video muted loop playsinline preload="metadata" poster="img-v3/ilmi-walkthrough-poster.webp?v=9fa9b09c" aria-label="Screen recording of the ilmi prototype: signing in, setting skin preferences, scanning a serum, reading ingredients and company details, then comparing swaps.">
+                                    <source src="video-v3/ilmi-walkthrough.webm?v=eaafb661" type="video/webm">
+                                    <source src="video-v3/ilmi-walkthrough.mp4?v=dc765df8" type="video/mp4">
+                                </video>
+                                <button type="button" class="v4-video-ctrl" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4l14 8-14 8z"/></svg><span class="v4-ctrl-text">Pause</span></button>
+                            </div>
+                            <p class="v4-video-cap">Sign in, set preferences, scan, compare swaps. White circles show each tap.</p>
+                        </div>
+                        <div>
+                            <dl class="v4-scores">
+                                <div><dt>Ease of use</dt><dd>4.5<small> /5</small></dd></div>
+                                <div><dt>Readable text</dt><dd>5<small> /5</small></dd></div>
+                                <div><dt>Understanding scores</dt><dd>4.95<small> /5</small></dd></div>
+                                <div><dt>Navigation</dt><dd>5<small> /5</small></dd></div>
+                            </dl>
+                            <p class="v4-small">Average of two testers, from 1 (difficult) to 5 (easy).</p>
+                            <blockquote class="v4-quote">“Pretty much anybody would be able to go between the two without needing any extra assistance.”<cite>Tester, on switching between ingredients and company</cite></blockquote>
+                            <div class="v4-honest">
+                                <div><h3>What I’d do differently</h3><p>Test earlier and with more people. Two testers gave me useful fixes, but I’d start recruiting sooner and test in a real store.</p></div>
+                                <div><h3>What’s next</h3><p>A professor suggested testing it as a real product, so I’m now collecting real product data to build it and run proper testing.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="v4-cta v4-light" aria-labelledby="cta-title">
+                <div class="wrap v4-cta-inner">
+                    <div>
+                        <h2 id="cta-title">Does ilmi sound interesting?</h2>
+                        <p>I’m turning it into a real product and I’m happy to talk through any part of it.</p>
+                    </div>
+                    <div class="v4-actions">
+                        <a class="v4-btn is-dark" href="mailto:vilma@koivis.to?subject=About%20ilmi">Email me about ilmi <span class="v4-arrow" aria-hidden="true">→</span></a>
+                        <a class="v4-btn is-line" href="https://meilmer.github.io/ilmi-prototype" target="_blank" rel="noopener">Try the prototype<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+                        <a class="v4-btn is-line" href="files-v3/ilmi-case-study.pdf?v=55244494" target="_blank" rel="noopener">Full presentation<span class="visually-hidden"> (PDF, 11 MB, opens in a new tab)</span> <span aria-hidden="true">PDF</span></a>
+                    </div>
+                </div>
+            </section>
         </article>
 
         <nav class="more" aria-labelledby="more-title">
@@ -145,6 +234,7 @@
         <button class="frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img class="frog-img" src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button>
     </footer>
 
+    <script src="case-v4.js?v=9d818c4c" defer></script>
     <script src="preview-v3.js?v=764368d2" defer></script>
 </body>
 </html>
