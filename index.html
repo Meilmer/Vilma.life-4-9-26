@@ -287,6 +287,43 @@
     @media (hover: hover) and (pointer: fine) { .about-li:hover { background: #2B1B14; color: #F6F0E6; } .about-li:hover .about-li-arrow { transform: translate(2px, -2px); } }
     .about-li:active { transform: translateY(1px); }
     .about-li:focus-visible { outline: 3px solid #2B1B14; outline-offset: 3px; }
+    /* ===== v4: calmer hero, work peeks in, gentle motion on the products ===== */
+    .ch-hero { min-height: 0; padding: clamp(3rem, 8vh, 6rem) 0 clamp(3rem, 7vh, 5rem); }
+    .ch-hero .ch-hero-lede { margin-top: clamp(1.75rem, 4vw, 3rem); max-width: 22ch; font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 3.6vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; color: #F6F0E6; }
+    .ch-featured { padding-top: clamp(2rem, 4vw, 3rem); }
+    .ch-featured .ch-list { margin-top: clamp(1.25rem, 3vw, 2rem); }
+    .ch-phone-scroll { flex: none; width: clamp(7.5rem, 14vw, 11.5rem); aspect-ratio: 402 / 874; overflow: hidden; border: 4px solid #111; border-radius: 14px; background: #10263A; }
+    .ch-list .ch-phones .ch-phone-scroll img { display: block; width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; margin: 0; }
+    .ch-landscape { position: relative; width: min(92%, 30rem); aspect-ratio: 898 / 441; }
+    .ch-landscape img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+    .ch-landscape img:first-child { opacity: 1; }
+    .ch-fade { position: relative; width: 78%; margin: -18% 0 0 auto; aspect-ratio: 1024 / 728; }
+    .ch-screens .ch-fade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; margin: 0; }
+    .ch-screens .ch-fade img.ch-anim-fade { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+        .ch-anim { animation-play-state: paused; }
+        .ch-card:hover .ch-anim, .ch-card:focus-within .ch-anim, .ch-card.is-playing .ch-anim { animation-play-state: running; }
+        .ch-anim-scroll { animation: ch-scroll 18s ease-in-out infinite; }
+        .ch-anim-fade { animation: ch-fade 9s ease-in-out infinite; }
+        .ch-landscape img { opacity: 0; animation: ch-cycle 15s linear infinite; }
+        .ch-landscape img:nth-child(2) { animation-delay: -12.5s; }
+        .ch-landscape img:nth-child(3) { animation-delay: -10s; }
+        .ch-landscape img:nth-child(4) { animation-delay: -7.5s; }
+        .ch-landscape img:nth-child(5) { animation-delay: -5s; }
+        .ch-landscape img:nth-child(6) { animation-delay: -2.5s; }
+    }
+    @keyframes ch-scroll { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(-63.77%); } 100% { transform: translateY(0); } }
+    @keyframes ch-fade { 0%, 35% { opacity: 0; } 50%, 85% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes ch-cycle { 0%, 15% { opacity: 1; } 18%, 97% { opacity: 0; } 100% { opacity: 1; } }
+    /* More work band */
+    .ch-allwork-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
+    .ch-more-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .ch-more-links a { display: inline-flex; align-items: center; gap: .6rem; min-height: 52px; padding: 0 1.4rem; border: 2px solid #EE6A3C; color: #F6F0E6; font-weight: 600; font-size: 1.0625rem; text-decoration: none; transition: background-color var(--fast) ease, color var(--fast) ease; }
+    .ch-more-links .ch-arrow { transition: transform var(--fast) ease; }
+    @media (hover: hover) and (pointer: fine) { .ch-more-links a:hover { background: #EE6A3C; color: #2B1B14; } .ch-more-links a:hover .ch-arrow { transform: translateX(4px); } }
+    .ch-more-links a:active { transform: translateY(1px); }
+    .ch-more-links a:focus-visible { outline: 3px solid #EE6A3C; outline-offset: 3px; }
+    .ch-list .ch-card.is-navy .ch-card-media { background: #2B1B14; }
     </style>
 </head>
 <body>
@@ -315,30 +352,24 @@
             <div class="wrap">
                 <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
                 <p class="ch-hero-lede">Curious about people, careful with the details.</p>
-                <ul class="ch-doors" role="list" aria-label="What I do">
-                    <li><a href="work.html#research"><span class="ch-door-num">01</span><span class="ch-door-name">UX Research <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Testing, protocols, findings</span></a></li>
-                    <li><a href="work.html#design"><span class="ch-door-num">02</span><span class="ch-door-name">UX Design <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Flows, wireframes, interfaces</span></a></li>
-                    <li><a href="work.html#illustration"><span class="ch-door-num">03</span><span class="ch-door-name">Illustration <span class="ch-arrow" aria-hidden="true">→</span></span><span class="ch-door-note">Commissions, characters, fashion</span></a></li>
-                </ul>
             </div>
         </section>
 
         <section id="selected" class="ch-featured" aria-labelledby="selected-title"><span id="work"></span>
             <div class="wrap">
-                <p class="ch-eyebrow">Hand-picked</p>
                 <h2 class="section-title" id="selected-title">Selected work</h2>
                 <ul class="ch-list" role="list">
                     <li class="ch-card is-peri">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Research · UX Design</span><h3><a href="ilmi.html">ilmi</a></h3><p>An app that scans a product and shows what's in it and who makes it, then suggests a better swap if it isn't a fit.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><div class="ch-phones"><img src="img-v3/ilmi-company-402.webp?v=3d5ae69a" width="402" height="874" alt="" decoding="async"><img src="img-v3/ilmi-swapscreen-402.webp?v=e9052c7f" width="402" height="874" alt="" decoding="async"></div></div>
+                        <div class="ch-card-media"><div class="ch-phones"><div class="ch-phone-scroll"><img class="ch-anim ch-anim-scroll" src="img-v3/ilmi-company-full.webp?v=45ea03b0" width="402" height="2412" alt="" decoding="async"></div><img src="img-v3/ilmi-swapscreen-402.webp?v=e9052c7f" width="402" height="874" alt="" decoding="async"></div></div>
                     </li>
                     <li class="ch-card is-navy">
-                        <div class="ch-card-text"><div><span class="ch-tag">UX Research</span><h3><a href="vr-conduit-testing.html">VR Conduit Bending Trainer</a></h3><p>A 2.5-week testing sprint with electrical students and apprentices, from protocol to a prioritized plan.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media ch-scene" aria-hidden="true"><img src="img-v3/vr-scene-900.webp?v=3a812651" srcset="img-v3/vr-scene-900.webp?v=3a812651 900w, img-v3/vr-scene-1600.webp?v=e1dcc94a 1600w" sizes="(min-width: 1000px) 36rem, 100vw" width="900" height="506" alt="" decoding="async"></div>
+                        <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="scaly-music-app.html">Scaly</a></h3><p>A music learning app that makes practicing scales visual, interactive and actually fun, for students and teachers.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
+                        <div class="ch-card-media"><div class="ch-landscape"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-1.webp?v=c603c76d" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-2.webp?v=0c0a9a33" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-4.webp?v=25683c6a" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-6.webp?v=3c89dd32" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-5.webp?v=5f740f22" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-3.webp?v=bedd10f1" width="898" height="441" alt="" loading="lazy" decoding="async"></div></div>
                     </li>
                     <li class="ch-card is-sand">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><div class="ch-screens is-outlined"><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" width="1023" height="530" alt="" loading="lazy" decoding="async"><img src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" loading="lazy" decoding="async"></div></div>
+                        <div class="ch-card-media"><div class="ch-screens is-outlined"><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" width="1023" height="530" alt="" loading="lazy" decoding="async"><div class="ch-fade"><img src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" width="1023" height="726" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-fade" src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" loading="lazy" decoding="async"></div></div></div>
                     </li>
                 </ul>
             </div>
@@ -346,12 +377,12 @@
 
         <section id="all-work" class="ch-allwork" aria-labelledby="allwork-title">
             <div class="wrap ch-allwork-inner">
-                <div>
-                    <p class="ch-eyebrow">There's more</p>
-                    <h2 class="section-title" id="allwork-title">View all work</h2>
-                    <p class="ch-allwork-note">Seven projects across UX research, UX design and illustration, from ilmi and Scaly to freelance commissions and fashion.</p>
-                </div>
-                <a class="ch-allwork-btn" href="work.html">See all seven projects <span class="ch-arrow" aria-hidden="true">→</span></a>
+                <h2 class="section-title" id="allwork-title">View more work in</h2>
+                <ul class="ch-more-links" role="list">
+                    <li><a href="work.html#research">UX Research <span class="ch-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a href="work.html#design">UX Design <span class="ch-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a href="work.html#illustration">Illustration <span class="ch-arrow" aria-hidden="true">→</span></a></li>
+                </ul>
             </div>
         </section>
 
@@ -569,5 +600,13 @@
     </footer>
 
     <script src="preview-v3.js?v=764368d2" defer></script>
+<script>
+/* Touch screens have no hover: play a card's motion while it's on screen */
+(function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(hover: hover)').matches) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-playing', e.isIntersecting); }); }, { threshold: 0.6 });
+    document.querySelectorAll('.ch-card').forEach(function (c) { io.observe(c); });
+})();
+</script>
 </body>
 </html>
