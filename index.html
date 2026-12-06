@@ -288,10 +288,10 @@
     .about-li:active { transform: translateY(1px); }
     .about-li:focus-visible { outline: 3px solid #2B1B14; outline-offset: 3px; }
     /* ===== v4: calmer hero, work peeks in, gentle motion on the products ===== */
-    .ch-hero { min-height: 0; padding: clamp(3rem, 8vh, 6rem) 0 clamp(3rem, 7vh, 5rem); }
+    .ch-hero { min-height: 0; padding: clamp(3.5rem, 10vh, 7rem) 0 clamp(4.5rem, 13vh, 8.5rem); }
     .ch-hero .ch-hero-lede { margin-top: clamp(1.1rem, 2.2vw, 1.5rem); max-width: none; white-space: nowrap; font-family: var(--display); font-weight: 600; font-size: clamp(.95rem, 1.75vw, 1.45rem); line-height: 1.25; letter-spacing: -0.015em; color: #F6F0E6; }
-    .ch-featured { padding-top: clamp(2rem, 4vw, 3rem); }
-    .ch-featured .ch-list { margin-top: clamp(1.25rem, 3vw, 2rem); }
+    .ch-featured { padding-top: var(--section-space); }
+    .ch-featured .ch-list { margin-top: 0; }
     .ch-phone-scroll { flex: none; width: clamp(7.5rem, 14vw, 11.5rem); aspect-ratio: 402 / 874; overflow: hidden; border: 4px solid #111; border-radius: 14px; background: #10263A; }
     .ch-list .ch-phones .ch-phone-scroll img { display: block; width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; margin: 0; }
     .ch-landscape { position: relative; width: min(92%, 30rem); aspect-ratio: 898 / 441; }
@@ -407,13 +407,18 @@
     .menu-frog-item { display: none; }
     @media (max-width: 860px) {
         .about .about-art:has(.hero-frog) { display: none; }
-        .nav-menu .menu-frog-item { display: flex; justify-content: flex-end; border-top: 0 !important; height: 52px; margin-bottom: -1.25rem; overflow: hidden; }
+        .nav-menu .menu-frog-item { display: flex; justify-content: flex-end; border-top: 0 !important; padding-top: .5rem; }
         .menu-frog { position: relative; width: 64px; height: 69px; padding: 0; margin-right: .5rem; }
-        .menu-frog img { display: block; width: 100%; height: auto; scale: -1 1; transform: translateY(22%); transition: transform .2s var(--ease); }
-        .menu-frog:active img { transform: translateY(12%); }
+        .menu-frog img { display: block; width: 100%; height: auto; scale: -1 1; transition: transform .2s var(--ease); }
+        .menu-frog:active img { transform: translateY(3px); }
         .menu-frog.is-hopping img { animation: menu-frog-hop .45s var(--ease); }
     }
-    @keyframes menu-frog-hop { 0% { transform: translateY(22%); } 40% { transform: translateY(0); } 100% { transform: translateY(22%); } }
+    @keyframes menu-frog-hop { 0% { transform: none; } 40% { transform: translateY(-10px); } 100% { transform: none; } }
+    /* If someone lingers on the hero, Selected work gives one small nudge */
+    @media (prefers-reduced-motion: no-preference) {
+        .ch-featured.is-nudge .section-title, .ch-featured.is-nudge .ch-list { animation: nudge .9s cubic-bezier(.3,.7,.3,1); }
+    }
+    @keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 55% { transform: translateY(0); } 72% { transform: translateY(-4px); } }
     </style>
 </head>
 <body>
@@ -433,7 +438,7 @@
                 <li><a href="#work-history">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li class="menu-frog-item"><button class="hero-frog menu-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button></li>
+                <li class="menu-frog-item"><button class="hero-frog menu-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-nav-192.png?v=56ccaf43" width="64" height="69" alt=""></button></li>
             </ul>
         </nav>
     </header>
@@ -745,6 +750,16 @@
         }, 450);
     });
     });
+})();
+</script>
+<script>
+/* After 5 s at the top without scrolling, Selected work nudges once (and again each time it's ignored, at most 3 times) */
+(function () {
+    var sec = document.querySelector('.ch-featured'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var t, n = 0;
+    function arm() { clearTimeout(t); if (n >= 3 || scrollY > 80) return; t = setTimeout(function () { if (scrollY > 80) return; sec.classList.remove('is-nudge'); void sec.offsetWidth; sec.classList.add('is-nudge'); n++; arm(); }, 5000); }
+    addEventListener('scroll', function () { if (scrollY > 80) { clearTimeout(t); n = 3; } }, { passive: true });
+    arm();
 })();
 </script>
 </body>
