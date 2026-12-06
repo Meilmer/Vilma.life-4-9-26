@@ -419,6 +419,8 @@
         .ch-featured.is-nudge .section-title, .ch-featured.is-nudge .ch-list { animation: nudge .9s cubic-bezier(.3,.7,.3,1); }
     }
     @keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 55% { transform: translateY(0); } 72% { transform: translateY(-4px); } }
+    .about-ps { font-size: .875rem; color: #6B5A4E; }
+    .ch-proto-screen.is-landscape { border-radius: 0; background: #0b0b0b; }
     </style>
 </head>
 <body>
@@ -464,7 +466,7 @@
                     </li>
                     <li class="ch-card is-navy">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="scaly-music-app.html">Scaly</a></h3><p>A music learning app that makes practicing scales visual, interactive and actually fun, for students and teachers.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen ch-cycle" style="aspect-ratio: 770 / 368"><img class="ch-anim" src="img-v3/scaly-screen-1.webp?v=18cbc25e" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-2.webp?v=8fcf5f82" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-4.webp?v=a73e1ac6" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-6.webp?v=31c0d8e1" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-5.webp?v=2ca9a0d2" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-3.webp?v=454f6c1c" width="770" height="368" alt="" loading="lazy" decoding="async"></div></div>
+                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen is-landscape" style="aspect-ratio: 852 / 393"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/scaly-walkthrough-poster.webp?v=b3e08c1e" aria-hidden="true" tabindex="-1"><source src="video-v3/scaly-walkthrough.webm?v=44b40641" type="video/webm"><source src="video-v3/scaly-walkthrough.mp4?v=5954c94f" type="video/mp4"></video></div></div>
                     </li>
                     <li class="ch-card is-sand">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
@@ -495,7 +497,7 @@
                     <h2 class="section-title" id="about-title">About Me</h2>
                     <p>I’m a UX designer and illustrator who pairs careful research with a good eye, always keeping the user at the centre.</p>
                     <p>Five years in customer service taught me empathy for users. I also use AI tools to speed up how I design.</p>
-                    <p>And everyone who knows me knows I love frogs, so of course there’s one hiding on this page.</p>
+                    <p class="about-ps">P.S. Everyone who knows me knows I love frogs.</p>
                     <div class="about-meta">
                         <a class="about-li" href="https://www.linkedin.com/in/Vilma-M-Koivisto" target="_blank" rel="noopener">Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span class="about-li-arrow" aria-hidden="true">↗</span></a>
                     </div>
@@ -705,19 +707,20 @@
 })();
 </script>
 <script>
-/* ilmi card: the prototype recording plays on hover (desktop) or while on screen (touch) */
+/* Prototype recordings on the cards play on hover (desktop) or while on screen (touch) */
 (function () {
-    var v = document.querySelector('.ch-proto-video'); if (!v) return;
-    var card = v.closest('.ch-card');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function play() { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    function stop() { v.pause(); }
-    if (matchMedia('(hover: hover)').matches) {
-        card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', stop);
-        card.addEventListener('focusin', play); card.addEventListener('focusout', stop);
-    } else if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : stop(); }, { threshold: 0.6 }).observe(card);
-    }
+    document.querySelectorAll('.ch-proto-video').forEach(function (v) {
+        var card = v.closest('.ch-card');
+        function play() { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        function stop() { v.pause(); }
+        if (matchMedia('(hover: hover)').matches) {
+            card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', stop);
+            card.addEventListener('focusin', play); card.addEventListener('focusout', stop);
+        } else if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : stop(); }, { threshold: 0.6 }).observe(card);
+        }
+    });
 })();
 </script>
 <script>

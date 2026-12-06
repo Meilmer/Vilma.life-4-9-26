@@ -171,3 +171,26 @@
     .v4-lede { order: 4; } .v4-meta { order: 5; } .v4-actions { order: 6; }
     .ba { width: min(100%, 17rem); }
 }
+
+/* Landscape projects (Scaly) */
+.v4-hook-grid.is-wide-media { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.ba.is-landscape { width: 100%; }
+.ba.is-landscape .ba-frame { border: 0; border-radius: 0; background: transparent; }
+.ba.is-landscape .ba-tag.is-before { left: 9%; top: 9%; }
+.ba.is-landscape .ba-tag.is-after { right: 4%; top: 9%; }
+.ba.is-landscape .ba-focus { border-radius: 26px; }
+.v4-note { margin: 1rem 0 0; max-width: 32rem; padding-left: .8rem; border-left: 3px solid var(--ember); font-size: .9375rem; line-height: 1.55; color: #E6E0D6; }
+.v4-quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.v4-persona { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: start; }
+.v4-pair.is-landscape { max-width: none; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: end; }
+.v4-pair.is-landscape img { border: 0; border-radius: 0; }
+.v4-result.is-stacked { grid-template-columns: 1fr; }
+.v4-video.is-landscape { width: min(100%, 52rem); }
+.v4-video.is-landscape .v4-video-frame { aspect-ratio: 852 / 393; border-radius: 34px; border-width: 0; background: #fff; }
+@media (max-width: 900px) {
+    .v4-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v4-persona, .v4-pair.is-landscape { grid-template-columns: 1fr; }
+    .ba.is-landscape { width: 100%; }
+    .v4-video.is-landscape .v4-video-frame { border-radius: 18px; }
+}
+.v4-media.is-narrow { max-width: 30rem; }
