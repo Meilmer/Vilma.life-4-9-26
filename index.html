@@ -420,7 +420,12 @@
     }
     @keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 55% { transform: translateY(0); } 72% { transform: translateY(-4px); } }
     .about-ps { font-size: .875rem; color: #6B5A4E; }
-    .ch-proto-screen.is-landscape { border-radius: 0; background: #0b0b0b; }
+    .ch-proto-screen.is-landscape { border-radius: 0; background: #fff; width: 100%; }
+    @media (min-width: 861px) {
+        .ch-featured .ch-list .ch-card.is-navy { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+        .ch-list .ch-card.is-navy .ch-card-media.ch-proto { padding: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 3.5vw, 3rem) clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+    }
+    @media (max-width: 860px) { .ch-list .ch-card.is-main.is-navy .ch-card-media { height: auto; padding: 2rem 1.75rem 2.4rem 1.25rem; } }
     </style>
 </head>
 <body>
@@ -464,9 +469,9 @@
                         <div class="ch-card-text"><div><span class="ch-tag">UX Research · UX Design</span><h3><a href="ilmi.html">ilmi</a></h3><p>An app that scans a product and shows what's in it and who makes it, then suggests a better swap if it isn't a fit.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
                         <div class="ch-card-media ch-proto"><div class="ch-proto-screen is-portrait"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/ilmi-walkthrough-poster.webp?v=9fa9b09c" aria-hidden="true" tabindex="-1"><source src="video-v3/ilmi-walkthrough.webm?v=eaafb661" type="video/webm"><source src="video-v3/ilmi-walkthrough.mp4?v=dc765df8" type="video/mp4"></video></div></div>
                     </li>
-                    <li class="ch-card is-navy">
+                    <li class="ch-card is-navy is-main">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="scaly-music-app.html">Scaly</a></h3><p>A music learning app that makes practicing scales visual, interactive and actually fun, for students and teachers.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen is-landscape" style="aspect-ratio: 852 / 393"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/scaly-walkthrough-poster.webp?v=b3e08c1e" aria-hidden="true" tabindex="-1"><source src="video-v3/scaly-walkthrough.webm?v=44b40641" type="video/webm"><source src="video-v3/scaly-walkthrough.mp4?v=5954c94f" type="video/mp4"></video></div></div>
+                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen is-landscape" style="aspect-ratio: 852 / 392"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/scaly-walkthrough-poster.webp?v=5d1f7a00" aria-hidden="true" tabindex="-1"><source src="video-v3/scaly-walkthrough.webm?v=0a7220d6" type="video/webm"><source src="video-v3/scaly-walkthrough.mp4?v=cbb8fbc9" type="video/mp4"></video></div></div>
                     </li>
                     <li class="ch-card is-sand">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>

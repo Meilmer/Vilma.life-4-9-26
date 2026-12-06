@@ -186,12 +186,12 @@
 .v4-pair.is-landscape img { border: 0; border-radius: 0; }
 .v4-result.is-stacked { grid-template-columns: 1fr; }
 .v4-video.is-landscape { width: min(100%, 52rem); }
-.v4-video.is-landscape .v4-video-frame { aspect-ratio: 852 / 393; border-radius: 34px; border-width: 0; background: #fff; }
+.v4-video.is-landscape .v4-video-frame { aspect-ratio: 852 / 392; border-radius: 0; border: 3px solid #111; box-shadow: 14px 14px 0 var(--ember); background: #fff; }
 @media (max-width: 900px) {
     .v4-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .v4-persona, .v4-pair.is-landscape { grid-template-columns: 1fr; }
     .ba.is-landscape { width: 100%; }
-    .v4-video.is-landscape .v4-video-frame { border-radius: 18px; }
+    .v4-video.is-landscape .v4-video-frame { box-shadow: 8px 8px 0 var(--ember); }
 }
 .v4-media.is-narrow { max-width: 30rem; }
 .v4-duo.is-phones { gap: 1rem .75rem; }
@@ -201,3 +201,5 @@
 .v4-step-shot figcaption { margin-top: .35rem; font-size: .8125rem; font-weight: 600; color: var(--tar); }
 .v4-step-shot.is-final figcaption { color: var(--rust); }
 @media (max-width: 560px) { .v4-duo.is-three { grid-template-columns: 1fr 1fr; } }
+
+.v4-video.is-landscape .v4-video-cap { margin-top: 1.6rem; }
