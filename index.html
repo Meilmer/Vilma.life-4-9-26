@@ -324,6 +324,28 @@
     .ch-more-links a:active { transform: translateY(1px); }
     .ch-more-links a:focus-visible { outline: 3px solid #EE6A3C; outline-offset: 3px; }
     .ch-list .ch-card.is-navy .ch-card-media { background: #2B1B14; }
+    /* ===== v4: alternating cards, ilmi leads with the live prototype ===== */
+    .ch-featured .ch-list .ch-card:nth-child(even) .ch-card-text { order: 2; }
+    .ch-featured .ch-list .ch-card.is-main { height: clamp(30rem, 44vw, 38rem); }
+    .ch-list .ch-card.is-peri .ch-card-text { background: #2B1B14; color: #F6F0E6; }
+    .ch-list .ch-card.is-peri .ch-card-media { background: #EE6A3C; }
+    .ch-list .ch-card.is-navy .ch-card-text { background: #EFE2D2; }
+    .ch-list .ch-card.is-navy .ch-card-media { background: #2B1B14; }
+    .ch-list .ch-card.is-sand .ch-card-text { background: #9E3A1E; color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-text .ch-tag { color: #F2D9C4; }
+    .ch-list .ch-card.is-sand .ch-card-text p { color: #F6F0E6; }
+    .ch-list .ch-card.is-sand .ch-card-media { background: #E3D0BA; }
+    .ch-proto { padding: 0; align-items: flex-start; }
+    .ch-proto-screen { width: min(68%, 21rem); margin-top: clamp(1.75rem, 4vw, 3rem); aspect-ratio: 402 / 874; overflow: hidden; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 #2B1B14; transform: rotate(-3deg); transition: transform .5s var(--ease); background: #122D40; }
+    .ch-proto-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (hover: hover) and (pointer: fine) { .ch-card.is-main:hover .ch-proto-screen { transform: rotate(0deg) translateY(-6px); } }
+    @media (max-width: 860px) {
+        .ch-featured .ch-list .ch-card:nth-child(even) .ch-card-text { order: 2; }
+        .ch-featured .ch-list .ch-card.is-main { height: auto; }
+        .ch-list .ch-card.is-main .ch-card-media { height: 26rem; }
+        .ch-proto-screen { width: 62%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ch-proto-screen { transition: none; } }
     </style>
 </head>
 <body>
@@ -359,9 +381,9 @@
             <div class="wrap">
                 <h2 class="section-title" id="selected-title">Selected work</h2>
                 <ul class="ch-list" role="list">
-                    <li class="ch-card is-peri">
+                    <li class="ch-card is-peri is-main">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Research · UX Design</span><h3><a href="ilmi.html">ilmi</a></h3><p>An app that scans a product and shows what's in it and who makes it, then suggests a better swap if it isn't a fit.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><div class="ch-phones"><div class="ch-phone-scroll"><img class="ch-anim ch-anim-scroll" src="img-v3/ilmi-company-full.webp?v=45ea03b0" width="402" height="2412" alt="" decoding="async"></div><img src="img-v3/ilmi-swapscreen-402.webp?v=e9052c7f" width="402" height="874" alt="" decoding="async"></div></div>
+                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/ilmi-walkthrough-poster.webp?v=9fa9b09c" aria-hidden="true" tabindex="-1"><source src="video-v3/ilmi-walkthrough.webm?v=eaafb661" type="video/webm"><source src="video-v3/ilmi-walkthrough.mp4?v=dc765df8" type="video/mp4"></video></div></div>
                     </li>
                     <li class="ch-card is-navy">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="scaly-music-app.html">Scaly</a></h3><p>A music learning app that makes practicing scales visual, interactive and actually fun, for students and teachers.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
@@ -606,6 +628,22 @@
     if (!('IntersectionObserver' in window) || matchMedia('(hover: hover)').matches) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-playing', e.isIntersecting); }); }, { threshold: 0.6 });
     document.querySelectorAll('.ch-card').forEach(function (c) { io.observe(c); });
+})();
+</script>
+<script>
+/* ilmi card: the prototype recording plays on hover (desktop) or while on screen (touch) */
+(function () {
+    var v = document.querySelector('.ch-proto-video'); if (!v) return;
+    var card = v.closest('.ch-card');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function play() { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function stop() { v.pause(); }
+    if (matchMedia('(hover: hover)').matches) {
+        card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', stop);
+        card.addEventListener('focusin', play); card.addEventListener('focusout', stop);
+    } else if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : stop(); }, { threshold: 0.6 }).observe(card);
+    }
 })();
 </script>
 </body>
