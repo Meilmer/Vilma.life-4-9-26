@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="preview-v3.css?v=31bec306">
     <link rel="stylesheet" href="project-v3.css?v=6e1259ad">
-    <link rel="stylesheet" href="case-v4.css?v=a847bdd8">
+    <link rel="stylesheet" href="case-v4.css?v=3e3fd6d2">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -36,10 +36,10 @@
                 <div class="wrap v4-hook-grid is-wide-media">
                     <div class="v4-hook-text">
                         <a class="v4-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
-                        <p class="v4-kicker">Mobile app (landscape) · UX design · Client project</p>
+                        <p class="v4-kicker">Mobile app (landscape) · UX/UI design · Startup client</p>
                         <h1 class="v4-title" id="page-title">Scaly: a scale practice app that adapts to what you find hard</h1>
                         <p class="v4-lede">Musicians build their own practice flows, rate how each scale went, and the app brings back the ones they struggle with.</p>
-                        <dl class="v4-meta"><div><dt>Role</dt><dd>UX/UI design</dd></div><div><dt>Team</dt><dd>Design team + client</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl>
+                        <dl class="v4-meta"><div><dt>Role</dt><dd>UX/UI design</dd></div><div><dt>Client</dt><dd>A music teacher’s startup</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl>
                         <div class="v4-actions"><a class="v4-btn" href="https://meilmer.github.io/scaly-prototype/" target="_blank" rel="noopener">Try my prototype<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>
                         <p class="v4-note">I built this prototype myself from my wireframes and final screens. It isn’t the client’s official app.</p>
                     </div>
@@ -61,66 +61,75 @@
             <section class="v4-sec is-birch" aria-labelledby="problem-title">
                 <div class="wrap">
                     <span class="v4-step">The problem</span>
-                    <h2 class="v4-h2" id="problem-title">Practicing scales is repetitive, and nothing tells you what to work on</h2>
-                    <p class="v4-big">Music students drill scales for theory exams and performance, but the usual tools are theory books and memory. The client wanted an app that makes scale practice visual and interactive, and helps students spend their time on the scales they actually find hard.</p>
+                    <h2 class="v4-h2" id="problem-title">Practicing scales is repetitive, and students lose interest</h2>
+                    <p class="v4-big">A music teacher wanted an easier, more game-like way for his students to practice their scales. He had the idea; he came to me to turn it into an app. I’d never designed anything for music before, so I was learning scales, modes and ranges while designing for them.</p>
                     <ul class="v4-pains" role="list">
-                        <li><b>Hard to memorise</b><span>Scale patterns change across keys and instruments.</span></li>
-                        <li><b>No feedback</b><span>Students want instant feedback, not passive reading.</span></li>
-                        <li><b>Dry material</b><span>Traditional theory books are hard to stay engaged with.</span></li>
+                        <li><b>Repetitive</b><span>Drilling the same scales gets boring fast.</span></li>
+                        <li><b>No sense of progress</b><span>Students can’t see which scales they’ve actually got down.</span></li>
+                        <li><b>Practice is personal</b><span>Every student plays a different instrument, range and level.</span></li>
                     </ul>
-                    <details class="v4-more">
-                        <summary>Who it’s for: meet Aspiring Alex</summary>
-                        <div class="v4-more-body">
-                            <div class="v4-persona">
-                                <figure class="v4-media"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Persona card for Aspiring Alex, a 24-year-old music student" data-zoom-src="img-v3/persona-alex-1600.webp?v=4641223f" data-zoom-alt="Persona card for Aspiring Alex, a 24-year-old music student"><img src="img-v3/persona-alex-900.webp?v=76054e48" width="900" height="855" alt="" loading="lazy" decoding="async"></button></figure>
-                                <div>
-                                    <p>A synthesized persona, not a real person, built from team conversations about the client’s learners and light research.</p>
-                                    <p><strong>Alex, 24,</strong> is a music student and part-time tutor. A confident clarinetist who wants a deeper grasp of scales for improvisation, composition and performance.</p>
-                                    <p>“I want an engaging, visual, and interactive way to learn scales that fits into my busy routine.”</p>
-                                </div>
-                            </div>
-                        </div>
-                    </details>
                 </div>
             </section>
 
             <section class="v4-sec is-white" aria-labelledby="story-title">
                 <div class="wrap">
                     <span class="v4-step">How I got there</span>
-                    <h2 class="v4-h2" id="story-title">A flow map, paper sketches and four passes at one screen</h2>
+                    <h2 class="v4-h2" id="story-title">Four rounds of the flow, and a lot of small fixes</h2>
                     <ol class="v4-beats">
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>Map it before drawing it</h3>
-                                <p>We built the app from scratch, so I mapped the whole flow first: setting up an instrument, building a practice flow, and the practice loop. We changed it four times as scope shifted in syncs with the client.</p>
+                                <h3>Finding the real brief took four rounds</h3>
+                                <p>The client knew the feeling he wanted, but the details only came out as we went. Each version of the user flow surfaced something new, so we redid it four times before it matched what he needed.</p>
+                                <p>That taught me to ask more questions up front, and to treat the flow as the place to settle scope before any screens.</p>
                             </div>
-                            <figure class="v4-media"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: User flow map for Scaly, from first setup to the practice loop" data-zoom-src="img-v3/scaly-flow-3000.webp?v=518e78be" data-zoom-alt="User flow map for Scaly, from first setup to the practice loop"><img src="img-v3/scaly-flow-1400.webp?v=be081eb0" width="1400" height="1131" alt="" loading="lazy" decoding="async"></button><figcaption>The flow map, round four.</figcaption></figure>
+                            <figure class="v4-media"><div class="v4-duo"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: User flow, round one" data-zoom-src="img-v3/scaly-flow-r1.webp?v=26c3ae3c" data-zoom-alt="User flow, round one"><img src="img-v3/scaly-flow-r1.webp?v=26c3ae3c" width="892" height="594" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: User flow, round two" data-zoom-src="img-v3/scaly-flow-r2.webp?v=81504a90" data-zoom-alt="User flow, round two"><img src="img-v3/scaly-flow-r2.webp?v=81504a90" width="892" height="531" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: User flow, round three" data-zoom-src="img-v3/scaly-flow-r3.webp?v=a35c630c" data-zoom-alt="User flow, round three"><img src="img-v3/scaly-flow-r3.webp?v=a35c630c" width="892" height="676" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: User flow, round four" data-zoom-src="img-v3/scaly-flow-r4.webp?v=6a2eb5d9" data-zoom-alt="User flow, round four"><img src="img-v3/scaly-flow-r4.webp?v=6a2eb5d9" width="892" height="719" alt="" loading="lazy" decoding="async"></button></div><figcaption>The user flow, rounds one to four.</figcaption></figure>
                         </li>
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>Paper first</h3>
-                                <p>Quick sketches for choosing octave, range, key, instrument and scale pattern set the direction before anything went high fidelity.</p>
+                                <h3>Note buttons you can actually tap</h3>
+                                <p>Twelve notes and their sharps and flats need to fit on a phone held sideways. I tried them on both sides of the screen, in an arc, and all on the right where thumbs are, before settling on simple rows across the middle.</p>
                             </div>
-                            <figure class="v4-media"><div class="v4-quad"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your octave" data-zoom-src="img-v3/sketch-octave-770.webp?v=d9978422" data-zoom-alt="Sketch: choose your octave"><img src="img-v3/sketch-octave-770.webp?v=d9978422" width="770" height="1023" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your range and key" data-zoom-src="img-v3/sketch-key-770.webp?v=9f0b3104" data-zoom-alt="Sketch: choose your range and key"><img src="img-v3/sketch-key-770.webp?v=9f0b3104" width="770" height="1023" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your instrument" data-zoom-src="img-v3/sketch-instrument-770.webp?v=ba8c4fc8" data-zoom-alt="Sketch: choose your instrument"><img src="img-v3/sketch-instrument-770.webp?v=ba8c4fc8" width="770" height="1023" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your scale pattern" data-zoom-src="img-v3/sketch-pattern-770.webp?v=b1fde075" data-zoom-alt="Sketch: choose your scale pattern"><img src="img-v3/sketch-pattern-770.webp?v=b1fde075" width="770" height="1023" alt="" loading="lazy" decoding="async"></button></div><figcaption>Four setup screens, sketched on paper.</figcaption></figure>
+                            <figure class="v4-media"><div class="v4-duo is-phones"><figure class="v4-step-shot"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Note buttons on both sides of the screen" data-zoom-src="img-v3/scaly-notes-1.webp?v=78dd8ea6" data-zoom-alt="Note buttons on both sides of the screen"><img src="img-v3/scaly-notes-1.webp?v=78dd8ea6" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>Both sides</figcaption></figure><figure class="v4-step-shot"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Note buttons in an arc" data-zoom-src="img-v3/scaly-notes-2.webp?v=745b2af2" data-zoom-alt="Note buttons in an arc"><img src="img-v3/scaly-notes-2.webp?v=745b2af2" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>An arc</figcaption></figure><figure class="v4-step-shot"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Note buttons in rows across" data-zoom-src="img-v3/scaly-notes-3.webp?v=fca7bc6c" data-zoom-alt="Note buttons in rows across"><img src="img-v3/scaly-notes-3.webp?v=fca7bc6c" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>Rows across</figcaption></figure><figure class="v4-step-shot is-final"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Final key selection screen with rows of note buttons" data-zoom-src="img-v3/scaly-notes-4.webp?v=bc61eede" data-zoom-alt="Final key selection screen with rows of note buttons"><img src="img-v3/scaly-notes-4.webp?v=bc61eede" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>Final</figcaption></figure></div></figure>
                         </li>
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>Wrong turn: I hid the tools in a pop-up</h3>
-                                <p>With metronome, drone, notation and octave all on screen, the practice screen felt crowded, so I tucked them behind a settings gear. But the pop-up pulled students away mid-practice. I brought the tools back as round icon buttons, one tap away.</p>
+                                <h3>Wrong turn: settings in a pop-up</h3>
+                                <p>The practice screen started with a settings button plus metronome and drone toggles. Settings opened a pop-up, which pulled students out of practice. I put everything on one screen as icons, and moved the octave choice into the setup questions before practice starts.</p>
                             </div>
                             <div class="v4-pair is-landscape">
-                                <figure><img src="img-v3/practice-2-892.webp?v=505a9c98" width="892" height="988" alt="Before: the practice screen with a settings gear that opens a pop-up of toggles." loading="lazy" decoding="async"><figcaption>Before: settings pop-up</figcaption></figure>
-                                <figure><img src="img-v3/practice-3-1038.webp?v=8c5cb1f4" width="1038" height="433" alt="After: note, metronome and drone as icon buttons beside the staff, with Again, Hard, Good and Easy below." loading="lazy" decoding="async"><figcaption class="is-after">After: one tap away</figcaption></figure>
+                                <figure><img src="img-v3/practice-2-892.webp?v=505a9c98" width="892" height="988" alt="Before: the practice screen with a settings gear that opens a pop-up of toggles and octave buttons." loading="lazy" decoding="async"><figcaption>Before: settings pop-up</figcaption></figure>
+                                <figure><img src="img-v3/practice-3-1038.webp?v=8c5cb1f4" width="1038" height="433" alt="After: note, metronome and drone as icon buttons beside the staff, with Again, Hard, Good and Easy below." loading="lazy" decoding="async"><figcaption class="is-after">After: all on one screen</figcaption></figure>
                             </div>
                         </li>
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>Stress-tested the worst case</h3>
-                                <p>I tried the longest realistic scale to keep the notation readable, then designed a “notation off” view so students who hide the score still know what they’re practicing.</p>
+                                <h3>Your range doesn’t change, so remember it</h3>
+                                <p>Range is personal: it’s the lowest and highest notes you can play, and it rarely changes. The first flows made you set it every time. I added an option to save it as your default after the first time.</p>
                             </div>
-                            <figure class="v4-media is-narrow"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Practice screen with a long two-line scale, and a notation-off view showing start note, key, octave and rhythm" data-zoom-src="img-v3/practice-4-891.webp?v=965231a9" data-zoom-alt="Practice screen with a long two-line scale, and a notation-off view showing start note, key, octave and rhythm"><img src="img-v3/practice-4-891.webp?v=965231a9" width="891" height="961" alt="" loading="lazy" decoding="async"></button><figcaption>Longest scale, and notation turned off.</figcaption></figure>
+                            <figure class="v4-media"><div class="v4-duo is-phones"><figure class="v4-step-shot"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Range screen with two sliders on a staff" data-zoom-src="img-v3/scaly-range-1.webp?v=230f598d" data-zoom-alt="Range screen with two sliders on a staff"><img src="img-v3/scaly-range-1.webp?v=230f598d" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>Set your range</figcaption></figure><figure class="v4-step-shot is-final"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Pop-up asking whether to set this as your default range" data-zoom-src="img-v3/scaly-range-2.webp?v=0d4ff5fa" data-zoom-alt="Pop-up asking whether to set this as your default range"><img src="img-v3/scaly-range-2.webp?v=0d4ff5fa" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>Then save it as default</figcaption></figure></div></figure>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>A library that shows progress</h3>
+                                <p>The flow library started as a plain list. It became cards with a progress bar and a star for favourites, so students can see at a glance which flows they’ve mastered.</p>
+                            </div>
+                            <figure class="v4-media"><div class="v4-duo is-phones is-three"><figure class="v4-step-shot"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Library as a list of flows" data-zoom-src="img-v3/scaly-lib-1.webp?v=99d37e45" data-zoom-alt="Library as a list of flows"><img src="img-v3/scaly-lib-1.webp?v=99d37e45" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>A list</figcaption></figure><figure class="v4-step-shot"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Library as cards with progress and favourites" data-zoom-src="img-v3/scaly-lib-2.webp?v=b130e7f0" data-zoom-alt="Library as cards with progress and favourites"><img src="img-v3/scaly-lib-2.webp?v=b130e7f0" width="852" height="414" alt="" loading="lazy" decoding="async"></button><figcaption>Cards + favourites</figcaption></figure><figure class="v4-step-shot is-final"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Final library in colour" data-zoom-src="img-v3/scaly-lib-3.webp?v=6b0b8b4a" data-zoom-alt="Final library in colour"><img src="img-v3/scaly-lib-3.webp?v=6b0b8b4a" width="898" height="441" alt="" loading="lazy" decoding="async"></button><figcaption>Final</figcaption></figure></div></figure>
                         </li>
                     </ol>
+                    <details class="v4-more">
+                        <summary>More: paper sketches and the visual style</summary>
+                        <div class="v4-more-body">
+                            <div>
+                                <h3>Paper first</h3>
+                                <p>Quick sketches for octave, range, key, instrument and scale pattern set the direction before anything went into Figma.</p>
+                                <div class="v4-quad"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your octave" data-zoom-src="img-v3/sketch-octave-770.webp?v=d9978422" data-zoom-alt="Sketch: choose your octave"><img src="img-v3/sketch-octave-770.webp?v=d9978422" width="770" height="1023" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your range and key" data-zoom-src="img-v3/sketch-key-770.webp?v=9f0b3104" data-zoom-alt="Sketch: choose your range and key"><img src="img-v3/sketch-key-770.webp?v=9f0b3104" width="770" height="1023" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your instrument" data-zoom-src="img-v3/sketch-instrument-770.webp?v=ba8c4fc8" data-zoom-alt="Sketch: choose your instrument"><img src="img-v3/sketch-instrument-770.webp?v=ba8c4fc8" width="770" height="1023" alt="" loading="lazy" decoding="async"></button><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch: choose your scale pattern" data-zoom-src="img-v3/sketch-pattern-770.webp?v=b1fde075" data-zoom-alt="Sketch: choose your scale pattern"><img src="img-v3/sketch-pattern-770.webp?v=b1fde075" width="770" height="1023" alt="" loading="lazy" decoding="async"></button></div>
+                            </div>
+                            <div>
+                                <h3>A simple style, on purpose</h3>
+                                <p>The startup didn’t have a brand yet, so after trying a few colour options we kept the look clean and simple, close to Apple’s own apps. That keeps the focus on the music and leaves room for a brand later.</p>
+                            </div>
+                        </div>
+                    </details>
                 </div>
             </section>
 
@@ -128,6 +137,7 @@
                 <div class="wrap">
                     <span class="v4-step">The result</span>
                     <h2 class="v4-h2" id="result-title">Practice that changes with how each scale went</h2>
+                    <p class="v4-big">Students build a flow, play each scale and rate it. Scales marked Again come straight back; Easy ones show up less.</p>
                     <div class="v4-result is-stacked">
                         <div class="v4-video is-landscape">
                             <div class="v4-video-frame">
@@ -140,8 +150,8 @@
                             <p class="v4-video-cap">Build a flow, then practice and rate each scale. White circles show each tap. This is my own prototype of the design, not the client’s official app.</p>
                         </div>
                         <div class="v4-honest">
-                            <div><h3>What I’d do differently</h3><p>[Vilma to fill in]</p></div>
-                            <div><h3>What’s next</h3><p>[Vilma to fill in]</p></div>
+                            <div><h3>What I’d do differently</h3><p>Test with real students. User testing wasn’t in the scope, and early in my career I didn’t yet know how much it matters. Now I’d build even a small round of testing into the plan.</p></div>
+                            <div><h3>What I learned</h3><p>How to design for a field I didn’t know yet, and how to turn a founder’s idea into a clear flow by asking better questions earlier.</p></div>
                         </div>
                     </div>
                 </div>
@@ -151,7 +161,7 @@
                 <div class="wrap v4-cta-inner">
                     <div>
                         <h2 id="cta-title">Want to hear more about Scaly?</h2>
-                        <p>I’m happy to walk through the flows, the practice screen and the decisions behind them.</p>
+                        <p>I’m happy to walk through the flows, the iterations and the decisions behind them.</p>
                     </div>
                     <div class="v4-actions">
                         <a class="v4-btn is-dark" href="mailto:vilma@koivis.to?subject=About%20Scaly">Email me about Scaly <span class="v4-arrow" aria-hidden="true">→</span></a>

@@ -194,3 +194,10 @@
     .v4-video.is-landscape .v4-video-frame { border-radius: 18px; }
 }
 .v4-media.is-narrow { max-width: 30rem; }
+.v4-duo.is-phones { gap: 1rem .75rem; }
+.v4-duo.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v4-step-shot { margin: 0; }
+.v4-step-shot img { border: 0 !important; background: transparent !important; }
+.v4-step-shot figcaption { margin-top: .35rem; font-size: .8125rem; font-weight: 600; color: var(--tar); }
+.v4-step-shot.is-final figcaption { color: var(--rust); }
+@media (max-width: 560px) { .v4-duo.is-three { grid-template-columns: 1fr 1fr; } }
