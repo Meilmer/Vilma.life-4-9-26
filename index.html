@@ -385,6 +385,22 @@
     @keyframes hero-frog-hop { 0% { transform: none; } 40% { transform: translateY(-8px) scaleY(1.05); } 100% { transform: none; } }
     @media (prefers-reduced-motion: reduce) { .hero-frog img, .hero-frog.is-hopping img { transition: none; animation: none; } }
     @media (max-width: 700px) { .ch-hero-photo-wrap { justify-self: start; } .hero-frog { width: 40px; height: 40px; } }
+    /* About: the frog card (opens Hop Across) */
+    .about-art-box.hero-frog { position: relative; width: 100%; height: auto; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 18%; background: #2B1B14; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 #EE6A3C; cursor: pointer; }
+    .about-art-box.hero-frog img { width: 100%; height: auto; object-fit: contain; }
+    @media (hover: hover) and (pointer: fine) { .about-art-box.hero-frog:hover { background: #2B1B14; } .about-art-box.hero-frog:hover img { transform: translateY(-6px) rotate(-5deg); } }
+    .about-art-box.hero-frog.is-hopping img { animation: hero-frog-hop .5s var(--ease); }
+    .about-art-box.hero-frog:focus-visible { outline: 3px solid #2B1B14; outline-offset: 4px; }
+    @keyframes hero-frog-hop { 0% { transform: none; } 40% { transform: translateY(-14%) scaleY(1.05); } 100% { transform: none; } }
+    /* Hero photo: drops in, shadow slides out, then I pop up inside the frame */
+    @media (prefers-reduced-motion: no-preference) {
+        .ch-hero-photo { animation: photo-in .7s cubic-bezier(.2,.8,.2,1) .25s both; }
+        .ch-hero-photo img { animation: me-in .8s cubic-bezier(.2,.9,.25,1.15) .7s both; }
+    }
+    @keyframes photo-in { 0% { opacity: 0; transform: translate(14px, 14px); box-shadow: 0 0 0 #E3D0BA; } 100% { opacity: 1; transform: none; box-shadow: 14px 14px 0 #E3D0BA; } }
+    @keyframes me-in { 0% { transform: translateY(70%); } 100% { transform: none; } }
+    @media (max-width: 700px) { @keyframes photo-in { 0% { opacity: 0; transform: translate(9px, 9px); box-shadow: 0 0 0 #E3D0BA; } 100% { opacity: 1; transform: none; box-shadow: 9px 9px 0 #E3D0BA; } } }
+    .about-art-box.hero-frog + .about-art-cap { margin-top: 1.4rem; }
     </style>
 </head>
 <body>
@@ -392,7 +408,7 @@
 
     <header class="nav">
         <nav class="wrap nav-inner" aria-label="Main">
-            <span class="nav-brand"><button class="hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-nav-192.png?v=56ccaf43" width="64" height="69" alt=""></button><a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a></span>
+            <a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
                 <span class="nav-toggle-icon" aria-hidden="true"></span>
                 <span class="nav-toggle-label">Menu</span>
@@ -453,8 +469,8 @@
         <section id="about" class="about" aria-labelledby="about-title">
             <div class="wrap about-grid">
                 <figure class="about-art">
-                    <div class="about-art-box"><img src="img-v3/about-sketch-1000.webp?v=c263f32b" width="1016" height="790" alt="Ink sketch of Vilma, a self-portrait with long hair parted to the side." loading="lazy" decoding="async"></div>
-                    <figcaption class="about-art-cap">Self-portrait, ink on a sticky note</figcaption>
+                    <button class="about-art-box hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-hero-192.png?v=910a0a0f" width="192" height="208" alt="" loading="lazy" decoding="async"></button>
+                    <figcaption class="about-art-cap">Go on, click the frog.</figcaption>
                 </figure>
                 <div class="about-text">
                     <h2 class="section-title" id="about-title">About Me</h2>
