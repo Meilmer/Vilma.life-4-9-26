@@ -403,6 +403,17 @@
     .about-art:has(.hero-frog) { max-width: 19rem; }
     @media (max-width: 860px) { .about-art:has(.hero-frog) { max-width: 15rem; } }
     @media (max-width: 380px) { .ch-hero .ch-hero-lede { white-space: normal; } }
+    /* Mobile: About text comes first and the frog moves into the menu */
+    .menu-frog-item { display: none; }
+    @media (max-width: 860px) {
+        .about .about-art:has(.hero-frog) { display: none; }
+        .nav-menu .menu-frog-item { display: flex; justify-content: flex-end; border-top: 0 !important; height: 52px; margin-bottom: -1.25rem; overflow: hidden; }
+        .menu-frog { position: relative; width: 64px; height: 69px; padding: 0; margin-right: .5rem; }
+        .menu-frog img { display: block; width: 100%; height: auto; scale: -1 1; transform: translateY(22%); transition: transform .2s var(--ease); }
+        .menu-frog:active img { transform: translateY(12%); }
+        .menu-frog.is-hopping img { animation: menu-frog-hop .45s var(--ease); }
+    }
+    @keyframes menu-frog-hop { 0% { transform: translateY(22%); } 40% { transform: translateY(0); } 100% { transform: translateY(22%); } }
     </style>
 </head>
 <body>
@@ -422,6 +433,7 @@
                 <li><a href="#work-history">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li class="menu-frog-item"><button class="hero-frog menu-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button></li>
             </ul>
         </nav>
     </header>
@@ -719,8 +731,8 @@
 <script>
 /* Hero frog: same ribbit + game as the footer frog */
 (function () {
-    var f = document.querySelector('.hero-frog'); if (!f) return; var ribbit;
-    f.addEventListener('click', function () {
+    var ribbit;
+    document.querySelectorAll('.hero-frog').forEach(function (f) { f.addEventListener('click', function () {
         if (!ribbit) { ribbit = new Audio('audio-v3/frog-ribbit.mp3?v=13637667'); ribbit.volume = 0.4; }
         try { ribbit.pause(); ribbit.currentTime = 0; ribbit.play(); } catch (e) {}
         f.classList.remove('is-hopping'); void f.offsetWidth; f.classList.add('is-hopping');
@@ -731,6 +743,7 @@
             s.onload = function () { if (window.openFrogGame) window.openFrogGame(src); };
             document.head.appendChild(s);
         }, 450);
+    });
     });
 })();
 </script>
