@@ -67,3 +67,18 @@
         }
     });
 })();
+/* Carousels */
+(function () {
+    document.querySelectorAll('.v4-car').forEach(function (car) {
+        var track = car.querySelector('.v4-car-track'), slides = track.children, n = slides.length;
+        var prev = car.querySelector('[data-dir="-1"]'), next = car.querySelector('[data-dir="1"]'), count = car.querySelector('.v4-car-count');
+        function idx() { return Math.round(track.scrollLeft / (slides[0].getBoundingClientRect().width + 16)); }
+        function update() { var i = Math.max(0, Math.min(n - 1, idx())); count.textContent = (i + 1) + ' / ' + n; prev.disabled = i === 0; next.disabled = i === n - 1; }
+        function go(d) { var i = Math.max(0, Math.min(n - 1, idx() + d)); track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft }); }
+        prev.addEventListener('click', function () { go(-1); });
+        next.addEventListener('click', function () { go(1); });
+        track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } });
+        var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+        update();
+    });
+})();
