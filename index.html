@@ -366,7 +366,7 @@
     }
     /* Hero photo */
     .ch-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
-    .ch-hero-photo { width: clamp(12rem, 25vw, 22rem); aspect-ratio: 695 / 668; overflow: hidden; background: #EE6A3C; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 #E3D0BA; }
+    .ch-hero-photo { width: clamp(12rem, 25vw, 22rem); aspect-ratio: 700 / 668; overflow: hidden; background: #EE6A3C; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 #E3D0BA; }
     .ch-hero-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
     @media (max-width: 700px) {
         .ch-hero-grid { grid-template-columns: 1fr; }
@@ -375,7 +375,8 @@
     }
     /* Frog perched on the photo frame: opens the Hop Across game */
     .ch-hero-photo-wrap { position: relative; justify-self: end; }
-    .nav-brand { display: inline-flex; align-items: center; gap: .35rem; }
+    .nav-brand { position: relative; display: inline-flex; align-items: center; gap: .3rem; }
+    @media (min-width: 1000px) { .nav-brand .hero-frog { position: absolute; right: 100%; top: 50%; margin: -22px .35rem 0 0; } }
     .hero-frog { position: relative; width: 44px; height: 44px; padding: 4px; border: 0; background: none; cursor: pointer; }
     .hero-frog img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .2s var(--ease); }
     @media (hover: hover) and (pointer: fine) { .hero-frog:hover img { transform: translateY(-4px) rotate(-6deg); } }
@@ -391,7 +392,7 @@
 
     <header class="nav">
         <nav class="wrap nav-inner" aria-label="Main">
-            <span class="nav-brand"><a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a><button class="hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-nav-192.png?v=56ccaf43" width="64" height="69" alt=""></button></span>
+            <span class="nav-brand"><button class="hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-nav-192.png?v=56ccaf43" width="64" height="69" alt=""></button><a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a></span>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
                 <span class="nav-toggle-icon" aria-hidden="true"></span>
                 <span class="nav-toggle-label">Menu</span>
@@ -414,7 +415,7 @@
                 <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
                 <p class="ch-hero-lede">Curious about people, careful with the details.</p>
                 </div>
-                <div class="ch-hero-photo-wrap"><div class="ch-hero-photo"><img src="img-v3/hero-vilma-full.webp?v=60e2f0c2" srcset="img-v3/hero-vilma-sm.webp?v=0434693a 420w, img-v3/hero-vilma-full.webp?v=60e2f0c2 695w" sizes="(min-width: 900px) 22rem, 13rem" width="695" height="668" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div></div>
+                <div class="ch-hero-photo-wrap"><div class="ch-hero-photo"><img src="img-v3/hero-vilma-full.webp?v=45169f52" srcset="img-v3/hero-vilma-sm.webp?v=063e7bd3 420w, img-v3/hero-vilma-full.webp?v=45169f52 700w" sizes="(min-width: 900px) 22rem, 13rem" width="700" height="668" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div></div>
             </div>
         </section>
 
