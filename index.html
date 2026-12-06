@@ -366,12 +366,23 @@
     }
     /* Hero photo */
     .ch-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
-    .ch-hero-photo { width: clamp(11rem, 22vw, 20rem); aspect-ratio: 4 / 5; overflow: hidden; background: #EE6A3C; border: 3px solid #F6F0E6; box-shadow: 14px 14px 0 #E3D0BA; }
-    .ch-hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    .ch-hero-photo { width: clamp(9.5rem, 17vw, 15.5rem); aspect-ratio: 666 / 900; overflow: hidden; background: #EE6A3C; border: 3px solid #F6F0E6; box-shadow: 14px 14px 0 #E3D0BA; }
+    .ch-hero-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
     @media (max-width: 700px) {
         .ch-hero-grid { grid-template-columns: 1fr; }
-        .ch-hero-photo { order: -1; width: 9.5rem; box-shadow: 9px 9px 0 #E3D0BA; }
+        .ch-hero-photo-wrap { order: -1; }
+        .ch-hero-photo { width: 8.5rem; box-shadow: 9px 9px 0 #E3D0BA; }
     }
+    /* Frog perched on the photo frame: opens the Hop Across game */
+    .ch-hero-photo-wrap { position: relative; justify-self: end; padding-top: 2.2rem; }
+    .hero-frog { position: absolute; top: -.1rem; right: -.2rem; width: 60px; height: 60px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+    .hero-frog img { display: block; width: 100%; height: auto; filter: invert(1) sepia(.25) brightness(.97); transform-origin: 50% 100%; transition: transform .2s var(--ease); }
+    @media (hover: hover) and (pointer: fine) { .hero-frog:hover img { transform: translateY(-4px) rotate(-6deg); } }
+    .hero-frog:focus-visible { outline: 3px solid #EE6A3C; outline-offset: 3px; }
+    .hero-frog.is-hopping img { animation: hero-frog-hop .45s var(--ease); }
+    @keyframes hero-frog-hop { 0% { transform: none; } 40% { transform: translateY(-18px) scaleY(1.05); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero-frog img, .hero-frog.is-hopping img { transition: none; animation: none; } }
+    @media (max-width: 700px) { .ch-hero-photo-wrap { justify-self: start; padding-top: 1.8rem; } .hero-frog { width: 44px; height: 44px; } }
     </style>
 </head>
 <body>
@@ -402,7 +413,7 @@
                 <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
                 <p class="ch-hero-lede">Curious about people, careful with the details.</p>
                 </div>
-                <div class="ch-hero-photo"><img src="img-v3/hero-vilma-666.webp?v=ae8afbac" srcset="img-v3/hero-vilma-400.webp?v=da4205df 400w, img-v3/hero-vilma-666.webp?v=ae8afbac 666w" sizes="(min-width: 900px) 20rem, 11rem" width="666" height="900" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div>
+                <div class="ch-hero-photo-wrap"><div class="ch-hero-photo"><img src="img-v3/hero-vilma-666.webp?v=ae8afbac" srcset="img-v3/hero-vilma-400.webp?v=da4205df 400w, img-v3/hero-vilma-666.webp?v=ae8afbac 666w" sizes="(min-width: 900px) 20rem, 11rem" width="666" height="900" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div><button class="hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button></div>
             </div>
         </section>
 
@@ -682,6 +693,24 @@
     document.querySelectorAll('.ch-card').forEach(function (card) {
         card.addEventListener('mouseleave', function () { reset(card); });
         new MutationObserver(function () { if (!card.classList.contains('is-playing')) reset(card); }).observe(card, { attributes: true, attributeFilter: ['class'] });
+    });
+})();
+</script>
+<script>
+/* Hero frog: same ribbit + game as the footer frog */
+(function () {
+    var f = document.querySelector('.hero-frog'); if (!f) return; var ribbit;
+    f.addEventListener('click', function () {
+        if (!ribbit) { ribbit = new Audio('audio-v3/frog-ribbit.mp3?v=13637667'); ribbit.volume = 0.4; }
+        try { ribbit.pause(); ribbit.currentTime = 0; ribbit.play(); } catch (e) {}
+        f.classList.remove('is-hopping'); void f.offsetWidth; f.classList.add('is-hopping');
+        var src = f.querySelector('img').currentSrc || f.querySelector('img').src;
+        setTimeout(function () {
+            if (window.openFrogGame) { window.openFrogGame(src); return; }
+            var s = document.createElement('script'); s.src = 'frog-game.js?v=f850b6c3';
+            s.onload = function () { if (window.openFrogGame) window.openFrogGame(src); };
+            document.head.appendChild(s);
+        }, 450);
     });
 })();
 </script>
