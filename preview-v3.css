@@ -803,3 +803,6 @@ h1, h2, .hero-name, .section-title, .contact-title, .nav-logo { font-weight: 800
 /* Home bands: birch / deep kraft alternate so neighbouring sections never blur together */
 .experience { background: #E3D0BA; }
 .education { background: #E3D0BA; border-top: 0; }
+
+/* Footer frog faces the other way */
+.frog-img { scale: -1 1; }
