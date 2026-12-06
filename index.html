@@ -366,7 +366,7 @@
     }
     /* Hero photo */
     .ch-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
-    .ch-hero-photo { width: clamp(12rem, 25vw, 22rem); aspect-ratio: 703 / 667; overflow: hidden; background: #EE6A3C; border: 3px solid #F6F0E6; box-shadow: 14px 14px 0 #E3D0BA; }
+    .ch-hero-photo { width: clamp(12rem, 25vw, 22rem); aspect-ratio: 695 / 668; overflow: hidden; background: #EE6A3C; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 #E3D0BA; }
     .ch-hero-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
     @media (max-width: 700px) {
         .ch-hero-grid { grid-template-columns: 1fr; }
@@ -374,15 +374,16 @@
         .ch-hero-photo { width: 13rem; box-shadow: 9px 9px 0 #E3D0BA; }
     }
     /* Frog perched on the photo frame: opens the Hop Across game */
-    .ch-hero-photo-wrap { position: relative; justify-self: end; padding-top: 2.6rem; }
-    .hero-frog { position: absolute; top: -1rem; right: -1rem; width: 88px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+    .ch-hero-photo-wrap { position: relative; justify-self: end; }
+    .nav-brand { display: inline-flex; align-items: center; gap: .35rem; }
+    .hero-frog { position: relative; width: 44px; height: 44px; padding: 4px; border: 0; background: none; cursor: pointer; }
     .hero-frog img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .2s var(--ease); }
     @media (hover: hover) and (pointer: fine) { .hero-frog:hover img { transform: translateY(-4px) rotate(-6deg); } }
-    .hero-frog:focus-visible { outline: 3px solid #EE6A3C; outline-offset: 3px; }
+    .hero-frog:focus-visible { outline: 3px solid #2B1B14; outline-offset: 2px; }
     .hero-frog.is-hopping img { animation: hero-frog-hop .45s var(--ease); }
-    @keyframes hero-frog-hop { 0% { transform: none; } 40% { transform: translateY(-18px) scaleY(1.05); } 100% { transform: none; } }
+    @keyframes hero-frog-hop { 0% { transform: none; } 40% { transform: translateY(-8px) scaleY(1.05); } 100% { transform: none; } }
     @media (prefers-reduced-motion: reduce) { .hero-frog img, .hero-frog.is-hopping img { transition: none; animation: none; } }
-    @media (max-width: 700px) { .ch-hero-photo-wrap { justify-self: start; padding-top: 1.8rem; } .hero-frog { width: 64px; height: 64px; top: -.6rem; right: -.8rem; } }
+    @media (max-width: 700px) { .ch-hero-photo-wrap { justify-self: start; } .hero-frog { width: 40px; height: 40px; } }
     </style>
 </head>
 <body>
@@ -390,7 +391,7 @@
 
     <header class="nav">
         <nav class="wrap nav-inner" aria-label="Main">
-            <a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a>
+            <span class="nav-brand"><a href="#home" class="nav-logo"><span class="visually-hidden">Vilma Koivisto, back to top</span><span aria-hidden="true">Vilma</span></a><button class="hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-nav-192.png?v=56ccaf43" width="64" height="69" alt=""></button></span>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
                 <span class="nav-toggle-icon" aria-hidden="true"></span>
                 <span class="nav-toggle-label">Menu</span>
@@ -413,7 +414,7 @@
                 <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
                 <p class="ch-hero-lede">Curious about people, careful with the details.</p>
                 </div>
-                <div class="ch-hero-photo-wrap"><div class="ch-hero-photo"><img src="img-v3/hero-vilma-full.webp?v=3fb1130c" srcset="img-v3/hero-vilma-sm.webp?v=c4e79de2 420w, img-v3/hero-vilma-full.webp?v=3fb1130c 703w" sizes="(min-width: 900px) 22rem, 13rem" width="703" height="667" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div><button class="hero-frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img src="img-v3/frog-hero-192.png?v=910a0a0f" width="64" height="69" alt=""></button></div>
+                <div class="ch-hero-photo-wrap"><div class="ch-hero-photo"><img src="img-v3/hero-vilma-full.webp?v=60e2f0c2" srcset="img-v3/hero-vilma-sm.webp?v=0434693a 420w, img-v3/hero-vilma-full.webp?v=60e2f0c2 695w" sizes="(min-width: 900px) 22rem, 13rem" width="695" height="668" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div></div>
             </div>
         </section>
 
