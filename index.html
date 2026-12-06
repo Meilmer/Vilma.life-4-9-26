@@ -314,6 +314,7 @@
     }
     @keyframes ch-scroll { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(-63.77%); } 100% { transform: translateY(0); } }
     @keyframes ch-fade { 0%, 35% { opacity: 0; } 50%, 85% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes ch-cycle6 { 0% { opacity: 0; } 2% { opacity: 1; } 16.67% { opacity: 1; } 18.67% { opacity: 0; } 100% { opacity: 0; } }
     @keyframes ch-cycle { 0%, 15% { opacity: 1; } 18%, 97% { opacity: 0; } 100% { opacity: 1; } }
     /* More work band */
     .ch-allwork-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
@@ -324,28 +325,57 @@
     .ch-more-links a:active { transform: translateY(1px); }
     .ch-more-links a:focus-visible { outline: 3px solid #EE6A3C; outline-offset: 3px; }
     .ch-list .ch-card.is-navy .ch-card-media { background: #2B1B14; }
-    /* ===== v4: alternating cards, ilmi leads with the live prototype ===== */
+    /* ===== v4: one poster treatment for every card ===== */
     .ch-featured .ch-list .ch-card:nth-child(even) .ch-card-text { order: 2; }
     .ch-featured .ch-list .ch-card.is-main { height: clamp(30rem, 44vw, 38rem); }
-    .ch-list .ch-card.is-peri .ch-card-text { background: #2B1B14; color: #F6F0E6; }
-    .ch-list .ch-card.is-peri .ch-card-media { background: #EE6A3C; }
-    .ch-list .ch-card.is-navy .ch-card-text { background: #EFE2D2; }
-    .ch-list .ch-card.is-navy .ch-card-media { background: #2B1B14; }
-    .ch-list .ch-card.is-sand .ch-card-text { background: #9E3A1E; color: #F6F0E6; }
-    .ch-list .ch-card.is-sand .ch-card-text .ch-tag { color: #F2D9C4; }
-    .ch-list .ch-card.is-sand .ch-card-text p { color: #F6F0E6; }
-    .ch-list .ch-card.is-sand .ch-card-media { background: #E3D0BA; }
-    .ch-proto { padding: 0; align-items: flex-start; }
-    .ch-proto-screen { width: min(68%, 21rem); margin-top: clamp(1.75rem, 4vw, 3rem); aspect-ratio: 402 / 874; overflow: hidden; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 #2B1B14; transform: rotate(-3deg); transition: transform .5s var(--ease); background: #122D40; }
-    .ch-proto-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-    @media (hover: hover) and (pointer: fine) { .ch-card.is-main:hover .ch-proto-screen { transform: rotate(0deg) translateY(-6px); } }
+    .ch-list .ch-card .ch-card-text { background: #2B1B14; color: #F6F0E6; }
+    .ch-list .ch-card .ch-card-text .ch-tag { color: #EE6A3C; }
+    .ch-list .ch-card .ch-card-text h3, .ch-list .ch-card .ch-card-text h3 a, .ch-list .ch-card .ch-card-text .ch-more { color: #F6F0E6; }
+    .ch-list .ch-card .ch-card-text p { color: #E6E0D6; }
+    .ch-list .ch-card.is-navy .ch-card-text { background: #E3D0BA; color: #2B1B14; }
+    .ch-list .ch-card.is-navy .ch-card-text .ch-tag { color: #9E3A1E; }
+    .ch-list .ch-card.is-navy .ch-card-text h3, .ch-list .ch-card.is-navy .ch-card-text h3 a, .ch-list .ch-card.is-navy .ch-card-text .ch-more { color: #2B1B14; }
+    .ch-list .ch-card.is-navy .ch-card-text p { color: #3A2A22; }
+    .ch-list .ch-card .ch-card-media.ch-proto { --shadow: #2B1B14; background: #EE6A3C; padding: clamp(1.5rem, 4vw, 3rem); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .ch-list .ch-card.is-navy .ch-card-media.ch-proto { --shadow: #EE6A3C; background: #2B1B14; }
+    .ch-proto-screen { position: relative; width: 88%; overflow: hidden; border: 3px solid #2B1B14; box-shadow: 14px 14px 0 var(--shadow); background: #fff; transition: transform .55s var(--ease); }
+    .ch-proto-screen.is-portrait { width: min(58%, 19rem); aspect-ratio: 402 / 874; align-self: flex-start; margin-top: clamp(.25rem, 1.5vw, 1rem); background: #122D40; transform-origin: 50% 0; }
+    .ch-proto-video, .ch-proto-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .ch-cycle img, .ch-xfade img { position: absolute; inset: 0; }
+    .ch-cycle img:first-child, .ch-xfade img:first-child { position: relative; }
+    .ch-cycle img:not(:first-child), .ch-xfade img.ch-anim { opacity: 0; }
+    @media (hover: hover) and (pointer: fine) {
+        .ch-card:hover .ch-proto-screen { transform: scale(1.06); }
+        .ch-card:hover .ch-proto-screen.is-portrait { transform: scale(1.14); }
+    }
+    .ch-card.is-playing .ch-proto-screen { transform: scale(1.04); }
+    @media (prefers-reduced-motion: no-preference) {
+        .ch-cycle img { animation: ch-cycle6 15s linear infinite paused; animation-delay: -0.3s; }
+        .ch-cycle img:nth-child(2) { animation-delay: -12.8s; }
+        .ch-cycle img:nth-child(3) { animation-delay: -10.3s; }
+        .ch-cycle img:nth-child(4) { animation-delay: -7.8s; }
+        .ch-cycle img:nth-child(5) { animation-delay: -5.3s; }
+        .ch-cycle img:nth-child(6) { animation-delay: -2.8s; }
+        .ch-cycle img:first-child { opacity: 0; }
+        .ch-xfade img.ch-anim { animation: ch-fade 7s ease-in-out infinite paused; }
+        .ch-card:hover .ch-anim, .ch-card:focus-within .ch-anim, .ch-card.is-playing .ch-anim { animation-play-state: running; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ch-proto-screen { transition: none; } .ch-card:hover .ch-proto-screen { transform: none; } }
     @media (max-width: 860px) {
         .ch-featured .ch-list .ch-card:nth-child(even) .ch-card-text { order: 2; }
         .ch-featured .ch-list .ch-card.is-main { height: auto; }
         .ch-list .ch-card.is-main .ch-card-media { height: 26rem; }
-        .ch-proto-screen { width: 62%; }
+        .ch-proto-screen.is-portrait { width: 62%; }
+        .ch-list .ch-card .ch-card-media.ch-proto { padding: 2rem 1.5rem 2.25rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .ch-proto-screen { transition: none; } }
+    /* Hero photo */
+    .ch-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+    .ch-hero-photo { width: clamp(11rem, 22vw, 20rem); aspect-ratio: 4 / 5; overflow: hidden; background: #EE6A3C; border: 3px solid #F6F0E6; box-shadow: 14px 14px 0 #E3D0BA; }
+    .ch-hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    @media (max-width: 700px) {
+        .ch-hero-grid { grid-template-columns: 1fr; }
+        .ch-hero-photo { order: -1; width: 9.5rem; box-shadow: 9px 9px 0 #E3D0BA; }
+    }
     </style>
 </head>
 <body>
@@ -371,9 +401,12 @@
 
     <main id="main" tabindex="-1">
         <section id="home" class="hero ch-hero" aria-labelledby="hero-title">
-            <div class="wrap">
+            <div class="wrap ch-hero-grid">
+                <div>
                 <h1 class="hero-title" id="hero-title"><span class="hero-name">Hi, I’m Vilma</span><span class="hero-role">UX Researcher, Designer &amp; Illustrator</span></h1>
                 <p class="ch-hero-lede">Curious about people, careful with the details.</p>
+                </div>
+                <div class="ch-hero-photo"><img src="img-v3/hero-vilma-666.webp?v=ae8afbac" srcset="img-v3/hero-vilma-400.webp?v=da4205df 400w, img-v3/hero-vilma-666.webp?v=ae8afbac 666w" sizes="(min-width: 900px) 20rem, 11rem" width="666" height="900" alt="Photo of Vilma smiling, with shoulder-length strawberry-blonde hair and orange eyeshadow." decoding="async" fetchpriority="high"></div>
             </div>
         </section>
 
@@ -383,15 +416,15 @@
                 <ul class="ch-list" role="list">
                     <li class="ch-card is-peri is-main">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Research · UX Design</span><h3><a href="ilmi.html">ilmi</a></h3><p>An app that scans a product and shows what's in it and who makes it, then suggests a better swap if it isn't a fit.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/ilmi-walkthrough-poster.webp?v=9fa9b09c" aria-hidden="true" tabindex="-1"><source src="video-v3/ilmi-walkthrough.webm?v=eaafb661" type="video/webm"><source src="video-v3/ilmi-walkthrough.mp4?v=dc765df8" type="video/mp4"></video></div></div>
+                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen is-portrait"><video class="ch-proto-video" muted loop playsinline preload="none" poster="img-v3/ilmi-walkthrough-poster.webp?v=9fa9b09c" aria-hidden="true" tabindex="-1"><source src="video-v3/ilmi-walkthrough.webm?v=eaafb661" type="video/webm"><source src="video-v3/ilmi-walkthrough.mp4?v=dc765df8" type="video/mp4"></video></div></div>
                     </li>
                     <li class="ch-card is-navy">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="scaly-music-app.html">Scaly</a></h3><p>A music learning app that makes practicing scales visual, interactive and actually fun, for students and teachers.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><div class="ch-landscape"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-1.webp?v=c603c76d" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-2.webp?v=0c0a9a33" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-4.webp?v=25683c6a" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-6.webp?v=3c89dd32" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-5.webp?v=5f740f22" width="898" height="441" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-cycle" src="img-v3/scaly-loop-3.webp?v=bedd10f1" width="898" height="441" alt="" loading="lazy" decoding="async"></div></div>
+                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen ch-cycle" style="aspect-ratio: 770 / 368"><img class="ch-anim" src="img-v3/scaly-screen-1.webp?v=18cbc25e" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-2.webp?v=8fcf5f82" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-4.webp?v=a73e1ac6" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-6.webp?v=31c0d8e1" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-5.webp?v=2ca9a0d2" width="770" height="368" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/scaly-screen-3.webp?v=454f6c1c" width="770" height="368" alt="" loading="lazy" decoding="async"></div></div>
                     </li>
                     <li class="ch-card is-sand">
                         <div class="ch-card-text"><div><span class="ch-tag">UX Design</span><h3><a href="ei-games-game-builder.html">E.I. Games · Game Builder</a></h3><p>An end-to-end redesign of a game builder for teachers, from paper sketches to a scalable design system.</p></div><span class="ch-more">Read the case study <span class="ch-arrow" aria-hidden="true">→</span></span></div>
-                        <div class="ch-card-media"><div class="ch-screens is-outlined"><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" width="1023" height="530" alt="" loading="lazy" decoding="async"><div class="ch-fade"><img src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" width="1023" height="726" alt="" loading="lazy" decoding="async"><img class="ch-anim ch-anim-fade" src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" loading="lazy" decoding="async"></div></div></div>
+                        <div class="ch-card-media ch-proto"><div class="ch-proto-screen ch-xfade" style="aspect-ratio: 1024 / 728"><img src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" width="1023" height="726" alt="" loading="lazy" decoding="async"><img class="ch-anim" src="img-v3/ei-after-1024.webp?v=8496ad84" width="1024" height="728" alt="" loading="lazy" decoding="async"></div></div>
                     </li>
                 </ul>
             </div>
@@ -644,6 +677,16 @@
     } else if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : stop(); }, { threshold: 0.6 }).observe(card);
     }
+})();
+</script>
+<script>
+/* When the pointer leaves a card (or it scrolls away), its loop goes back to the first frame */
+(function () {
+    function reset(card) { card.querySelectorAll('.ch-anim').forEach(function (el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); }
+    document.querySelectorAll('.ch-card').forEach(function (card) {
+        card.addEventListener('mouseleave', function () { reset(card); });
+        new MutationObserver(function () { if (!card.classList.contains('is-playing')) reset(card); }).observe(card, { attributes: true, attributeFilter: ['class'] });
+    });
 })();
 </script>
 </body>
