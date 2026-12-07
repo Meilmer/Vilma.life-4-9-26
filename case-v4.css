@@ -361,4 +361,11 @@ figure.v4-quote figcaption::before { content: "— "; }
 .v4-hook-grid.is-text-only .v4-lede { max-width: 62rem; }
 .v4-hook-grid.is-text-only .v4-note { max-width: 62rem; }
 .v4-step-shot.is-framed img { border: 3px solid var(--tar) !important; background: #fff !important; }
-.v4-media.sp-streak { max-width: 21rem; }
+.v4-media.sp-streak { max-width: 24rem; }
+/* Wide beat: text on top, a full-width timeline under it */
+.v4-beat.is-wide { grid-template-columns: 1fr; }
+.v4-beat.is-wide .v4-beat-text p { max-width: 46rem; }
+.v4-beat.is-wide .vr-sprint { margin-top: .5rem; }
+/* Short phone clip inside a beat */
+.v4-video.is-beat { width: min(100%, 17rem); margin: 0 auto; }
+.v4-video.is-beat .v4-video-frame { box-shadow: 10px 10px 0 var(--ember); }
