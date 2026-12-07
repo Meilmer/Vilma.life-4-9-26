@@ -380,3 +380,8 @@ figure.v4-quote figcaption::before { content: "— "; }
 .v4-car.is-mphone .v4-car-slide .v4-zoomable img { border: 3px solid var(--tar); background: #fff; }
 .v4-video-full { position: absolute; left: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .8rem; border: 0; background: rgba(17,17,17,.82); color: #fff; font: 600 .8125rem var(--font); cursor: pointer; }
 .v4-video-full svg { width: 16px; height: 16px; }
+/* E.I.: the desktop demo gets the full page width so its text is readable */
+.v4-result.is-full-demo { grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 3.5rem); }
+.v4-result.is-full-demo .v4-video.is-desktop { max-width: 72rem; }
+.v4-result.is-full-demo .v4-result-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+@media (max-width: 900px) { .v4-result.is-full-demo .v4-result-side { grid-template-columns: 1fr; } }
