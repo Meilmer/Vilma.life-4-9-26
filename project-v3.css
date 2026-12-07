@@ -925,3 +925,8 @@
 
 /* v4 cohesion: every framed image gets the brown outline */
 .cs-section .cs-frame:not(.is-bare), .anim-video { border: 3px solid #2B1B14 !important; border-radius: 0 !important; }
+
+/* Work page: "← Home" matches the case studies' plain "← All work" link */
+.wk-hero .cs-back { gap: .45rem; padding: 0; margin-bottom: clamp(1rem, 3vw, 1.75rem); border: 0; border-radius: 0; background: none; font-size: .9375rem; font-weight: 400; color: var(--tar, #2B1B14); }
+@media (hover: hover) and (pointer: fine) { .wk-hero .cs-back:hover { background: none; color: var(--rust, #9E3A1E); } }
+.wk-hero .cs-back:focus-visible { outline: 3px solid var(--rust, #9E3A1E); outline-offset: 3px; }
