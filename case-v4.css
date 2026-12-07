@@ -252,3 +252,7 @@
 /* Portrait before/after (ilmi): keep the hook about one screen tall, like Scaly */
 .ba:not(.is-landscape) { width: min(100%, 16.5rem); }
 @media (max-width: 900px) { .ba:not(.is-landscape) { width: min(100%, 15rem); } }
+
+/* Before/after labels sit above the frame so they never cover the screens */
+.ba-labels { display: flex; justify-content: space-between; margin-bottom: .6rem; font-size: .8125rem; font-weight: 600; color: #C9BBA8; }
+.ba-labels span:last-child { color: var(--ember); }
