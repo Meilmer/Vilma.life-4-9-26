@@ -280,3 +280,15 @@
 .v4-car-slide figcaption { text-align: center; }
 .v4-car-toggle { width: 36px; height: 36px; border-width: 0; margin-left: .25rem; }
 .v4-car-toggle svg { width: 14px; height: 14px; }
+
+/* ilmi navigation style test */
+.v4-navtest { background: #12293A; padding: clamp(1rem, 3vw, 1.75rem); }
+.v4-navtest > figcaption { color: #C9D3DA; margin-top: 1rem; }
+.v4-navgrid { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: .9rem 1rem; align-items: center; }
+.v4-navhead { font-size: .875rem; font-weight: 700; color: #F6F0E6; text-align: center; }
+.v4-navrow { font-size: .875rem; font-weight: 700; color: #F6F0E6; }
+.v4-nav { margin: 0; }
+.v4-nav img { display: block; width: 100%; height: auto; border: 0 !important; background: none !important; border-radius: 6px; }
+.v4-nav figcaption { margin-top: .35rem; font-size: .75rem; color: #9FB0BC; text-align: center; }
+.v4-nav.is-chosen img { outline: 3px solid #D2E24A; outline-offset: 3px; }
+.v4-nav.is-chosen figcaption { color: #D2E24A; font-weight: 700; }
