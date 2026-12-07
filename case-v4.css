@@ -4,7 +4,7 @@
    Builds on preview-v3.css tokens (Sauna palette, Bricolage + Archivo).
    ===================================================================== */
 
-.v4 { --tar: #2B1B14; --ember: #EE6A3C; --rust: #9E3A1E; --kraft: #E3D0BA; --kraft-lt: #EFE2D2; --birch: #F6F0E6; }
+:root, .v4 { --tar: #2B1B14; --ember: #EE6A3C; --rust: #9E3A1E; --kraft: #E3D0BA; --kraft-lt: #EFE2D2; --birch: #F6F0E6; }
 
 /* ---------- Hook ---------- */
 .v4-hook { background: var(--tar); color: var(--birch); padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 5.5rem); }
@@ -87,7 +87,7 @@
 .v4-beat-text .v4-oops { margin-top: 1rem; padding: .9rem 1.1rem; background: var(--kraft-lt); border-left: 4px solid var(--rust); }
 .v4-oops strong { color: var(--rust); }
 .v4-media { margin: 0; }
-.v4-media img { display: block; width: 100%; height: auto; border: 2px solid var(--tar); background: #fff; }
+.v4-media img { display: block; width: 100%; height: auto; border: 3px solid var(--tar); background: #fff; }
 .v4-media figcaption { margin-top: .55rem; font-size: .875rem; color: #4A4A4A; }
 .v4-media.is-dark img { background: #1E1E1E; }
 .v4-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
@@ -210,7 +210,7 @@
 .v4-car-track:focus-visible { outline: 3px solid var(--tar); outline-offset: 3px; }
 .v4-car-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
 .v4-car-slide figcaption { margin-top: .55rem; font-size: .875rem; font-weight: 600; color: var(--tar); }
-.v4-car-slide .v4-zoomable img { border: 2px solid var(--tar); }
+.v4-car-slide .v4-zoomable img { border: 3px solid var(--tar); }
 .v4-car-bar { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; }
 .v4-car-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--tar); background: transparent; color: var(--tar); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
 .v4-car-btn svg { width: 20px; height: 20px; }
@@ -309,3 +309,47 @@
 .v4-result.is-landscape-split .v4-video.is-desktop { width: 100%; }
 .v4-sec .v4-media.is-audit { margin-top: 2.5rem; max-width: 52rem; }
 @media (max-width: 900px) { .v4-video.is-desktop .v4-video-frame { box-shadow: 8px 8px 0 var(--ember); } }
+
+/* Client testimonial: a pull quote, not a box */
+.v4-result-side { display: grid; gap: 1.75rem; align-content: center; }
+.v4-quote { position: relative; margin: 1.6rem 0 0; padding: .4rem 0 .2rem 1.4rem; border-left: 4px solid var(--ember); }
+.v4-quote::before { content: "“"; position: absolute; left: 1.1rem; top: -3.1rem; font: 800 6rem/1 var(--display); color: var(--ember); }
+.v4-quote blockquote { margin: 0; }
+.v4-quote p { margin: 0; font: 700 clamp(1.2rem, 1.05rem + .6vw, 1.5rem)/1.35 var(--display); color: #F6F0E6; letter-spacing: -.01em; }
+.v4-quote figcaption { margin-top: .8rem; font-size: .875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ember); }
+.v4-quote figcaption::before { content: "— "; }
+
+/* Hero shot (pages without a before/after): flat frame, brown outline, ember shadow */
+.v4-shot { margin: 0; }
+.v4-shot img { display: block; width: 100%; height: auto; border: 3px solid #111; box-shadow: 12px 12px 0 var(--ember); background: #fff; }
+.v4-shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 30rem; margin-inline: auto; }
+.v4-shot-pair figure { margin: 0; }
+.v4-shot-pair img { display: block; width: 100%; height: auto; border: 3px solid #111; box-shadow: 10px 10px 0 var(--ember); background: #fff; }
+.v4-shot-pair figcaption { margin-top: 1.1rem; font-size: .875rem; font-weight: 600; color: #E6E0D6; text-align: center; }
+@media (max-width: 900px) { .v4-shot img { box-shadow: 8px 8px 0 var(--ember); } .v4-shot-pair img { box-shadow: 6px 6px 0 var(--ember); } }
+
+/* Older research components placed inside a v4 beat */
+.v4-panel .vr-sprint { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin-top: .75rem; }
+.v4-panel .vr-sprint.is-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v4-panel .vr-cards { grid-template-columns: 1fr; gap: 1.4rem; }
+.v4-panel .vr-quote-pair { grid-template-columns: 1fr; gap: 1.75rem; }
+.v4-panel .vr-quote p { font-size: clamp(1.15rem, 1.9vw, 1.45rem); }
+.v4-panel .vr-scores { gap: 1.5rem 2rem; }
+.v4-panel .vr-card-num, .v4-panel .vr-score-num, .v4-panel .vr-stat-num { color: var(--rust); }
+.v4-result-duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); margin-top: 2rem; align-items: start; }
+@media (max-width: 900px) { .v4-result-duo { grid-template-columns: 1fr; } }
+.v4-sec.is-tar .vr-recs li { color: #E6E0D6; border-color: rgba(246, 240, 230, .22); }
+.v4-sec.is-tar .vr-recs li::before { color: var(--ember); }
+.v4-sec.is-tar .vr-recs strong { color: #F6F0E6; }
+.v4-phones4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; list-style: none; padding: 0; }
+.v4-phones4 figure { margin: 0; }
+.v4-phones4 img { display: block; width: 100%; height: auto; border: 3px solid #111; box-shadow: 8px 8px 0 var(--ember); background: #fff; }
+.v4-phones4 figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.5; color: #E6E0D6; }
+.v4-phones4 figcaption strong { display: block; font-family: var(--display); font-weight: 800; color: #F6F0E6; }
+@media (max-width: 900px) { .v4-phones4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v4-panel .sp-findings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+.v4-panel .sp-find-quote { margin-top: 2rem; }
+.v4-media.v4-media-phones { max-width: 17rem; margin-inline: auto; }
+.v4-phones4 + .v4-result-duo { margin-top: 3.5rem; }
+.loyal-car { max-width: 52rem; margin-inline: auto; }
+@media (max-width: 900px) { .v4-shot, .v4-shot-pair { margin-bottom: 1.75rem; } }

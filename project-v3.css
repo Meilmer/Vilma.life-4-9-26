@@ -912,3 +912,16 @@
 /* Section bands: tones far enough apart to read as separate sections */
 .cs-section.is-glance { background: #E3D0BA; }
 .is-glance .glance-card, .is-glance .glance-steps li { border-color: #CDB596; }
+
+/* v4 cohesion: Work cards use the homepage treatment, a framed screen on ember or kraft */
+.wk-cover.is-v4 { position: relative; overflow: hidden; }
+.wk-cover.is-v4.is-ember { background: #EE6A3C; }
+.wk-cover.is-v4.is-kraft { background: #E3D0BA; }
+.wk-shot { width: 80%; border: 3px solid #2B1B14; box-shadow: 9px 9px 0 #2B1B14; background: #fff; line-height: 0; }
+.wk-shot img { display: block; width: 100%; height: auto; }
+.wk-shot.is-portrait { width: 40%; align-self: flex-start; margin-top: 9%; }
+.wk-cover.is-v4 > .wk-shot { transition: transform .45s var(--ease, cubic-bezier(.2,.7,.2,1)); }
+@media (hover: hover) and (pointer: fine) { .wk-link:hover .wk-cover.is-v4 > .wk-shot { transform: scale(1.05); } .wk-link:hover .wk-cover.is-v4 > .wk-shot.is-portrait { transform: scale(1.08); transform-origin: 50% 0; } }
+
+/* v4 cohesion: every framed image gets the brown outline */
+.cs-section .cs-frame:not(.is-bare), .anim-video { border: 3px solid #2B1B14 !important; border-radius: 0 !important; }
