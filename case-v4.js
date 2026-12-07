@@ -113,3 +113,26 @@
         label(); start();
     });
 })();
+
+/* "Email me" buttons: a mailto link does nothing when no email app is set up,
+   so also copy the address and say so on the button. */
+(function () {
+    document.querySelectorAll('.v4-cta a[href^="mailto:"]').forEach(function (a) {
+        var addr = a.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+        var label = a.innerHTML;
+        var live = document.createElement('span');
+        live.className = 'v4-sr'; live.setAttribute('aria-live', 'polite');
+        a.after(live);
+        a.addEventListener('click', function () {
+            var done = function () {
+                a.innerHTML = 'Copied: ' + addr;
+                live.textContent = 'Email address ' + addr + ' copied to clipboard.';
+                clearTimeout(a._t);
+                a._t = setTimeout(function () { a.innerHTML = label; live.textContent = ''; }, 3500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(addr).then(done, function () {});
+            }
+        });
+    });
+})();
