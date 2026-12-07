@@ -256,3 +256,27 @@
 /* Before/after labels sit above the frame so they never cover the screens */
 .ba-labels { display: flex; justify-content: space-between; margin-bottom: .6rem; font-size: .8125rem; font-weight: 600; color: #C9BBA8; }
 .ba-labels span:last-child { color: var(--ember); }
+
+/* More room between story beats, with a quiet divider */
+.v4 .v4-beats { gap: 0; }
+.v4 .v4-beat { padding: clamp(2.75rem, 6vw, 4.5rem) 0; border-top: 1px solid #E3D0BA; }
+.v4 .v4-beat:first-child { padding-top: 0; border-top: 0; }
+.v4 .v4-beat:last-child { padding-bottom: 0; }
+
+/* Before → after flow (Scaly settings pop-up) */
+.v4-flow-label { margin: 0 0 .5rem; font-size: .8125rem; font-weight: 700; color: var(--tar); }
+.v4-flow-label.is-after { margin-top: 1.75rem; color: var(--rust); }
+.v4-flow-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .75rem; align-items: center; }
+.v4-flow-row.is-after { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.v4-flow-row figure { margin: 0; }
+.v4-flow-row img { display: block; width: 100%; height: auto; }
+.v4-flow-row figcaption { margin-top: .4rem; font-size: .8125rem; color: #4A4A4A; }
+.v4-flow-arrow { font-size: 1.5rem; color: var(--rust); padding-bottom: 1.4rem; }
+.v4-flow-states { width: 5.5rem; }
+@media (max-width: 560px) { .v4-flow-row { grid-template-columns: 1fr; } .v4-flow-arrow { transform: rotate(90deg); justify-self: center; padding: 0; } .v4-flow-row.is-after { grid-template-columns: 1fr 4.5rem; } }
+
+/* Carousel controls centred under the image, with a pause button for the auto-advance */
+.v4-car-bar { justify-content: center; }
+.v4-car-slide figcaption { text-align: center; }
+.v4-car-toggle { width: 36px; height: 36px; border-width: 0; margin-left: .25rem; }
+.v4-car-toggle svg { width: 14px; height: 14px; }

@@ -82,3 +82,34 @@
         update();
     });
 })();
+
+/* Carousels advance on their own every 4 s while visible; stop for good once someone uses them */
+(function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.v4-car').forEach(function (car) {
+        var track = car.querySelector('.v4-car-track'), n = track.children.length, bar = car.querySelector('.v4-car-bar');
+        var next = car.querySelector('[data-dir="1"]');
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'v4-car-btn v4-car-toggle';
+        var P = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+        var G = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>';
+        bar.appendChild(btn);
+        var playing = !reduce, visible = false, hover = false, timer;
+        function label() { btn.innerHTML = playing ? P : G; btn.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); }
+        function tick() {
+            if (!playing || !visible || hover) return;
+            var w = track.children[0].getBoundingClientRect().width + 16, i = Math.round(track.scrollLeft / w);
+            track.scrollTo({ left: i >= n - 1 ? 0 : (i + 1) * w });
+        }
+        function start() { clearInterval(timer); timer = setInterval(tick, 4000); }
+        btn.addEventListener('click', function () { playing = !playing; label(); });
+        car.querySelectorAll('[data-dir]').forEach(function (b) { b.addEventListener('click', function () { playing = false; label(); }); });
+        track.addEventListener('pointerdown', function () { playing = false; label(); });
+        track.addEventListener('keydown', function () { playing = false; label(); });
+        car.addEventListener('mouseenter', function () { hover = true; });
+        car.addEventListener('mouseleave', function () { hover = false; });
+        car.addEventListener('focusin', function () { hover = true; });
+        car.addEventListener('focusout', function () { hover = false; });
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.5 }).observe(car);
+        label(); start();
+    });
+})();
