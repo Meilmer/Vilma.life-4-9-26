@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="preview-v3.css?v=31bec306">
     <link rel="stylesheet" href="project-v3.css?v=1ac86392">
-    <link rel="stylesheet" href="case-v4.css?v=8c2fdb5d">
+    <link rel="stylesheet" href="case-v4.css?v=fdc07166">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -37,14 +37,24 @@
                 <div class="wrap v4-hook-grid">
                     <div class="v4-hook-text">
                         <a class="v4-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
-                        <p class="v4-kicker">Mobile games · UX research &amp; wireframes · Mentored sprint</p>
-                        <h1 class="v4-title" id="page-title">Skillprint: everyone skipped the tour, then their scores made no sense</h1>
-                        <p class="v4-lede">Skillprint turns short games into a profile of your skills, like focus and memory. We tested <mark>what new players see first</mark>, then I <mark>sketched and wireframed the fixes</mark>.</p>
-                        <dl class="v4-meta"><div><dt>Role</dt><dd>User testing, sketches, wireframes</dd></div><div><dt>Team</dt><dd>Me and a mentor</dd></div><div><dt>When</dt><dd>40 hours, Oct–Nov 2026</dd></div></dl>
+                        <p class="v4-kicker">Mobile web app · UX research &amp; design · Client project</p>
+                        <h1 class="v4-title" id="page-title">Skillprint: from five games to a profile you can actually read</h1>
+                        <p class="v4-lede">Skillprint turns short games into a profile of your skills. I reworked the <mark>first-time experience</mark> so new players reach their Skillprint, then designed <mark>how all that information unfolds</mark>.</p>
+                        <dl class="v4-meta"><div><dt>Role</dt><dd>UX research, wireframes, prototype</dd></div><div><dt>Team</dt><dd>Me and a mentor</dd></div><div><dt>When</dt><dd>Oct–Nov 2026</dd></div></dl>
+                        <div class="v4-actions"><a class="v4-btn" href="#result-title">Watch the demo <span aria-hidden="true">↓</span></a></div>
+                        <p class="v4-note">The demo is my own prototype, built from my wireframes and designs. It isn’t Skillprint’s product.</p>
                     </div>
-                    <div class="v4-shot-pair">
-                        <figure><img src="img-v3/sp-v2-home-402.webp?v=6950856c" width="402" height="874" alt="Wireframe of the new home page for first-time players." decoding="async"><figcaption>First visit</figcaption></figure>
-                        <figure><img src="img-v3/sp-v3-profile-402.webp?v=4047800f" width="402" height="874" alt="Wireframe of the Skillprint profile." decoding="async"><figcaption>Your Skillprint</figcaption></figure>
+                    <div class="ba" style="--ba-ratio: 390 / 844">
+                        <div class="ba-labels" aria-hidden="true"><span>← Wireframe</span><span>Final →</span></div>
+                        <div class="ba-frame">
+                            <img src="img-v3/sp-ba-wire.webp?v=3f62cf46" width="780" height="1688" alt="" decoding="async">
+                            <img class="ba-after" src="img-v3/sp-ba-final.webp?v=2fb2a17f" width="780" height="1688" alt="" decoding="async">
+                            <span class="ba-line" aria-hidden="true"></span>
+                            <span class="ba-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+                            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the home screen wireframe with the final design">
+                            <span class="ba-focus" aria-hidden="true"></span>
+                        </div>
+                        <p class="ba-hint">Drag to compare my wireframe with the final home screen</p>
                     </div>
                 </div>
             </header>
@@ -52,12 +62,12 @@
             <section class="v4-sec is-birch" aria-labelledby="problem-title">
                 <div class="wrap">
                     <span class="v4-step">The problem</span>
-                    <h2 class="v4-h2" id="problem-title">A profile of your skills, if you make it that far</h2>
-                    <p class="v4-big">Our goal: cut the friction between a first visit and a first game, and give new players a reason to come back. Here’s what a new player has to get through:</p>
+                    <h2 class="v4-h2" id="problem-title">New players never got to the good part</h2>
+                    <p class="v4-big">You play five different games, then Skillprint shows how you think. In testing, new players rushed through the tour, played their games, and still couldn’t tell what their results meant.</p>
                     <ul class="v4-pains" role="list">
-                        <li><b>Play short games</b><span>Quick puzzle, word and number games that take a few minutes each.</span></li>
-                        <li><b>Unlock after five</b><span>Play five different games and the app has enough data to read how you think.</span></li>
-                        <li><b>Get your Skillprint</b><span>A profile across cognition, mood and personality, each scored out of 100.</span></li>
+                        <li><b>Everyone skipped the tour</b><span>“Once I saw ‘play 5 games’ I basically hit next on everything.”</span></li>
+                        <li><b>Scores said nothing</b><span>Players couldn’t tell if a score like 70/100 was good, average or bad.</span></li>
+                        <li><b>The unlock went unnoticed</b><span>3 of 4 didn’t realize their Skillprint was ready after five games.</span></li>
                     </ul>
                 </div>
             </section>
@@ -65,12 +75,12 @@
             <section class="v4-sec is-white" aria-labelledby="story-title">
                 <div class="wrap">
                     <span class="v4-step">How I got there</span>
-                    <h2 class="v4-h2" id="story-title">Four players, then paper, then wireframes</h2>
+                    <h2 class="v4-h2" id="story-title">First the way in, then everything after it</h2>
                     <ol class="v4-beats">
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>Testing with first-time players</h3>
-                                <p>Four first-time players on their own phones, plus a review against Nielsen’s heuristics and WCAG 2.2.</p><p>That gave us 4 think-aloud sessions, 14 accessibility issues rated by severity, and 22 heuristic notes.</p>
+                                <h3>Mapping the first-time experience</h3>
+                                <p>I laid out the whole first-time experience as one flow, screen by screen, using Claude to put the screens together.</p><p>Then I marked up the flow with what should change: more than 50 notes from testing and review, from confusing copy to moments that were missing.</p>
                             </div>
                             <div class="v4-panel"><ol class="vr-sprint is-5" aria-label="The sprint, step by step">
 <li><span class="vr-sprint-step">Test goals</span><span class="vr-sprint-note">A script to find first-time pain points</span></li>
@@ -82,46 +92,80 @@
                         </li>
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>What we found</h3>
-                                <p>Players rushed past the tour to get to the games, then couldn’t read their results.</p>
+                                <h3>Sketches, then wireframes, then mid-fi</h3>
+                                <p>Paper first, to try different ways of showing “play 5 games.” Then wireframes, and a mid-fi pass that took players all the way to a finished Skillprint.</p>
                             </div>
-                            <div class="v4-panel"><ul class="sp-findings" role="list">
-<li><span class="sp-find-num">All</span><p>testers skipped or forgot key info from the tour</p></li>
-<li><span class="sp-find-num">70/100</span><p>told players nothing: they couldn’t tell if a score like this was good, average or bad</p></li>
-<li><span class="sp-find-num">3 of 4</span><p>didn’t realize their Skillprint was ready after 5 games</p></li>
-<li><span class="sp-find-num">3 of 4</span><p>wanted a way to play or compete with friends</p></li>
-</ul><div class="sp-find-quote"><figure class="vr-quote"><blockquote><p>“Once I saw ‘play 5 games’ I basically hit next on everything (in the tour) to get to play the games.”</p></blockquote><figcaption>Participant, asked what the tutorial told them to do</figcaption></figure></div></div>
+                            <figure class="v4-media"><div class="v4-car is-bare" style="--car-ratio: 4 / 3" role="region" aria-roledescription="carousel" aria-label="Sketch, wireframe and final home screen"><div class="v4-car-track" tabindex="0"><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Paper sketches of four home page options" data-zoom-src="img-v3/sp-sketch-landing-2400.webp?v=36d29faf" data-zoom-alt="Paper sketches of four home page options"><img src="img-v3/sp-sketch-landing-1200.webp?v=a43ab0ee" width="1200" height="900" alt="" loading="lazy" decoding="async"></button><figcaption>Sketches: four ways to show “play 5 games”</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the home page with five progress slots" data-zoom-src="img-v3/sp-v2-home-full.webp?v=f9b66165" data-zoom-alt="Wireframe of the home page with five progress slots"><img src="img-v3/sp-v2-home-402.webp?v=6950856c" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption>Wireframe: progress right on the home page</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Mid-fi game analysis with the five stamps and skill scores" data-zoom-src="img-v3/sp-hf-analysis.webp?v=338d65c1" data-zoom-alt="Mid-fi game analysis with the five stamps and skill scores"><img src="img-v3/sp-hf-analysis.webp?v=338d65c1" width="780" height="1688" alt="" loading="lazy" decoding="async"></button><figcaption>Mid-fi: every game stamps a slot</figcaption></figure></div><div class="v4-car-bar"><button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="v4-car-count" aria-live="polite">1 / 3</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure>
                         </li>
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>Sketch first</h3>
-                                <p>Paper first, to explore the landing page, tour and in-game navigation fast.</p>
+                                <h3>A moment for the unlock</h3>
+                                <p>The fifth game used to end with the same panel as the first four, so players missed that anything had changed. Now each game stamps a slot, and the fifth opens a celebration with a clear way into the Skillprint.</p>
                             </div>
-                            <figure class="v4-media"><div class="v4-car is-bare" style="--car-ratio: 1200 / 900" role="region" aria-roledescription="carousel" aria-label="Paper sketches"><div class="v4-car-track" tabindex="0"><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketches of four landing page options" data-zoom-src="img-v3/sp-sketch-landing-2400.webp?v=36d29faf" data-zoom-alt="Sketches of four landing page options"><img src="img-v3/sp-sketch-landing-1200.webp?v=a43ab0ee" width="1200" height="900" alt="" loading="lazy" decoding="async"></button><figcaption>Landing page: four ways to show “play 5 games”</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketches of a one-step and a three-step tour" data-zoom-src="img-v3/sp-sketch-tutorial-2400.webp?v=8ef9b6e5" data-zoom-alt="Sketches of a one-step and a three-step tour"><img src="img-v3/sp-sketch-tutorial-1200.webp?v=85134e56" width="1200" height="900" alt="" loading="lazy" decoding="async"></button><figcaption>Tour: one step or three, ending on the menu</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketches of four in-game navigation bars" data-zoom-src="img-v3/sp-sketch-ingame-2400.webp?v=ce3012fd" data-zoom-alt="Sketches of four in-game navigation bars"><img src="img-v3/sp-sketch-ingame-1200.webp?v=7c0b30fe" width="1200" height="900" alt="" loading="lazy" decoding="async"></button><figcaption>In-game bar: show when your analysis is ready</figcaption></figure></div><div class="v4-car-bar"><button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="v4-car-count" aria-live="polite">1 / 3</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure>
+                            <div class="v4-duo is-phones"><figure class="v4-step-shot is-framed"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Game analysis after the fifth game with all five stamps and a See my Skillprint button" data-zoom-src="img-v3/sp-hf-five.webp?v=35d3fdbb" data-zoom-alt="Game analysis after the fifth game with all five stamps and a See my Skillprint button"><img src="img-v3/sp-hf-five.webp?v=35d3fdbb" width="780" height="1688" alt="" loading="lazy" decoding="async"></button><figcaption>Five stamps, then…</figcaption></figure><figure class="v4-step-shot is-framed is-final"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Your Skillprint is ready screen with the skill wheel" data-zoom-src="img-v3/sp-hf-fanfare.webp?v=8cdd2a43" data-zoom-alt="Your Skillprint is ready screen with the skill wheel"><img src="img-v3/sp-hf-fanfare.webp?v=8cdd2a43" width="780" height="1688" alt="" loading="lazy" decoding="async"></button><figcaption>…your Skillprint is ready</figcaption></figure></div>
                         </li>
                         <li class="v4-beat">
                             <div class="v4-beat-text">
-                                <h3>The first-time flow</h3>
-                                <p>Get players into a game fast, show progress toward five, and make the unlock feel like a win.</p>
+                                <h3>Part 2: three layers of information</h3>
+                                <p>Once the Skillprint unlocks, there’s a lot to show. I sorted the questions players might ask into three layers.</p><p>First the big picture: what am I good at, what improved, what to work on. Then each skill: a confidence score, how it’s changed over time, and which games build it. Then each game: what it says about you and how often you play it.</p>
                             </div>
-                            <figure class="v4-media v4-media-phones"><div class="v4-car is-bare" style="--car-ratio: 402 / 874" role="region" aria-roledescription="carousel" aria-label="Phase 2 wireframes: the first-time flow"><div class="v4-car-track" tabindex="0"><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the home page with five progress slots and a Play First Game button" data-zoom-src="img-v3/sp-v2-home-full.webp?v=f9b66165" data-zoom-alt="Wireframe of the home page with five progress slots and a Play First Game button"><img src="img-v3/sp-v2-home-402.webp?v=6950856c" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption>A clear first step: play five different games, with your progress right on the home page</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the analysis after the first game, with one of five slots filled" data-zoom-src="img-v3/sp-v2-game1-full.webp?v=84346026" data-zoom-alt="Wireframe of the analysis after the first game, with one of five slots filled"><img src="img-v3/sp-v2-game1-402.webp?v=84346026" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption>Progress you can feel: every game fills a slot toward your first Skillprint</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of a save point pop-up asking guests to sign in after their results" data-zoom-src="img-v3/sp-v2-save-full.webp?v=57ce18e7" data-zoom-alt="Wireframe of a save point pop-up asking guests to sign in after their results"><img src="img-v3/sp-v2-save-402.webp?v=57ce18e7" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption>A save point: guests play first, then get asked to sign in</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the fifth game analysis with all slots filled and a See my Skillprint button" data-zoom-src="img-v3/sp-v2-game5-full.webp?v=4e3d8cfa" data-zoom-alt="Wireframe of the fifth game analysis with all slots filled and a See my Skillprint button"><img src="img-v3/sp-v2-game5-402.webp?v=4e3d8cfa" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption>A moment at five: the unlock gets a celebration</figcaption></figure></div><div class="v4-car-bar"><button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="v4-car-count" aria-live="polite">1 / 4</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure>
+                            <div class="v4-duo is-three"><figure class="v4-step-shot is-framed"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Layer 1: the Skillprint wheel with skills by category" data-zoom-src="img-v3/sp-hf-layer1.webp?v=52b867e2" data-zoom-alt="Layer 1: the Skillprint wheel with skills by category"><img src="img-v3/sp-hf-layer1.webp?v=52b867e2" width="780" height="1688" alt="" loading="lazy" decoding="async"></button><figcaption>1 · The big picture</figcaption></figure><figure class="v4-step-shot is-framed"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Layer 2: Focus skill with a confidence score and patterns over time" data-zoom-src="img-v3/sp-hf-layer2.webp?v=14df283b" data-zoom-alt="Layer 2: Focus skill with a confidence score and patterns over time"><img src="img-v3/sp-hf-layer2.webp?v=14df283b" width="780" height="1688" alt="" loading="lazy" decoding="async"></button><figcaption>2 · One skill</figcaption></figure><figure class="v4-step-shot is-framed is-final"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Layer 3: Brick by Brick game details with insights and play history" data-zoom-src="img-v3/sp-hf-layer3.webp?v=071674ec" data-zoom-alt="Layer 3: Brick by Brick game details with insights and play history"><img src="img-v3/sp-hf-layer3.webp?v=071674ec" width="780" height="1688" alt="" loading="lazy" decoding="async"></button><figcaption>3 · One game</figcaption></figure></div>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Explored: a leaderboard</h3>
+                                <p>Players wanted a way to compete with friends, and the client was curious too. A full leaderboard was outside the scope, but I explored where one could fit: inside each game’s analysis, and on its own page.</p>
+                            </div>
+                            <div class="v4-duo is-phones"><figure class="v4-step-shot is-framed"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch of a leaderboard and a 7-day streak" data-zoom-src="img-v3/sp-sketch-leaderboard.webp?v=894cabcf" data-zoom-alt="Sketch of a leaderboard and a 7-day streak"><img src="img-v3/sp-sketch-leaderboard.webp?v=894cabcf" width="505" height="640" alt="" loading="lazy" decoding="async"></button><figcaption>Sketch</figcaption></figure><figure class="v4-step-shot is-framed is-final"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of a game analysis with a game leaderboard" data-zoom-src="img-v3/sp-v3-analysis-402.webp?v=9c02bd64" data-zoom-alt="Wireframe of a game analysis with a game leaderboard"><img src="img-v3/sp-v3-analysis-402.webp?v=9c02bd64" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption>Wireframe</figcaption></figure></div>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Streaks that build your Skillprint</h3>
+                                <p>Play seven days in a row and the reward goes straight into your real Skillprint as a skill boost, so coming back actually counts. Badges got clearer too, with progress toward each one.</p>
+                            </div>
+                            <figure class="v4-media is-narrow sp-streak"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the skills leaderboard, a 7-day streak with a +10 Planning reward, and badges with progress" data-zoom-src="img-v3/sp-v3-streak-full.webp?v=0f906de7" data-zoom-alt="Wireframe of the skills leaderboard, a 7-day streak with a +10 Planning reward, and badges with progress"><img src="img-v3/sp-v3-streak-full.webp?v=0f906de7" width="402" height="1179" alt="" loading="lazy" decoding="async"></button><figcaption>Streak reward: +10 Planning, added to your Skillprint</figcaption></figure>
                         </li>
                     </ol>
+                    <details class="v4-more">
+                        <summary>More: the three-layer map and phase 2 sketches</summary>
+                        <div class="v4-more-body">
+                            <div><h3>Questions, sorted into layers</h3>
+                            <p>Each layer answers its own set of questions, from “what am I good at?” down to “how does this game count toward this skill?”</p>
+                            <figure class="v4-media"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Map of the Skillprint page: layer 1 skills, layer 2 skill detail, layer 3 game by skill, each with the questions it answers" data-zoom-src="img-v3/sp-infoarc.webp?v=abcb9d37" data-zoom-alt="Map of the Skillprint page: layer 1 skills, layer 2 skill detail, layer 3 game by skill, each with the questions it answers"><img src="img-v3/sp-infoarc.webp?v=abcb9d37" width="990" height="597" alt="" loading="lazy" decoding="async"></button></figure></div>
+                            <div><h3>Phase 2 sketches</h3>
+                            <p>Sketching the Skillprint, a single skill, a single game, and the extras: sharing, a leaderboard, streaks and badges.</p>
+                            <figure class="v4-media"><div class="v4-car is-bare" style="--car-ratio: 2000 / 1276" role="region" aria-roledescription="carousel" aria-label="Phase 2 sketches"><div class="v4-car-track" tabindex="0"><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="1 of 2"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketches of the full skill map, a skill up close, its timeline and one game" data-zoom-src="img-v3/sp-sketch-p2b.webp?v=112fad78" data-zoom-alt="Sketches of the full skill map, a skill up close, its timeline and one game"><img src="img-v3/sp-sketch-p2b.webp?v=112fad78" width="2000" height="1275" alt="" loading="lazy" decoding="async"></button><figcaption>The Skillprint, a skill and a game</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="2 of 2"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketches of the Skillprint, sharing, a leaderboard with streaks and badges, and a game" data-zoom-src="img-v3/sp-sketch-p2a.webp?v=4ced2b29" data-zoom-alt="Sketches of the Skillprint, sharing, a leaderboard with streaks and badges, and a game"><img src="img-v3/sp-sketch-p2a.webp?v=4ced2b29" width="2000" height="1276" alt="" loading="lazy" decoding="async"></button><figcaption>Sharing, leaderboard, streaks and badges</figcaption></figure></div><div class="v4-car-bar"><button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="v4-car-count" aria-live="polite">1 / 2</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure></div>
+                        </div>
+                    </details>
                 </div>
             </section>
 
             <section class="v4-sec is-tar" aria-labelledby="result-title">
                 <div class="wrap">
                     <span class="v4-step">The result</span>
-                    <h2 class="v4-h2" id="result-title">After the Skillprint: a reason to keep playing</h2>
-                    <p class="v4-big">Making a lot of information easy to move through, and giving players a reason to come back.</p>
-                    <ul class="v4-phones4" role="list"><li><figure><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the game analysis with quick insights and skill changes" data-zoom-src="img-v3/sp-v3-analysis-full.webp?v=84a873d9" data-zoom-alt="Wireframe of the game analysis with quick insights and skill changes"><img src="img-v3/sp-v3-analysis-402.webp?v=9c02bd64" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption><strong>After every game</strong>Quick insights and what each skill gained or lost.</figcaption></figure></li><li><figure><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of the Skillprint profile with top strengths this week" data-zoom-src="img-v3/sp-v3-profile-full.webp?v=6c0b4fb0" data-zoom-alt="Wireframe of the Skillprint profile with top strengths this week"><img src="img-v3/sp-v3-profile-402.webp?v=4047800f" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption><strong>Your Skillprint</strong>Top strengths this week and what to work on next.</figcaption></figure></li><li><figure><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of a skill detail sheet comparing this week and last week" data-zoom-src="img-v3/sp-v3-skill-full.webp?v=2c4d6877" data-zoom-alt="Wireframe of a skill detail sheet comparing this week and last week"><img src="img-v3/sp-v3-skill-402.webp?v=b7de99fe" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption><strong>One skill, up close</strong>This week against last week, so progress is easy to spot.</figcaption></figure></li><li><figure><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Wireframe of a 7-day streak reward and a badge collection" data-zoom-src="img-v3/sp-v3-streak-full.webp?v=0f906de7" data-zoom-alt="Wireframe of a 7-day streak reward and a badge collection"><img src="img-v3/sp-v3-streak-402.webp?v=14392d9a" width="402" height="874" alt="" loading="lazy" decoding="async"></button><figcaption><strong>A reason to return</strong>A 7-day streak with real rewards, and badges to unlock.</figcaption></figure></li></ul>
-                    <div class="v4-result-duo">
-                        <figure class="v4-quote">
-                            <blockquote><p>I might want to compete against my friends to see who could get a higher score in something like this.</p></blockquote>
-                            <figcaption>Participant, first time seeing the Skillprint wheel</figcaption>
-                        </figure>
-                        <div class="v4-honest is-stacked"><div><h3>What’s next</h3><p>Skill leagues so a score finally means something, and a second round of testing once the designs are built.</p></div></div>
+                    <h2 class="v4-h2" id="result-title">From five games to a Skillprint you can explore</h2>
+                    <p class="v4-big">Play five games, watch the stamps fill, unlock your Skillprint, then go from the big picture into one skill and one game.</p>
+                    <div class="v4-result">
+                        <div class="v4-video">
+                            <div class="v4-video-frame">
+                                <video muted loop playsinline preload="metadata" poster="img-v3/skillprint-walkthrough-poster.webp?v=f043e98f" aria-label="Screen recording of my Skillprint prototype: playing five games, unlocking the Skillprint, then opening the Focus skill and the Brick by Brick game details.">
+                                    <source src="video-v3/skillprint-walkthrough.webm?v=840b141c" type="video/webm">
+                                    <source src="video-v3/skillprint-walkthrough.mp4?v=0bb8b1ea" type="video/mp4">
+                                </video>
+                                <button type="button" class="v4-video-ctrl" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4l14 8-14 8z"/></svg><span class="v4-ctrl-text">Pause</span></button>
+                            </div>
+                            <p class="v4-video-cap">White circles show each tap. This is my own prototype, built from my wireframes and designs. It isn’t Skillprint’s product.</p>
+                        </div>
+                        <div class="v4-result-side">
+                            <figure class="v4-quote">
+                                <blockquote><p>I might want to compete against my friends to see who could get a higher score in something like this.</p></blockquote>
+                                <figcaption>Tester, first time seeing the Skillprint wheel</figcaption>
+                            </figure>
+                            <div class="v4-honest is-stacked">
+                                <div><h3>What I’d do differently</h3><p>Ask for more time for part 2. The first-time experience was easier to scope, but once we got into the Skillprint itself there was so much information, and so many ways to show it, that I couldn’t explore them all.</p></div>
+                                <div><h3>What’s next</h3><p>Get more feedback and run another round of user testing on these designs, and give Skillprint a brand identity of its own.</p></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -129,8 +173,8 @@
             <section class="v4-cta v4-light" aria-labelledby="cta-title">
                 <div class="wrap v4-cta-inner">
                     <div>
-                        <h2 id="cta-title">Want the full findings and wireframes?</h2>
-                        <p>Get in touch and I’ll walk you through the project.</p>
+                        <h2 id="cta-title">Want to hear more about Skillprint?</h2>
+                        <p>I’m happy to walk through the testing notes, the three layers and the decisions behind them.</p>
                     </div>
                     <div class="v4-actions">
                         <a class="v4-btn is-dark" href="mailto:vilma@koivis.to?subject=About%20Skillprint">Email me <span class="v4-arrow" aria-hidden="true">→</span></a>

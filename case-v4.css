@@ -360,3 +360,5 @@ figure.v4-quote figcaption::before { content: "— "; }
 .v4-hook-grid.is-text-only .v4-title { max-width: none; }
 .v4-hook-grid.is-text-only .v4-lede { max-width: 62rem; }
 .v4-hook-grid.is-text-only .v4-note { max-width: 62rem; }
+.v4-step-shot.is-framed img { border: 3px solid var(--tar) !important; background: #fff !important; }
+.v4-media.sp-streak { max-width: 21rem; }
