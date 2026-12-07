@@ -372,3 +372,11 @@ figure.v4-quote figcaption::before { content: "— "; }
 .v4-more-body .v4-duo.is-phones { max-width: 30rem; margin-top: 1.25rem; }
 .v4-more-body .v4-step-shot .v4-zoomable { position: relative; display: block; }
 .v4-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Mobile fixes */
+@media (max-width: 900px) { .v4 .v4-pains { grid-template-columns: 1fr; } }
+.v4-car[style*="770 / 1023"] { margin-inline: auto; }
+@media (max-width: 640px) { .v4-car[style*="770 / 1023"], .v4-more-split .v4-car[style*="770 / 1023"] { max-width: none; } }
+.v4-car.is-mphone { max-width: 17rem; margin-inline: auto; }
+.v4-car.is-mphone .v4-car-slide .v4-zoomable img { border: 3px solid var(--tar); background: #fff; }
+.v4-video-full { position: absolute; left: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .8rem; border: 0; background: rgba(17,17,17,.82); color: #fff; font: 600 .8125rem var(--font); cursor: pointer; }
+.v4-video-full svg { width: 16px; height: 16px; }

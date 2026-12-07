@@ -67,6 +67,27 @@
         }
     });
 })();
+/* Phones: side-by-side screen sets (marked data-mcar) become carousels */
+(function () {
+    if (!matchMedia('(max-width: 640px)').matches) return;
+    var PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+    var NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    document.querySelectorAll('[data-mcar]').forEach(function (set) {
+        var figs = Array.prototype.slice.call(set.children), n = figs.length;
+        var car = document.createElement('div');
+        car.className = 'v4-car is-bare is-mphone';
+        car.style.setProperty('--car-ratio', set.getAttribute('data-mcar'));
+        car.setAttribute('role', 'region'); car.setAttribute('aria-roledescription', 'carousel');
+        car.setAttribute('aria-label', set.getAttribute('aria-label') || 'Screens');
+        var track = document.createElement('div'); track.className = 'v4-car-track'; track.tabIndex = 0;
+        figs.forEach(function (f, i) { f.classList.add('v4-car-slide'); f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', 'slide'); f.setAttribute('aria-label', (i + 1) + ' of ' + n); track.appendChild(f); });
+        var bar = document.createElement('div'); bar.className = 'v4-car-bar';
+        bar.innerHTML = '<button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous">' + PREV + '</button><span class="v4-car-count" aria-live="polite">1 / ' + n + '</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next">' + NEXT + '</button>';
+        car.appendChild(track); car.appendChild(bar);
+        set.replaceWith(car);
+    });
+})();
+
 /* Carousels */
 (function () {
     document.querySelectorAll('.v4-car').forEach(function (car) {
@@ -134,5 +155,21 @@
                 navigator.clipboard.writeText(addr).then(done, function () {});
             }
         });
+    });
+})();
+
+/* Phones: wide desktop demos get a full-screen button so they can be watched sideways */
+(function () {
+    if (!matchMedia('(max-width: 640px)').matches) return;
+    document.querySelectorAll('.v4-video.is-desktop').forEach(function (box) {
+        var v = box.querySelector('video'), frame = box.querySelector('.v4-video-frame');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'v4-video-full';
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span>';
+        b.addEventListener('click', function () {
+            if (v.requestFullscreen) v.requestFullscreen().then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); }).catch(function () {});
+            else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+            v.play();
+        });
+        frame.appendChild(b);
     });
 })();
