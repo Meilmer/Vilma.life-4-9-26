@@ -292,3 +292,9 @@
 .v4-nav figcaption { margin-top: .35rem; font-size: .75rem; color: #9FB0BC; text-align: center; }
 .v4-nav.is-chosen img { outline: 3px solid #D2E24A; outline-offset: 3px; }
 .v4-nav.is-chosen figcaption { color: #D2E24A; font-weight: 700; }
+
+/* Scaly result: landscape demo beside the two stacked cards */
+.v4-result.is-landscape-split { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; }
+.v4-result.is-landscape-split .v4-video.is-landscape { width: 100%; }
+.v4-honest.is-stacked { grid-template-columns: 1fr; margin-top: 0; }
+@media (max-width: 900px) { .v4-result.is-landscape-split { grid-template-columns: 1fr; } }
