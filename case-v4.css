@@ -312,12 +312,12 @@
 
 /* Client testimonial: a pull quote, not a box */
 .v4-result-side { display: grid; gap: 1.75rem; align-content: center; }
-.v4-quote { position: relative; margin: 1.6rem 0 0; padding: .4rem 0 .2rem 1.4rem; border-left: 4px solid var(--ember); }
-.v4-quote::before { content: "“"; position: absolute; left: 1.1rem; top: -3.1rem; font: 800 6rem/1 var(--display); color: var(--ember); }
-.v4-quote blockquote { margin: 0; }
-.v4-quote p { margin: 0; font: 700 clamp(1.2rem, 1.05rem + .6vw, 1.5rem)/1.35 var(--display); color: #F6F0E6; letter-spacing: -.01em; }
-.v4-quote figcaption { margin-top: .8rem; font-size: .875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ember); }
-.v4-quote figcaption::before { content: "— "; }
+figure.v4-quote { position: relative; margin: 1.6rem 0 0; padding: .4rem 0 .2rem 1.4rem; border-left: 4px solid var(--ember); }
+figure.v4-quote::before { content: "“"; position: absolute; left: 1.1rem; top: -3.1rem; font: 800 6rem/1 var(--display); color: var(--ember); }
+figure.v4-quote blockquote { margin: 0; }
+figure.v4-quote p { margin: 0; font: 700 clamp(1.2rem, 1.05rem + .6vw, 1.5rem)/1.35 var(--display); color: #F6F0E6; letter-spacing: -.01em; }
+figure.v4-quote figcaption { margin-top: .8rem; font-size: .875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ember); }
+figure.v4-quote figcaption::before { content: "— "; }
 
 /* Hero shot (pages without a before/after): flat frame, brown outline, ember shadow */
 .v4-shot { margin: 0; }
