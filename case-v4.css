@@ -353,3 +353,10 @@
 .v4-phones4 + .v4-result-duo { margin-top: 3.5rem; }
 .loyal-car { max-width: 52rem; margin-inline: auto; }
 @media (max-width: 900px) { .v4-shot, .v4-shot-pair { margin-bottom: 1.75rem; } }
+
+/* Hook with no image: text spans the full width */
+.v4-hook-grid.is-text-only { grid-template-columns: 1fr; }
+.v4-hook-grid.is-text-only .v4-hook-text { max-width: none; }
+.v4-hook-grid.is-text-only .v4-title { max-width: none; }
+.v4-hook-grid.is-text-only .v4-lede { max-width: 62rem; }
+.v4-hook-grid.is-text-only .v4-note { max-width: 62rem; }
