@@ -385,3 +385,6 @@ figure.v4-quote figcaption::before { content: "— "; }
 .v4-result.is-full-demo .v4-video.is-desktop { max-width: 72rem; }
 .v4-result.is-full-demo .v4-result-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 @media (max-width: 900px) { .v4-result.is-full-demo .v4-result-side { grid-template-columns: 1fr; } }
+/* Screen sets: side by side on bigger screens, carousel on phones (switches live on resize) */
+.v4-car.is-mphone { display: none; }
+@media (max-width: 640px) { [data-mcar] { display: none !important; } .v4-car.is-mphone { display: block; } }

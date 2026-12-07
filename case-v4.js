@@ -67,13 +67,12 @@
         }
     });
 })();
-/* Phones: side-by-side screen sets (marked data-mcar) become carousels */
+/* Side-by-side screen sets (marked data-mcar) also get a carousel copy; CSS shows the carousel on phones only */
 (function () {
-    if (!matchMedia('(max-width: 640px)').matches) return;
     var PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
     var NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
     document.querySelectorAll('[data-mcar]').forEach(function (set) {
-        var figs = Array.prototype.slice.call(set.children), n = figs.length;
+        var figs = Array.prototype.slice.call(set.children).map(function (f) { return f.cloneNode(true); }), n = figs.length;
         var car = document.createElement('div');
         car.className = 'v4-car is-bare is-mphone';
         car.style.setProperty('--car-ratio', set.getAttribute('data-mcar'));
@@ -84,7 +83,7 @@
         var bar = document.createElement('div'); bar.className = 'v4-car-bar';
         bar.innerHTML = '<button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous">' + PREV + '</button><span class="v4-car-count" aria-live="polite">1 / ' + n + '</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next">' + NEXT + '</button>';
         car.appendChild(track); car.appendChild(bar);
-        set.replaceWith(car);
+        set.after(car);
     });
 })();
 
