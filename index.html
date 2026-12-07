@@ -329,7 +329,8 @@
     .ch-featured .ch-list .ch-card:nth-child(even) .ch-card-text { order: 2; }
     .ch-featured .ch-list .ch-card.is-main { height: clamp(30rem, 44vw, 38rem); }
     .ch-featured .ch-list .ch-card.is-navy.is-main { height: clamp(24rem, 33vw, 29rem); }
-    .ch-featured .ch-list .ch-card.is-sand { min-height: clamp(26rem, 36vw, 32rem); }
+    .ch-featured .ch-list .ch-card.is-sand { min-height: 0; }
+    @media (min-width: 861px) { .ch-featured .ch-list .ch-card.is-sand { height: clamp(24rem, 33vw, 29rem); } .ch-list .ch-card.is-sand .ch-card-media.ch-proto { display: flex; align-items: center; justify-content: center; min-height: 0; } .ch-list .ch-card.is-sand .ch-proto-screen.is-landscape { width: 94%; height: auto; } }
     .ch-list .ch-card.is-sand .ch-card-media.ch-proto { padding: clamp(1rem, 2.4vw, 1.75rem); }
     .ch-list .ch-card.is-sand .ch-proto-screen.is-landscape { width: 97%; }
     @media (min-width: 861px) { .ch-featured .ch-list .ch-card.is-sand { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
