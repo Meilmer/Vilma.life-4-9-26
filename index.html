@@ -447,6 +447,10 @@
     @media (max-width: 860px) {
         .ch-list .ch-card.is-sand .ch-card-media.ch-proto, .ch-list .ch-card.is-navy .ch-card-media.ch-proto, .ch-list .ch-card.is-main.is-navy .ch-card-media { height: auto !important; min-height: 0 !important; padding: 2.4rem 1.5rem 0 !important; align-items: flex-start !important; justify-content: center; overflow: hidden; }
         .ch-featured .ch-list .ch-card.is-navy, .ch-featured .ch-list .ch-card.is-sand { height: auto !important; grid-template-rows: auto auto; }
+        /* E.I. and Scaly: identical media boxes; screens same width, both run off the bottom */
+        .ch-list .ch-card.is-sand .ch-card-media.ch-proto, .ch-list .ch-card.is-navy .ch-card-media.ch-proto, .ch-list .ch-card.is-main.is-navy .ch-card-media { height: 13.5rem !important; }
+        .ch-list .ch-card.is-navy .ch-proto-screen.is-landscape { aspect-ratio: 1440 / 1024 !important; background: #fff; }
+        .ch-list .ch-card.is-navy .ch-proto-screen.is-landscape video { object-fit: contain; object-position: 50% 0; background: #fff; }
         .ch-list .ch-card.is-sand .ch-proto-screen.is-landscape, .ch-list .ch-card.is-navy .ch-proto-screen.is-landscape { width: 94% !important; height: auto !important; margin: 0 6% -2.25rem 0; transform: none; }
     }
 </style>
