@@ -298,3 +298,14 @@
 .v4-result.is-landscape-split .v4-video.is-landscape { width: 100%; }
 .v4-honest.is-stacked { grid-template-columns: 1fr; margin-top: 0; }
 @media (max-width: 900px) { .v4-result.is-landscape-split { grid-template-columns: 1fr; } }
+
+/* Desktop web app demo (E.I.): flat browser window, no phone bezel */
+.v4-video.is-desktop { width: 100%; }
+.v4-video.is-desktop .v4-video-frame { aspect-ratio: auto; border: 3px solid #111; border-radius: 0; background: #fff; box-shadow: 14px 14px 0 var(--ember); }
+.v4-video.is-desktop .v4-video-bar { display: flex; gap: 6px; align-items: center; height: 22px; padding: 0 10px; border-bottom: 3px solid #111; background: var(--kraft-lt, #EFE2D2); }
+.v4-video.is-desktop .v4-video-bar i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #111; }
+.v4-video.is-desktop video { height: auto; aspect-ratio: 1440 / 1024; }
+.v4-video.is-desktop .v4-video-cap { margin-top: 1.6rem; }
+.v4-result.is-landscape-split .v4-video.is-desktop { width: 100%; }
+.v4-sec .v4-media.is-audit { margin-top: 2.5rem; max-width: 52rem; }
+@media (max-width: 900px) { .v4-video.is-desktop .v4-video-frame { box-shadow: 8px 8px 0 var(--ember); } }

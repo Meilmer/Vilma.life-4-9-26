@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>E.I. Games · Game Builder · Vilma Koivisto</title>
-    <meta name="description" content="UX case study: redesigning the E.I. Games builder teachers use to create gamified lessons.">
+    <meta name="description" content="UX case study: reworking the Game Builder, where teachers build gamified quizzes for E.I. Games.">
     <meta name="theme-color" content="#F6F0E6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="preview-v3.css?v=31bec306">
     <link rel="stylesheet" href="project-v3.css?v=6e1259ad">
+    <link rel="stylesheet" href="case-v4.css?v=74d508fd">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -30,36 +31,132 @@
     </header>
 
     <main id="main" tabindex="-1">
-        <article aria-labelledby="page-title">
-            <div class="cs-hero"><div class="wrap">
-                <a class="cs-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
-                <p class="cs-eyebrow">UX case study</p>
-                <h1 class="cs-title" id="page-title">E.I. Games · Game Builder</h1>
-                <p class="cs-lede">Redesigning the game builder teachers use for gamified lessons, so they can focus on teaching, not fighting the UI.</p>
-                <dl class="cs-meta"><div><dt>Category</dt><dd>Product / UX · EdTech</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Tools</dt><dd>Figma, wireframes, prototyping</dd></div></dl>
-            </div></div>
-<section class="cs-section is-glance" aria-labelledby="glance-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="glance-title">At a glance</h2></div><div class="glance-grid"><div class="glance-card"><h3 class="glance-label">The brief</h3><p>Help teachers find levels, add content and see publish status without guessing.</p></div><div class="glance-card"><h3 class="glance-label">Outcome</h3><p>Levels, content and status (private / review / live) now read as one story instead of three separate areas.</p></div><div class="glance-card"><h3 class="glance-label">Collaboration</h3><p>Kept stakeholders in sync so tradeoffs surfaced early, not at handoff.</p></div><div class="glance-card"><h3 class="glance-label">Takeaway</h3><p>Teachers are interrupted constantly, so even “standard” patterns need checking against real classroom use.</p></div></div><div class="glance-row"><h3 class="glance-label">What I focused on</h3><ol class="glance-steps"><li>Map how teachers move between game, levels and content</li><li>Wireframe tabs, sidebars and modals</li><li>Iterate toward a calmer editor with clear primary actions</li><li>Match patterns to classroom workflows</li></ol></div>
-</div></section>
-<section class="cs-section is-white is-stage" aria-labelledby="before-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="before-title"><span class="cs-kicker">Starting point</span>Before redesign · baseline UI</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Before</h3><p class="cs-text">It worked, but didn’t read as one clear path from building a game to publishing it.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-before-1024.webp?v=01a5ba95" srcset="img-v3/ei-before-1024.webp?v=01a5ba95 1024w" sizes="(min-width: 820px) 48rem, 100vw" width="1024" height="707" alt="Game builder UI before redesign: stacked Tools, Prefaces, Levels and Postfaces panels with small add buttons." fetchpriority="high" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-before-1024.webp?v=01a5ba95" data-zoom-alt="Game builder UI before redesign: stacked Tools, Prefaces, Levels and Postfaces panels with small add buttons." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
-</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Fragmented layout made it hard to understand the creation flow.</li><li>Key actions (tools, levels, pre/post content) lacked hierarchy.</li><li>No clear guidance on where to start or what comes next.</li><li>Visual weight didn’t match the importance of actions.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Introduce a clear structure for building content.</li><li>Establish hierarchy across actions and sections.</li><li>Guide users through a step-by-step workflow.</li></ul></div></div></div></div></section>
-<section class="cs-section is-white is-stage" aria-labelledby="stage-1-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="stage-1-title"><span class="cs-kicker">Stage 1</span>Cleaner UI, incomplete mental model</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Wireframe exploration</h3><p class="cs-text">Cleaner UI, but missing the core mental model of how teachers build.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" srcset="img-v3/ei-stage-1-1023.webp?v=eff8bc9d 1023w" sizes="(min-width: 820px) 48rem, 100vw" width="1023" height="530" alt="Sketched wireframe for game builder tabs and question list." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-stage-1-1023.webp?v=eff8bc9d" data-zoom-alt="Sketched wireframe for game builder tabs and question list." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
-</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>“Levels” concept was missing from the core flow.</li><li>Structure still felt flat—no sense of progression.</li><li>Users lacked a clear path for building multi-step content.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Simplified layout reduced the clutter from the original.</li><li>Introduced clearer grouping of questions and actions.</li><li>Began establishing a more consistent interaction pattern.</li></ul></div></div></div></div></section>
-<section class="cs-section is-white is-stage" aria-labelledby="stage-2-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="stage-2-title"><span class="cs-kicker">Stage 2</span>Structure in place, interaction still heavy</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Grayscale structure</h3><p class="cs-text">Introduced structure, but needed to simplify how users interact with it.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-stage-2-1023.webp?v=84fa1f8e" srcset="img-v3/ei-stage-2-1023.webp?v=84fa1f8e 1023w" sizes="(min-width: 820px) 48rem, 100vw" width="1023" height="767" alt="Grayscale level editor with content list." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-stage-2-1023.webp?v=84fa1f8e" data-zoom-alt="Grayscale level editor with content list." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
-</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Added complexity made the interface feel heavier.</li><li>Navigation between levels wasn’t intuitive.</li><li>Too many controls competing for attention.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Simplified how users switch and manage levels.</li><li>Reduced visual noise to focus on primary actions.</li><li>Strengthened hierarchy to guide the workflow.</li><li>Introduced “Levels” as a core part of the creation flow.</li><li>Added a clearer hierarchy between levels and questions.</li><li>Began separating content into distinct sections (questions, context, resources).</li></ul></div></div></div></div></section>
-<section class="cs-section is-white is-stage" aria-labelledby="stage-3-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="stage-3-title"><span class="cs-kicker">Stage 3</span>More intuitive structure, guidance still thin</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Builder home</h3><p class="cs-text">A more intuitive structure, but still needed stronger guidance and clarity.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" srcset="img-v3/ei-stage-3-1023.webp?v=5d9c9096 1023w" sizes="(min-width: 820px) 48rem, 100vw" width="1023" height="726" alt="Card-based game builder home with Tools, Prefaces, Levels and Postfaces." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-stage-3-1023.webp?v=5d9c9096" data-zoom-alt="Card-based game builder home with Tools, Prefaces, Levels and Postfaces." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
-</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Some actions still lacked clear emphasis.</li><li>Content area still felt slightly dense.</li><li>Workflow wasn’t fully guided yet.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Refined level navigation into a more intuitive, horizontal flow.</li><li>Simplified layout to reduce visual noise.</li><li>Strengthened hierarchy between levels and content.</li><li>Clarified primary vs secondary actions.</li><li>Improved spacing and readability of content blocks.</li><li>Continued simplifying interactions across the page.</li></ul></div></div></div></div></section>
-<section class="cs-section is-white is-stage" aria-labelledby="after-title"><div class="wrap">
-<div class="cs-head"><h2 class="cs-h2" id="after-title"><span class="cs-kicker">After</span>Direction for the live builder</h2></div><div class="cs-stage"><div class="cs-stage-copy"><h3 class="cs-h3">Later iteration</h3><p class="cs-text">Final direction: a calmer editor with a clear game → levels → content story and obvious publish paths.</p></div><figure class="cs-figure is-single"><div class="cs-frame "><img src="img-v3/ei-after-1024.webp?v=8496ad84" srcset="img-v3/ei-after-1024.webp?v=8496ad84 1024w" sizes="(min-width: 820px) 48rem, 100vw" width="1024" height="728" alt="Refined game builder showing a Historical Figures game: level tabs, an orange Add Content button and numbered content rows." loading="lazy" decoding="async"></div><div class="cs-figtools"><button type="button" class="zoom-btn" aria-haspopup="dialog" data-zoom-src="img-v3/ei-after-1024.webp?v=8496ad84" data-zoom-alt="Refined game builder showing a Historical Figures game: level tabs, an orange Add Content button and numbered content rows." aria-label="View larger image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></figure></div>
-</div><div class="ps-band"><div class="wrap"><div class="ps is-cols"><div class="ps-group"><h4 class="ps-title">Problems</h4><ul class="cs-list"><li>Further reduce density in content areas.</li><li>Continue refining action emphasis for faster scanning.</li></ul></div><div class="ps-group is-solutions"><h4 class="ps-title">Solutions</h4><ul class="cs-list"><li>Clear top-down structure: Game → Levels → Content.</li><li>Primary actions are consistently placed and easy to find.</li><li>Tabs separate tasks (Levels, Resources, Settings).</li><li>Content is organized into scannable, repeatable blocks.</li><li>Versioning and publish controls are accessible without distraction.</li></ul></div></div></div></div></section>
-<section class="cs-section is-white" aria-labelledby="quote-title"><div class="wrap">
-<h2 class="visually-hidden" id="quote-title">Testimonial</h2><blockquote class="cs-quote"><p>“Elevated our product with a design that prioritized both function and user-friendliness. Great experience and an absolute pleasure to work with.”</p><footer>— E.I. Games</footer></blockquote>
-</div></section>
+        <article class="v4" aria-labelledby="page-title">
+            <header class="v4-hook">
+                <div class="wrap v4-hook-grid is-wide-media">
+                    <div class="v4-hook-text">
+                        <a class="v4-back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+                        <p class="v4-kicker">Web app · UX/UI design · Client project</p>
+                        <h1 class="v4-title" id="page-title">E.I. Games: a game builder teachers can find their way around</h1>
+                        <p class="v4-lede">The back end where teachers build gamified quizzes for their classes. I reworked how <mark>folders, games, levels and questions</mark> fit together, so building a game takes <mark>less back and forth</mark>.</p>
+                        <dl class="v4-meta"><div><dt>Role</dt><dd>UX/UI design</dd></div><div><dt>Client</dt><dd>E.I. Games</dd></div><div><dt>When</dt><dd>Oct 2025 – Jan 2026</dd></div></dl>
+                        <div class="v4-actions"><a class="v4-btn" href="#result-title">Watch the demo <span aria-hidden="true">↓</span></a></div>
+                    </div>
+                    <div class="ba is-landscape" style="--ba-ratio: 1024 / 728">
+                        <div class="ba-labels" aria-hidden="true"><span>← Wireframe</span><span>Final →</span></div>
+                        <div class="ba-frame">
+                            <img src="img-v3/ei-ba-wire.webp?v=a09057ac" width="1024" height="728" alt="" decoding="async">
+                            <img class="ba-after" src="img-v3/ei-ba-final.webp?v=c8798622" width="1024" height="728" alt="" decoding="async">
+                            <span class="ba-line" aria-hidden="true"></span>
+                            <span class="ba-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+                            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the game screen wireframe with the final design">
+                            <span class="ba-focus" aria-hidden="true"></span>
+                        </div>
+                        <p class="ba-hint">Drag to compare the lo-fi wireframe with the final game screen</p>
+                    </div>
+                </div>
+            </header>
 
+            <section class="v4-sec is-birch" aria-labelledby="problem-title">
+                <div class="wrap">
+                    <span class="v4-step">The problem</span>
+                    <h2 class="v4-h2" id="problem-title">Building one quiz meant a lot of clicking back and forth</h2>
+                    <p class="v4-big">E.I. Games makes gamified quizzes for classrooms. Teachers build them in the Game Builder. The student side wasn’t part of my work; the builder was. I went through the existing flow screen by screen and marked where it slowed teachers down.</p>
+                    <ul class="v4-pains" role="list">
+                        <li><b>Back and forth</b><span>Each question and answer opened its own page or pop-up.</span></li>
+                        <li><b>Nowhere to organise</b><span>No way to keep the games for one course together.</span></li>
+                        <li><b>No clear start</b><span>New teachers landed straight on a dashboard.</span></li>
+                    </ul>
+                    <figure class="v4-media is-audit"><div class="v4-car is-bare" style="--car-ratio: 882 / 508" role="region" aria-roledescription="carousel" aria-label="The Game Builder before the redesign"><div class="v4-car-track" tabindex="0"><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="1 of 2"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: The old Create Question page" data-zoom-src="img-v3/ei-old-create.webp?v=7f6867f6" data-zoom-alt="The old Create Question page"><img src="img-v3/ei-old-create.webp?v=7f6867f6" width="882" height="508" alt="" loading="lazy" decoding="async"></button><figcaption>Creating a question</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="2 of 2"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: The old page for a single question, with separate edit buttons" data-zoom-src="img-v3/ei-old-question.webp?v=64971f83" data-zoom-alt="The old page for a single question, with separate edit buttons"><img src="img-v3/ei-old-question.webp?v=64971f83" width="882" height="508" alt="" loading="lazy" decoding="async"></button><figcaption>A question’s own page</figcaption></figure></div><div class="v4-car-bar"><button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="v4-car-count" aria-live="polite">1 / 2</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure>
+                </div>
+            </section>
+
+            <section class="v4-sec is-white" aria-labelledby="story-title">
+                <div class="wrap">
+                    <span class="v4-step">How I got there</span>
+                    <h2 class="v4-h2" id="story-title">Lots of rounds with the client, one structure at a time</h2>
+                    <ol class="v4-beats">
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>An audit, then a map</h3>
+                                <p>We started by agreeing on goals and a timeline. Then I audited the current flow, commenting on each screen, and mapped the information architecture.</p>
+                                <p>The map made one structure clear: folder → game → level → question. Everything after that built on it.</p>
+                            </div>
+                            <figure class="v4-media"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Information architecture of the Game Builder" data-zoom-src="img-v3/ei-ia.webp?v=191183ad" data-zoom-alt="Information architecture of the Game Builder"><img src="img-v3/ei-ia.webp?v=191183ad" width="1600" height="942" alt="" loading="lazy" decoding="async"></button><figcaption>The information architecture</figcaption></figure>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Sketches, reviewed in every meeting</h3>
+                                <p>Each round of paper sketches went to a meeting with the client. Their notes (“keep levels”, “folders”, “save and exit”, “what happens with long names?”) became the next round.</p>
+                            </div>
+                            <figure class="v4-media is-narrow"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: The whole first round of paper sketches" data-zoom-src="img-v3/ei-sk-round1.webp?v=de01a41f" data-zoom-alt="The whole first round of paper sketches"><img src="img-v3/ei-sk-round1.webp?v=de01a41f" width="1805" height="2400" alt="" loading="lazy" decoding="async"></button><figcaption>Round one, start to finish</figcaption></figure>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Wrong turn: taking levels out</h3>
+                                <p>To simplify the game screen, I took levels out. The client needed them, so they came back. First as a vertical sidebar, then as tabs across the top, which is the version we kept.</p>
+                            </div>
+                            <figure class="v4-media"><div class="v4-car is-bare" style="--car-ratio: 1440 / 1024" role="region" aria-roledescription="carousel" aria-label="How levels changed"><div class="v4-car-track" tabindex="0"><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Game screen sketch with no levels" data-zoom-src="img-v3/ei-sk-game-r1.webp?v=d3983c76" data-zoom-alt="Game screen sketch with no levels"><img src="img-v3/ei-sk-game-r1.webp?v=d3983c76" width="1400" height="727" alt="" loading="lazy" decoding="async"></button><figcaption>No levels</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Game screen sketch with levels in a vertical sidebar" data-zoom-src="img-v3/ei-sk-game-r2.webp?v=78768299" data-zoom-alt="Game screen sketch with levels in a vertical sidebar"><img src="img-v3/ei-sk-game-r2.webp?v=78768299" width="993" height="745" alt="" loading="lazy" decoding="async"></button><figcaption>A vertical sidebar</figcaption></figure><figure class="v4-car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Lo-fi game screen with levels as tabs" data-zoom-src="img-v3/ei-lofi-tabs-2.webp?v=f79e2c11" data-zoom-alt="Lo-fi game screen with levels as tabs"><img src="img-v3/ei-lofi-tabs-2.webp?v=f79e2c11" width="1440" height="1024" alt="" loading="lazy" decoding="async"></button><figcaption>Tabs across the top</figcaption></figure></div><div class="v4-car-bar"><button type="button" class="v4-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="v4-car-count" aria-live="polite">1 / 3</span><button type="button" class="v4-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure>
+                        </li>
+                        <li class="v4-beat">
+                            <div class="v4-beat-text">
+                                <h3>Fewer pop-ups, and a narrower scope</h3>
+                                <p>In the editor, every question in the level sits in a list on the right, so you never have to go back to find one. Each answer is a plain text field instead of a pop-up, and points got a default you set once.</p>
+                                <p>I also explored a lot of question types. Range was the hardest to design, and it didn’t make the cut when we narrowed the scope.</p>
+                            </div>
+                            <figure class="v4-media"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: Sketch of the range question editor, with all questions listed on the right" data-zoom-src="img-v3/ei-sk-range.webp?v=dd24a2ba" data-zoom-alt="Sketch of the range question editor, with all questions listed on the right"><img src="img-v3/ei-sk-range.webp?v=dd24a2ba" width="1400" height="873" alt="" loading="lazy" decoding="async"></button><figcaption>The range question, with every question listed on the right</figcaption></figure>
+                        </li>
+                    </ol>
+                    <details class="v4-more">
+                        <summary>More: folders and the first lo-fi screens</summary>
+                        <div class="v4-more-body">
+                            <div class="v4-more-split">
+                                <div><h3>Folders for each course</h3>
+                                <p>Teachers often build several games for one course. Folders keep them together, and the builder now opens on a home page with your folders instead of a dashboard.</p></div>
+                                <figure class="v4-media"><button type="button" class="zoom-btn v4-zoomable" aria-haspopup="dialog" aria-label="View larger: An early lo-fi game screen with level tabs" data-zoom-src="img-v3/ei-lofi-tabs-1.webp?v=57882b9c" data-zoom-alt="An early lo-fi game screen with level tabs"><img src="img-v3/ei-lofi-tabs-1.webp?v=57882b9c" width="1440" height="1024" alt="" loading="lazy" decoding="async"></button><figcaption>Early lo-fi with level tabs</figcaption></figure>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="v4-sec is-tar" aria-labelledby="result-title">
+                <div class="wrap">
+                    <span class="v4-step">The result</span>
+                    <h2 class="v4-h2" id="result-title">From a new game to finished questions, without leaving the editor</h2>
+                    <p class="v4-big">Pick a folder, make a game, then write each question and its answers on one screen.</p>
+                    <div class="v4-result is-landscape-split">
+                        <div class="v4-video is-desktop">
+                            <div class="v4-video-frame">
+                                <div class="v4-video-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                                <video muted loop playsinline preload="metadata" poster="img-v3/ei-walkthrough-poster.webp?v=dce617d6" aria-label="Screen recording of the Game Builder demo: opening a folder, making a new game called Cold War Basics, then adding two multiple-choice questions with their answers and finishing.">
+                                    <source src="video-v3/ei-walkthrough.webm?v=60bfc5c7" type="video/webm">
+                                    <source src="video-v3/ei-walkthrough.mp4?v=fc9b850b" type="video/mp4">
+                                </video>
+                                <button type="button" class="v4-video-ctrl" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4l14 8-14 8z"/></svg><span class="v4-ctrl-text">Pause</span></button>
+                            </div>
+                            <p class="v4-video-cap">Making a new game and adding two questions. Orange circles show each click. This is my wireframes made into a demo of how the builder should work. It isn’t the final product or E.I. Games’ website.</p>
+                        </div>
+                        <div class="v4-honest is-stacked">
+                            <div><h3>What’s next</h3><p>The project is ongoing. I recommended testing the builder with teachers, so the next round is shaped by how they really build their games.</p></div>
+                            <div><h3>What the client said</h3><p>“Elevated our product with a design that prioritized both function and user-friendliness. Great experience and an absolute pleasure to work with.” <br>— E.I. Games</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="v4-cta v4-light" aria-labelledby="cta-title">
+                <div class="wrap v4-cta-inner">
+                    <div>
+                        <h2 id="cta-title">Want to hear more about E.I. Games?</h2>
+                        <p>I’m happy to walk through the sketches, the meetings and the decisions behind them.</p>
+                    </div>
+                    <div class="v4-actions">
+                        <a class="v4-btn is-dark" href="mailto:vilma@koivis.to?subject=About%20E.I.%20Games">Email me about E.I. Games <span class="v4-arrow" aria-hidden="true">→</span></a>
+                        <a class="v4-btn is-line" href="work.html">See all work <span class="v4-arrow" aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </section>
         </article>
 
         <nav class="more" aria-labelledby="more-title">
@@ -106,6 +203,7 @@
         <button class="frog" type="button" aria-label="Frog: ribbit and play a hidden game"><img class="frog-img" src="img-v3/frog-192.png?v=5a2d3723" width="64" height="69" alt=""></button>
     </footer>
 
+    <script src="case-v4.js?v=67eb8ac5" defer></script>
     <script src="preview-v3.js?v=764368d2" defer></script>
 </body>
 </html>
