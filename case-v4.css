@@ -369,3 +369,5 @@ figure.v4-quote figcaption::before { content: "— "; }
 /* Short phone clip inside a beat */
 .v4-video.is-beat { width: min(100%, 17rem); margin: 0 auto; }
 .v4-video.is-beat .v4-video-frame { box-shadow: 10px 10px 0 var(--ember); }
+.v4-more-body .v4-duo.is-phones { max-width: 30rem; margin-top: 1.25rem; }
+.v4-more-body .v4-step-shot .v4-zoomable { position: relative; display: block; }
