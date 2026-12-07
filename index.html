@@ -379,6 +379,8 @@
     .ch-hero-photo { position: relative; }
     .ch-hero-photo .ch-hero-color { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
     @media (hover: hover) and (pointer: fine) { .ch-hero-photo:hover .ch-hero-color { opacity: 1; } }
+    .ch-hero-photo.is-color .ch-hero-color { opacity: 1; }
+    @media (hover: none), (pointer: coarse) { .ch-hero-photo { cursor: pointer; -webkit-tap-highlight-color: transparent; } }
     @media (prefers-reduced-motion: reduce) { .ch-hero-photo .ch-hero-color { transition: none; } }
     @media (max-width: 700px) {
         .ch-hero-grid { grid-template-columns: 1fr; }
@@ -789,6 +791,14 @@
     function arm() { clearTimeout(t); if (n >= 3 || scrollY > 80) return; t = setTimeout(function () { if (scrollY > 80) return; sec.classList.remove('is-nudge'); void sec.offsetWidth; sec.classList.add('is-nudge'); n++; arm(); }, 5000); }
     addEventListener('scroll', function () { if (scrollY > 80) { clearTimeout(t); n = 3; } }, { passive: true });
     arm();
+})();
+</script>
+<script>
+/* Touch screens: tap the portrait to switch it to colour and back */
+(function () {
+    var photo = document.querySelector('.ch-hero-photo');
+    if (!photo || !window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    photo.addEventListener('click', function () { photo.classList.toggle('is-color'); });
 })();
 </script>
 </body>
